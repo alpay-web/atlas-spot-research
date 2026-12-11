@@ -32,3 +32,8 @@
   - {'varyant': 'V11', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -0.1099, 'ortalama_yuzde': -0.22}
   - {'varyant': 'V12', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -0.0999, 'ortalama_yuzde': -0.2}
 - Gözlem: ATLAS kapıları (G0) XLM'de zirveye yakın girdi (V01 %-1,47, V03 %-2,11). RSI 75-85 bölgesinden geç giriş hipotezi izleniyor; karar için en az 30 işlem.
+
+### Veri kalitesi bulgusu (06:50 UTC)
+- TradingView tarayıcısında bid/ask, 10 sn'lik görüntülerin yalnızca %7,1'inde değişiyor (ortalama ~2 dk bayat); son fiyat (close) %16,2'sinde değişiyor (~1 dk).
+- Sonuç: "bir sonraki görüntüde dolum" aslında 1-2 dk eski kotasyondan dolum olabiliyor; hızlı çıkışlar (başabaş) fiyat basamaklı atladığı için hedefini kaçırıyor (XLM: zirve %+1,28, başabaş eşiği %+0,25 atlandı, %0,00'dan çıktı → %-0,20).
+- Mevcut 12 varyantın kuralı değişmiyor (kayıtlı). Plan: B2 broker (karar sonrası kotasyon gerçekten yenilenince dolum; alışta max(ask, close), satışta min(bid, close)) ile ayrı, yeni kayıtlı varyant seti. Mac'te Binance herkese açık akışı açılırsa saniyelik kotasyona geçiş araştırılacak.
