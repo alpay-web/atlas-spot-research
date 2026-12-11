@@ -44,3 +44,13 @@ def test_state_round_trip():
     c = Book("t")
     c.load(b.state())
     assert c.positions["A"].entry_price == 1.0
+
+
+def test_gap_cancels_pending_buys_but_keeps_sells():
+    b = Book("t")
+    b.order("A", "BUY", 0, 1, "s")
+    b.on_snapshot(1, {"A": (1.0, 1.0)})
+    b.order("A", "SELL", 1, 1, "x")
+    b.order("B", "BUY", 1, 1, "s")
+    assert b.cancel_buys() == 1
+    assert [p.side for p in b.pending] == ["SELL"]

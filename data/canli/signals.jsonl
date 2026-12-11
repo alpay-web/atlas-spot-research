@@ -1,3 +1,13 @@
 {"ts": 1796966142083, "variant": "V05", "symbol": "BINANCE:THETAUSDT", "ask": 0.1197, "bid": 0.1195, "veto": "spread", "placed": false}
 {"ts": 1796966142083, "variant": "V07", "symbol": "BINANCE:THETAUSDT", "ask": 0.1197, "bid": 0.1195, "veto": null, "placed": true}
 {"ts": 1796966142083, "variant": "V11", "symbol": "BINANCE:THETAUSDT", "ask": 0.1197, "bid": 0.1195, "veto": "spread", "placed": false}
+{"ts": 1796966152083, "variant": "V05", "symbol": "BINANCE:THETAUSDT", "ask": 0.1197, "bid": 0.1195, "veto": "spread", "placed": false}
+{"ts": 1796966152083, "variant": "V07", "symbol": "BINANCE:THETAUSDT", "ask": 0.1197, "bid": 0.1195, "veto": null, "placed": false}
+{"ts": 1796966152083, "variant": "V11", "symbol": "BINANCE:THETAUSDT", "ask": 0.1197, "bid": 0.1195, "veto": "spread", "placed": false}
+{"ts": 1796966162083, "variant": "V05", "symbol": "BINANCE:THETAUSDT", "ask": 0.1197, "bid": 0.1195, "veto": "spread", "placed": false}
+{"ts": 1796966162083, "variant": "V07", "symbol": "BINANCE:THETAUSDT", "ask": 0.1197, "bid": 0.1195, "veto": null, "placed": false}
+{"ts": 1796966162083, "variant": "V11", "symbol": "BINANCE:THETAUSDT", "ask": 0.1197, "bid": 0.1195, "veto": "spread", "placed": false}
+{"ts": 1796966172084, "variant": "V05", "symbol": "BINANCE:THETAUSDT", "ask": 0.1198, "bid": 0.1196, "veto": "spread", "placed": false}
+{"ts": 1796966172084, "variant": "V07", "symbol": "BINANCE:THETAUSDT", "ask": 0.1198, "bid": 0.1196, "veto": null, "placed": false}
+{"ts": 1796966172084, "variant": "V09", "symbol": "BINANCE:TIAUSDT", "ask": 0.2421, "bid": 0.2419, "veto": null, "placed": true}
+{"ts": 1796966172084, "variant": "V11", "symbol": "BINANCE:THETAUSDT", "ask": 0.1198, "bid": 0.1196, "veto": "spread", "placed": false}

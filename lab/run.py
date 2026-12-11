@@ -18,6 +18,7 @@ from lab.strategies import ENTRIES, EXITS, FIELDS, VARIANTS, f1_veto
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "canli")
 # Sarılmış, sabitlenmiş veya tokenize hisse varlıkları: kendi fiyat hareketi yok ya da farklı seans saati
+GAP_MS = 60_000
 EXCLUDE = {"BINANCE:WBETHUSDT", "BINANCE:WBTCUSDT", "BINANCE:RWUSDUSDT", "BINANCE:BNSOLUSDT",
            "BINANCE:NVDABUSDT", "BINANCE:SPCXBUSDT", "BINANCE:UUSDT"}
 
@@ -29,8 +30,12 @@ def load_state(books):
         for name, b in books.items():
             if name in st.get("books", {}):
                 b.load(st["books"][name])
+        load_state.last_ts = st.get("ts")
         return st.get("tickers")
     return None
+
+
+load_state.last_ts = None
 
 
 def save_state(books, tickers):
@@ -57,6 +62,7 @@ def main(every=10.0, hours=0.0):
     rng = random.Random(int(time.time()))
     end = time.time() + hours * 3600 if hours else float("inf")
     last_save = 0
+    last_ts = (load_state.last_ts or 0)
     while time.time() < end:
         t0 = time.time()
         try:
@@ -66,6 +72,10 @@ def main(every=10.0, hours=0.0):
             time.sleep(every)
             continue
         ts = int(t0 * 1000)
+        if last_ts and ts - last_ts > GAP_MS:
+            n = sum(b.cancel_buys() for b in books.values())
+            append("gaps.jsonl", [{"from": last_ts, "to": ts, "cancelled_buys": n}])
+        last_ts = ts
         snaps = {r["s"]: dict(zip(FIELDS, r["d"], strict=True)) for r in data if len(r["d"]) == len(FIELDS)}
         quotes = {s: (v.get("bid"), v.get("ask")) for s, v in snaps.items()}
         ctx = {"ts": ts, "utc_hour": time.gmtime(t0).tm_hour, "btc": snaps.get("BINANCE:BTCUSDT"), "rng": rng}

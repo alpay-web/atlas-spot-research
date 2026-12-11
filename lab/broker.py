@@ -97,6 +97,12 @@ class Book:
                 p.low = min(p.low, q[0])
         return done
 
+    def cancel_buys(self):
+        """Veri kesintisinden sonra: eski sinyalle bekleyen alışlar iptal; satışlar ilk yeni fiyattan dolar."""
+        n = sum(1 for p in self.pending if p.side == "BUY")
+        self.pending = [p for p in self.pending if p.side != "BUY"]
+        return n
+
     def state(self):
         return {"name": self.name, "positions": {k: asdict(v) for k, v in self.positions.items()},
                 "pending": [asdict(p) for p in self.pending], "last_exit_ts": self.last_exit_ts}
