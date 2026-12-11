@@ -94,8 +94,9 @@ def main(every=10.0, hours=0.0):
                     continue
                 v = f1_veto(s, ctx) if veto else None
                 placed = False if v else b.order(sym, "BUY", ts, s["ask"], g)
-                signals.append({"ts": ts, "variant": name, "symbol": sym, "ask": s["ask"], "bid": s["bid"],
-                                "veto": v, "placed": placed})
+                if placed or v:
+                    signals.append({"ts": ts, "variant": name, "symbol": sym, "ask": s["ask"], "bid": s["bid"],
+                                        "veto": v, "placed": placed})
         append("trades.jsonl", closed)
         append("signals.jsonl", signals)
         with gzip.open(os.path.join(OUT, time.strftime("snap_%Y%m%d_%H.jsonl.gz", time.gmtime(t0))), "at") as f:

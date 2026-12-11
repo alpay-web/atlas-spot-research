@@ -3,3 +3,4 @@ __pycache__/
 .hypothesis/
 data/canli/run.log
 data/canli/state.json.tmp
+data/canli/snap_*.jsonl.gz
