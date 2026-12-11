@@ -12,8 +12,8 @@ import sys
 import time
 
 from lab import tv_recorder as tv
-from lab.broker import Book
-from lab.strategies import ENTRIES, EXITS, FIELDS, VARIANTS, f1_veto
+from lab.broker import Book, BookB2
+from lab.strategies import BROKER, ENTRIES, EXITS, FIELDS, VARIANTS, f1_veto
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "canli")
@@ -54,7 +54,7 @@ def append(name, rows):
 
 def main(every=10.0, hours=0.0):
     os.makedirs(OUT, exist_ok=True)
-    books = {n: Book(n) for n in VARIANTS}
+    books = {n: (BookB2(n) if BROKER(n) == "B2" else Book(n)) for n in VARIANTS}
     tickers = load_state(books)
     if not tickers:
         tickers, _ = tv.universe()
@@ -77,7 +77,7 @@ def main(every=10.0, hours=0.0):
             append("gaps.jsonl", [{"from": last_ts, "to": ts, "cancelled_buys": n}])
         last_ts = ts
         snaps = {r["s"]: dict(zip(FIELDS, r["d"], strict=True)) for r in data if len(r["d"]) == len(FIELDS)}
-        quotes = {s: (v.get("bid"), v.get("ask")) for s, v in snaps.items()}
+        quotes = {s: (v.get("bid"), v.get("ask"), v.get("close")) for s, v in snaps.items()}
         ctx = {"ts": ts, "utc_hour": time.gmtime(t0).tm_hour, "btc": snaps.get("BINANCE:BTCUSDT"), "rng": rng}
         closed, signals = [], []
         for name, (g, e, veto) in VARIANTS.items():
@@ -88,12 +88,12 @@ def main(every=10.0, hours=0.0):
                 if s and s.get("bid"):
                     why = EXITS[e](p, s, ctx)
                     if why:
-                        b.order(sym, "SELL", ts, s["bid"], why)
+                        b.order(sym, "SELL", ts, s["bid"], why, seen=(s["bid"], s["ask"]))
             for sym, s in snaps.items():
                 if not s.get("ask") or not ENTRIES[g](s, ctx):
                     continue
                 v = f1_veto(s, ctx) if veto else None
-                placed = False if v else b.order(sym, "BUY", ts, s["ask"], g)
+                placed = False if v else b.order(sym, "BUY", ts, s["ask"], g, seen=(s["bid"], s["ask"]))
                 if placed or v:
                     signals.append({"ts": ts, "variant": name, "symbol": sym, "ask": s["ask"], "bid": s["bid"],
                                         "veto": v, "placed": placed})

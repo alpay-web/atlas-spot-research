@@ -6,6 +6,7 @@ temkinli biçimde hesaba katar. Komisyon her yönde %0,1 (BNB indirimi yok).
 Varsayım: 50 USDT'lik emir en iyi seviyeye sığar (TradingView derinlik vermez) — kayıtlarda not edilir.
 """
 from dataclasses import dataclass, field, asdict
+from typing import Optional
 
 FEE = 0.001
 
@@ -31,6 +32,8 @@ class Pending:
     signal_ts: int
     signal_price: float
     reason: str
+    seen_bid: Optional[float] = None
+    seen_ask: Optional[float] = None
 
 
 @dataclass
@@ -53,12 +56,12 @@ class Book:
             return False
         return ts - self.last_exit_ts.get(sym, -10**15) >= self.cooldown_s * 1000
 
-    def order(self, sym, side, ts, price, reason):
+    def order(self, sym, side, ts, price, reason, seen=(None, None)):
         if side == "SELL" and (sym not in self.positions or any(p.symbol == sym for p in self.pending)):
             return False
         if side == "BUY" and not self.can_enter(sym, ts):
             return False
-        self.pending.append(Pending(sym, side, ts, price, reason))
+        self.pending.append(Pending(sym, side, ts, price, reason, seen[0], seen[1]))
         return True
 
     def on_snapshot(self, ts, quotes):
@@ -68,10 +71,11 @@ class Book:
         still = []
         for o in self.pending:
             q = quotes.get(o.symbol)
-            if not q or not q[0] or not q[1] or o.signal_ts >= ts:
+            px = self._fill_prices(o, q, ts) if q and q[0] and q[1] and o.signal_ts < ts else None
+            if px is None:
                 still.append(o)
                 continue
-            bid, ask = q
+            bid, ask = px
             if o.side == "BUY":
                 qty = self.quote / ask * (1 - FEE)
                 self.positions[o.symbol] = Position(o.symbol, ts, ask, qty, self.quote, o.signal_ts,
@@ -97,6 +101,10 @@ class Book:
                 p.low = min(p.low, q[0])
         return done
 
+    def _fill_prices(self, o, q, ts):
+        """B1: bir sonraki görüntünün bid/ask'ı."""
+        return q[0], q[1]
+
     def cancel_buys(self):
         """Veri kesintisinden sonra: eski sinyalle bekleyen alışlar iptal; satışlar ilk yeni fiyattan dolar."""
         n = sum(1 for p in self.pending if p.side == "BUY")
@@ -111,3 +119,19 @@ class Book:
         self.positions = {k: Position(**v) for k, v in st.get("positions", {}).items()}
         self.pending = [Pending(**p) for p in st.get("pending", [])]
         self.last_exit_ts = st.get("last_exit_ts", {})
+
+
+class BookB2(Book):
+    """B2 (2026-12-11): TradingView bid/ask ~2 dk bayat kalabiliyor. Karar anındaki kotasyon değişmeden
+    dolum yok (en fazla 180 sn beklenir); alış max(ask, close), satış min(bid, close) — temkinli taraf."""
+    MAX_WAIT_MS = 180_000
+
+    def _fill_prices(self, o, q, ts):
+        bid, ask = q[0], q[1]
+        close = q[2] if len(q) > 2 and q[2] else None
+        refreshed = (bid, ask) != (o.seen_bid, o.seen_ask)
+        if not refreshed and ts - o.signal_ts < self.MAX_WAIT_MS:
+            return None
+        if close:
+            return min(bid, close), max(ask, close)
+        return bid, ask

@@ -1,6 +1,6 @@
 {
- "ts": 1796971525281,
- "time_utc": "2026-12-11 06:45:25",
+ "ts": 1796971810422,
+ "time_utc": "2026-12-11 06:50:10",
  "symbols": 93,
  "open": {
   "V02": [
@@ -19,9 +19,19 @@
   ],
   "V09": [
    "BINANCE:LINKUSDT",
-   "BINANCE:HYPEUSDT"
+   "BINANCE:HYPEUSDT",
+   "BINANCE:ENAUSDT"
   ],
   "V11": [
+   "BINANCE:LTCUSDT"
+  ],
+  "V13": [
+   "BINANCE:XLMUSDT"
+  ],
+  "V15": [
+   "BINANCE:LTCUSDT"
+  ],
+  "V16": [
    "BINANCE:LTCUSDT"
   ]
  }

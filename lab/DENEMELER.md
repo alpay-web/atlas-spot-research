@@ -1,7 +1,7 @@
 # Deneme kaydı
 
 Kural: bir varyant buraya yazıldıktan sonra parametresi değişmez; değişiklik = yeni varyant.
-Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 12** (R0 kontrolleri dahil).
+Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 18** (R0 kontrolleri dahil).
 
 Ortak koşullar (hepsi için): 50 USDT/işlem, en fazla 3 açık pozisyon, aynı paritede çıkıştan sonra 15 dk bekleme,
 emir bir sonraki TradingView görüntüsünün ask/bid fiyatından dolar (~10 sn gecikme), komisyon her yönde %0,1.
@@ -28,3 +28,19 @@ Veto F1: spread > 5 bp, BTC 5 dk değişim < -%0,3, UTC 00-06 (Asya gecesi, liki
 Değerlendirme (önceden ilan edildi, sonradan değişmez): bir varyant "umut verici" sayılmak için
 (1) en az 30 kapanmış işlem, (2) maliyet sonrası ortalama > 0 bp ve rastgele kontrolden (V08/V09) iyi,
 (3) 12 denemeye göre düzeltilmiş Sharpe olasılığı > 0,95. Bunlar sağlanmadan gerçek parayla ilgili hiçbir karar yok.
+
+## 2026-12-11 06:55 UTC — B2 dolum modeli seti (V13-V18)
+
+Gerekçe: TradingView bid/ask 10 sn'lik görüntülerin yalnızca %7,1'inde değişiyor (ortalama ~2 dk bayat).
+B1 ("bir sonraki görüntü") bu yüzden bayat fiyattan dolum yapabiliyor. B2: karar anındaki kotasyon yenilenmeden
+dolum yok (en fazla 180 sn beklenir); alışta max(ask, son fiyat), satışta min(bid, son fiyat) — her zaman temkinli taraf.
+V01-V12 değişmeden sürüyor; B1 ile B2 arasındaki fark, dolum modelinin sonuca etkisini ölçer.
+
+| Varyant | Kural kopyası | Dolum |
+|---|---|---|
+| V13 | V01 (G0, E0, veto yok) | B2 |
+| V14 | V04 (G0, E4, veto) | B2 |
+| V15 | V05 (G1, E4, veto) | B2 |
+| V16 | V11 (G1, E5, veto) | B2 |
+| V17 | V09 (R0, E0, veto yok) | B2 |
+| V18 | V08 (R0, E4, veto) | B2 |

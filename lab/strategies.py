@@ -135,4 +135,13 @@ VARIANTS = {
     "V04": ("G0", "E4", True), "V05": ("G1", "E4", True), "V06": ("G2", "E4", True),
     "V07": ("G1", "E0", False), "V08": ("R0", "E4", True), "V09": ("R0", "E0", False),
     "V10": ("G0", "E5", True), "V11": ("G1", "E5", True), "V12": ("G2", "E5", True),
+    # 2026-12-11 06:55 UTC: B2 dolum modeliyle yeni set (bayat kotasyon bulgusu).
+    # Kurallar sırasıyla V01/V04/V05/V11/V09/V08 ile aynı; yalnızca dolum modeli farklı.
+    "V13": ("G0", "E0", False), "V14": ("G0", "E4", True), "V15": ("G1", "E4", True),
+    "V16": ("G1", "E5", True), "V17": ("R0", "E0", False), "V18": ("R0", "E4", True),
 }
+B2_SET = {"V13", "V14", "V15", "V16", "V17", "V18"}
+
+
+def BROKER(name):
+    return "B2" if name in B2_SET else "B1"
