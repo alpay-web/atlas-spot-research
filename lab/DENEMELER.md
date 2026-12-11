@@ -1,7 +1,7 @@
 # Deneme kaydı
 
 Kural: bir varyant buraya yazıldıktan sonra parametresi değişmez; değişiklik = yeni varyant.
-Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 23** (R0 kontrolleri dahil).
+Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 24** (R0 kontrolleri dahil).
 
 Ortak koşullar (hepsi için): 50 USDT/işlem, en fazla 3 açık pozisyon, aynı paritede çıkıştan sonra 15 dk bekleme,
 emir bir sonraki TradingView görüntüsünün ask/bid fiyatından dolar (~10 sn gecikme), komisyon her yönde %0,1.
@@ -65,3 +65,9 @@ V19/V20, G3 geri çekilme girişini E4/E5 ile eşliyordu. E4'ün "15m EMA9 < EMA
 girişte zaten doğru olduğundan pozisyonlar ~2 dk içinde, sinyal değeri ölçülemeden kapanıyor (LTC: %-0,14).
 V19/V20 kayıtlı oldukları için değişmeden sürüyor. V23 = G3 + E7 (E4'ün aynısı, 15m EMA çıkışı hariç), veto var, B2 dolum.
 Bu bir parametre ayarı değil, mantıksal çelişkinin giderilmesi; yine de deneme sayısına eklendi.
+
+## 2026-12-11 09:15 UTC — V24 (veri kalitesi: taze fiyatla çıkış)
+
+KITE 09:01-09:03 UTC arasında %-2,6 düştü; TradingView bid'i bu sırada bayat kaldı. E5 kararını bid'e baktığı için
+çöküşü görmedi, çıkış %-3,57'den oldu. V24 = G1 + E8 (E5'in aynısı, ama karar min(bid, son fiyat) ile), veto var, B2 dolum.
+Not: G1 seçimi, en sık tetiklenen giriş olduğu için (yeterli örnek). Seçim etkisi olabilir; değerlendirmede V16 ile eş karşılaştırılacak.

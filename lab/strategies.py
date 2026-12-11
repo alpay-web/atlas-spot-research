@@ -173,8 +173,16 @@ def e7_geri_cekilme_cikisi(p, s, ctx):
     return None
 
 
+def e8_taze_fiyat(p, s, ctx):
+    """2026-12-11: E5'in aynısı, ama kararı min(bid, son fiyat) ile verir. TradingView bid'i ~2 dk bayat
+    kalabildiği için E5 çöküşleri geç görüyordu (KITE: en kötü an %-0,67 görünürken çıkış %-3,57)."""
+    px = s["bid"] if not s.get("close") else min(s["bid"], s["close"])
+    return e5_btc_sok(p, {**s, "bid": px}, ctx)
+
+
 EXITS = {"E0": e0_iz_suren_1, "E2": e2_hizli, "E3": e3_sinyal_bozulma, "E4": e4_sikilasan, "E5": e5_btc_sok,
-         "E6": e6_orta_bant, "E7": e7_geri_cekilme_cikisi}
+         "E6": e6_orta_bant, "E7": e7_geri_cekilme_cikisi,
+         "E8": e8_taze_fiyat}
 
 # Önceden kayıtlı varyantlar (2026-12-11). Değiştirmeyin; yenisini ekleyin.
 VARIANTS = {
@@ -190,8 +198,10 @@ VARIANTS = {
     "V19": ("G3", "E4", True), "V20": ("G3", "E5", True), "V21": ("G4", "E6", True), "V22": ("G4", "E6", False),
     # 2026-12-11 08:35 UTC: V19/V20'deki giriş-çıkış uyumsuzluğu için (E4'ün 15m EMA çıkışı geri çekilmeyle çelişiyor).
     "V23": ("G3", "E7", True),
+    # 2026-12-11 09:15 UTC: bayat bid yüzünden geç kalan çıkışlar (KITE). G1: en sık tetiklenen giriş.
+    "V24": ("G1", "E8", True),
 }
-B2_SET = {"V13", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21", "V22", "V23"}
+B2_SET = {"V13", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21", "V22", "V23", "V24"}
 
 
 def BROKER(name):

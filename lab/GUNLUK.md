@@ -105,3 +105,9 @@
   - V19: 3 işlem, 0 kazanan, -0.52 USDT (ort. %-0.35)
   - V20: 3 işlem, 0 kazanan, -0.52 USDT (ort. %-0.35)
 - B1/B2 eş kural karşılaştırması (keşif): V01/V13: B1 ort. %-1.43 (2), B2 ort. %-1.40 (1); V05/V15: B1 ort. %-0.35 (11), B2 ort. %-0.48 (6); V11/V16: B1 ort. %-0.35 (11), B2 ort. %-0.48 (6); V09/V17: B1 ort. %-1.66 (5), B2 ort. %-1.82 (2); V08/V18: B1 ort. %-0.24 (13), B2 ort. %-0.37 (12)
+
+### KITE çöküşü (09:01-09:03 UTC) — gerçek hareket, model hatası değil
+- Son fiyat 0,1178 → 0,1147'ye ~1 dk içinde düştü (%-2,6); TradingView bid/ask bu sırada 0,1178'de bayat kaldı.
+- V15/V16 çıkışı B2 ile yenilenen kotasyondan (0,1146) doldu: %-3,57. Kayıtlı en kötü an (%-0,67) yalnız bid'e bakıyor, bu yüzden düşüşü göremedi.
+- Ders: çıkış kuralları bayat bid'e baktığı için çöküşte geç kalıyor. Kayıtlı varyantlar değişmez; ileride çıkış kararlarını
+  min(bid, son fiyat) ile veren bir çıkış ailesi yeni varyant olarak düşünülebilir (gerekçe: veri kalitesi, parametre ayarı değil).

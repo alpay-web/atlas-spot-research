@@ -64,3 +64,15 @@ def test_e7_ignores_15m_ema_cross_but_keeps_stops_and_trailing():
 
 def test_v23_registered():
     assert VARIANTS["V23"] == ("G3", "E7", True) and BROKER("V23") == "B2"
+
+
+def test_e8_uses_min_of_bid_and_last_price_so_it_sees_crashes():
+    e8 = EXITS["E8"]
+    s = {"bid": 100.0, "close": 97.4, "EMA9|15": 101, "EMA21|15": 100}   # bid bayat, son fiyat çökmüş
+    assert EXITS["E5"](pos(), s, ctx(ts=60_000)) is None
+    assert e8(pos(), s, ctx(ts=60_000)) == "felaket_stop"
+    assert e8(pos(), {**s, "close": None}, ctx(ts=60_000)) is None
+
+
+def test_v24_registered():
+    assert VARIANTS["V24"] == ("G1", "E8", True) and BROKER("V24") == "B2"
