@@ -68,3 +68,4 @@
 {"ts": 1796981633266, "err": "URLError: <urlopen error [Errno 111] Connection refused>"}
 {"ts": 1796984001166, "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"}
 {"ts": 1796984011329, "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"}
+{"ts": 1796984021362, "err": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"}

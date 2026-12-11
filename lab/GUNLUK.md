@@ -135,3 +135,8 @@
   - V19: 5 işlem, 0 kazanan, -0.67 USDT (ort. %-0.27)
   - V20: 5 işlem, 0 kazanan, -0.67 USDT (ort. %-0.27)
 - B1/B2 eş kural: V01/V13: B1 %-1.43 (2), B2 %-1.40 (1); V05/V15: B1 %-0.39 (13), B2 %-0.92 (7); V11/V16: B1 %-0.39 (13), B2 %-0.92 (7); V09/V17: B1 %-1.66 (5), B2 %-1.19 (3); V08/V18: B1 %-0.23 (16), B2 %-0.37 (16)
+
+## 2026-12-11 16:30 (İstanbul)
+- Canlı laboratuvar 09:22 UTC'de durdu: bulut ağı scanner.tradingview.com'a 403 veriyor (izin kalkmış). Aşılmadı. Mac bağlantısı ücretsiz planda kapalı (bilgisayar araçları ücretli plan istiyor).
+- Çözüm yolları: TradingView iznini yeniden vermek (claude.ai > Ayarlar > Yetenekler) ya da ücretli plan + Mac.
+- Bu arada keşif 1 yapıldı: docs/kesif/KESIF_1.md. Canlı veri toplanamadığı için yeni varyant eklenmedi.
