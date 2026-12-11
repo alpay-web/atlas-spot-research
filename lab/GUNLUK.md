@@ -58,3 +58,26 @@
   - V16: 2 işlem, 0 kazanan, -0.98 USDT (ort. %-0.98)
   - V18: 3 işlem, 0 kazanan, -0.73 USDT (ort. %-0.48)
 - Gözlem: G0 (ATLAS kapıları) XLM'e üç kez yerel zirvede girdi, her seferinde yaklaşık %-1,2 ile %-1,4 kayıp. Rastgele+E4 (V08/V18) sinyal bozulmasıyla dakikalar içinde çıkıyor: kayıp neredeyse yalnız komisyon (%-0,2).
+
+## 2026-12-11 08:08 UTC nöbet
+- Mac çevrimdışı. V19-V22 (geri çekilme, ortalamaya dönüş; B2) eklendi; 22 varyant çalışıyor.
+- Toplam 65 kapanan işlem, 2 kazanan, -22.11 USDT.
+  - V01: 2 işlem, 0 kazanan, -1.43 USDT (ort. %-1.43)
+  - V02: 1 işlem, 0 kazanan, -1.57 USDT (ort. %-3.14)
+  - V03: 2 işlem, 0 kazanan, -1.67 USDT (ort. %-1.67)
+  - V04: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V05: 7 işlem, 0 kazanan, -1.53 USDT (ort. %-0.44)
+  - V06: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V07: 4 işlem, 0 kazanan, -1.61 USDT (ort. %-0.80)
+  - V08: 11 işlem, 0 kazanan, -1.26 USDT (ort. %-0.23)
+  - V09: 5 işlem, 0 kazanan, -4.14 USDT (ort. %-1.66)
+  - V10: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V11: 7 işlem, 0 kazanan, -1.53 USDT (ort. %-0.44)
+  - V12: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V13: 1 işlem, 0 kazanan, -0.70 USDT (ort. %-1.40)
+  - V15: 5 işlem, 1 kazanan, -1.13 USDT (ort. %-0.45)
+  - V16: 5 işlem, 1 kazanan, -1.13 USDT (ort. %-0.45)
+  - V17: 2 işlem, 0 kazanan, -1.82 USDT (ort. %-1.82)
+  - V18: 7 işlem, 0 kazanan, -1.38 USDT (ort. %-0.39)
+  - V19: 1 işlem, 0 kazanan, -0.41 USDT (ort. %-0.83)
+  - V20: 1 işlem, 0 kazanan, -0.41 USDT (ort. %-0.83)
