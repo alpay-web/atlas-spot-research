@@ -37,3 +37,24 @@
 - TradingView tarayıcısında bid/ask, 10 sn'lik görüntülerin yalnızca %7,1'inde değişiyor (ortalama ~2 dk bayat); son fiyat (close) %16,2'sinde değişiyor (~1 dk).
 - Sonuç: "bir sonraki görüntüde dolum" aslında 1-2 dk eski kotasyondan dolum olabiliyor; hızlı çıkışlar (başabaş) fiyat basamaklı atladığı için hedefini kaçırıyor (XLM: zirve %+1,28, başabaş eşiği %+0,25 atlandı, %0,00'dan çıktı → %-0,20).
 - Mevcut 12 varyantın kuralı değişmiyor (kayıtlı). Plan: B2 broker (karar sonrası kotasyon gerçekten yenilenince dolum; alışta max(ask, close), satışta min(bid, close)) ile ayrı, yeni kayıtlı varyant seti. Mac'te Binance herkese açık akışı açılırsa saniyelik kotasyona geçiş araştırılacak.
+
+## 2026-12-11 07:27 UTC nöbet
+- Mac çevrimdışı. B2 seti (V13-V18) eklendi ve çalışıyor (18 varyant).
+- Toplam 33 kapanan işlem, 0 kazanan, -12.29 USDT.
+  - V01: 2 işlem, 0 kazanan, -1.43 USDT (ort. %-1.43)
+  - V02: 1 işlem, 0 kazanan, -1.57 USDT (ort. %-3.14)
+  - V03: 2 işlem, 0 kazanan, -1.67 USDT (ort. %-1.67)
+  - V04: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V05: 3 işlem, 0 kazanan, -0.62 USDT (ort. %-0.41)
+  - V06: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V07: 1 işlem, 0 kazanan, -0.20 USDT (ort. %-0.40)
+  - V08: 8 işlem, 0 kazanan, -0.87 USDT (ort. %-0.22)
+  - V09: 1 işlem, 0 kazanan, -1.52 USDT (ort. %-3.04)
+  - V10: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V11: 3 işlem, 0 kazanan, -0.62 USDT (ort. %-0.41)
+  - V12: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V13: 1 işlem, 0 kazanan, -0.70 USDT (ort. %-1.40)
+  - V15: 2 işlem, 0 kazanan, -0.98 USDT (ort. %-0.98)
+  - V16: 2 işlem, 0 kazanan, -0.98 USDT (ort. %-0.98)
+  - V18: 3 işlem, 0 kazanan, -0.73 USDT (ort. %-0.48)
+- Gözlem: G0 (ATLAS kapıları) XLM'e üç kez yerel zirvede girdi, her seferinde yaklaşık %-1,2 ile %-1,4 kayıp. Rastgele+E4 (V08/V18) sinyal bozulmasıyla dakikalar içinde çıkıyor: kayıp neredeyse yalnız komisyon (%-0,2).
