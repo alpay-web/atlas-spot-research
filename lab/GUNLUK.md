@@ -81,3 +81,27 @@
   - V18: 7 işlem, 0 kazanan, -1.38 USDT (ort. %-0.39)
   - V19: 1 işlem, 0 kazanan, -0.41 USDT (ort. %-0.83)
   - V20: 1 işlem, 0 kazanan, -0.41 USDT (ort. %-0.83)
+
+## 2026-12-11 08:49 UTC nöbet
+- Mac çevrimdışı. V23 eklendi (G3+E7; V19/V20 uyumsuzluğu). 23 varyant.
+- Toplam 87 kapanan işlem, 4 kazanan, -25.27 USDT.
+  - V01: 2 işlem, 0 kazanan, -1.43 USDT (ort. %-1.43)
+  - V02: 1 işlem, 0 kazanan, -1.57 USDT (ort. %-3.14)
+  - V03: 2 işlem, 0 kazanan, -1.67 USDT (ort. %-1.67)
+  - V04: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V05: 11 işlem, 1 kazanan, -1.94 USDT (ort. %-0.35)
+  - V06: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V07: 5 işlem, 0 kazanan, -1.98 USDT (ort. %-0.79)
+  - V08: 13 işlem, 0 kazanan, -1.53 USDT (ort. %-0.24)
+  - V09: 5 işlem, 0 kazanan, -4.14 USDT (ort. %-1.66)
+  - V10: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V11: 11 işlem, 1 kazanan, -1.94 USDT (ort. %-0.35)
+  - V12: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V13: 1 işlem, 0 kazanan, -0.70 USDT (ort. %-1.40)
+  - V15: 6 işlem, 1 kazanan, -1.44 USDT (ort. %-0.48)
+  - V16: 6 işlem, 1 kazanan, -1.44 USDT (ort. %-0.48)
+  - V17: 2 işlem, 0 kazanan, -1.82 USDT (ort. %-1.82)
+  - V18: 12 işlem, 0 kazanan, -2.22 USDT (ort. %-0.37)
+  - V19: 3 işlem, 0 kazanan, -0.52 USDT (ort. %-0.35)
+  - V20: 3 işlem, 0 kazanan, -0.52 USDT (ort. %-0.35)
+- B1/B2 eş kural karşılaştırması (keşif): V01/V13: B1 ort. %-1.43 (2), B2 ort. %-1.40 (1); V05/V15: B1 ort. %-0.35 (11), B2 ort. %-0.48 (6); V11/V16: B1 ort. %-0.35 (11), B2 ort. %-0.48 (6); V09/V17: B1 ort. %-1.66 (5), B2 ort. %-1.82 (2); V08/V18: B1 ort. %-0.24 (13), B2 ort. %-0.37 (12)
