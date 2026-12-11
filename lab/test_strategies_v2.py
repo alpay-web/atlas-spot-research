@@ -49,3 +49,18 @@ def test_new_set_registered_on_b2():
     assert {v: VARIANTS[v] for v in ["V19", "V20", "V21", "V22"]} == {
         "V19": ("G3", "E4", True), "V20": ("G3", "E5", True), "V21": ("G4", "E6", True), "V22": ("G4", "E6", False)}
     assert all(BROKER(v) == "B2" for v in ["V19", "V20", "V21", "V22"])
+
+
+def test_e7_ignores_15m_ema_cross_but_keeps_stops_and_trailing():
+    e7 = EXITS["E7"]
+    s = {"bid": 100.0, "EMA9|15": 99, "EMA21|15": 100}          # 15m kesişim aşağı: E4 çıkardı, E7 çıkarmaz
+    assert EXITS["E4"](pos(), s, ctx(ts=60_000)) == "sinyal_bozuldu"
+    assert e7(pos(), s, ctx(ts=60_000)) is None
+    assert e7(pos(), {**s, "bid": 97.4}, ctx(ts=60_000)) == "felaket_stop"
+    p = pos()
+    p.high = 100.7
+    assert e7(p, {**s, "bid": 100.2}, ctx(ts=60_000)) == "basabas"
+
+
+def test_v23_registered():
+    assert VARIANTS["V23"] == ("G3", "E7", True) and BROKER("V23") == "B2"

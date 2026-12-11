@@ -1,7 +1,7 @@
 # Deneme kaydı
 
 Kural: bir varyant buraya yazıldıktan sonra parametresi değişmez; değişiklik = yeni varyant.
-Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 22** (R0 kontrolleri dahil).
+Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 23** (R0 kontrolleri dahil).
 
 Ortak koşullar (hepsi için): 50 USDT/işlem, en fazla 3 açık pozisyon, aynı paritede çıkıştan sonra 15 dk bekleme,
 emir bir sonraki TradingView görüntüsünün ask/bid fiyatından dolar (~10 sn gecikme), komisyon her yönde %0,1.
@@ -58,3 +58,10 @@ Parametreler yuvarlak/standart değerler; bugünkü veriye göre ayarlanmadı.
 | V20 | G3 | E5 | var |
 | V21 | G4 ortalamaya dönüş: fiyat 15m alt BB altında, 15m RSI < 30, 4h RSI ≥ 40 | E6: orta bantta kâr al, -%2,5 stop, 2 saat | var |
 | V22 | G4 | E6 | yok |
+
+## 2026-12-11 08:35 UTC — V23 (tasarım hatası düzeltmesi, yeni varyant)
+
+V19/V20, G3 geri çekilme girişini E4/E5 ile eşliyordu. E4'ün "15m EMA9 < EMA21 ise çık" kuralı geri çekilmede
+girişte zaten doğru olduğundan pozisyonlar ~2 dk içinde, sinyal değeri ölçülemeden kapanıyor (LTC: %-0,14).
+V19/V20 kayıtlı oldukları için değişmeden sürüyor. V23 = G3 + E7 (E4'ün aynısı, 15m EMA çıkışı hariç), veto var, B2 dolum.
+Bu bir parametre ayarı değil, mantıksal çelişkinin giderilmesi; yine de deneme sayısına eklendi.

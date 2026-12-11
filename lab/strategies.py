@@ -157,8 +157,24 @@ def e6_orta_bant(p, s, ctx):
     return None
 
 
+def e7_geri_cekilme_cikisi(p, s, ctx):
+    """2026-12-11: E4'ün aynısı ama 15m EMA kesişim çıkışı yok (geri çekilme girişinde bu koşul girişte zaten
+    doğru olduğundan pozisyon hemen kapanıyordu). Felaket stopu, ilerleme yok, 24 s, başabaş, sıkılaşan iz."""
+    r = e2_hizli(p, s, ctx)
+    if r:
+        return r
+    peak = (p.high / p.entry_price - 1) * 1e4
+    age_h = (ctx["ts"] - p.entry_ts) / 3.6e6
+    trail_bp = max(60, 200 - 20 * age_h)
+    if peak >= 60 and _gain_bp(p, s["bid"]) <= 25:
+        return "basabas"
+    if peak > 0 and (p.high - s["bid"]) / p.entry_price * 1e4 >= trail_bp:
+        return "sikilasan_iz"
+    return None
+
+
 EXITS = {"E0": e0_iz_suren_1, "E2": e2_hizli, "E3": e3_sinyal_bozulma, "E4": e4_sikilasan, "E5": e5_btc_sok,
-         "E6": e6_orta_bant}
+         "E6": e6_orta_bant, "E7": e7_geri_cekilme_cikisi}
 
 # Önceden kayıtlı varyantlar (2026-12-11). Değiştirmeyin; yenisini ekleyin.
 VARIANTS = {
@@ -172,8 +188,10 @@ VARIANTS = {
     "V16": ("G1", "E5", True), "V17": ("R0", "E0", False), "V18": ("R0", "E4", True),
     # 2026-12-11 07:40 UTC: zirve kovalamayan girişler (G3 geri çekilme, G4 ortalamaya dönüş), B2 dolum.
     "V19": ("G3", "E4", True), "V20": ("G3", "E5", True), "V21": ("G4", "E6", True), "V22": ("G4", "E6", False),
+    # 2026-12-11 08:35 UTC: V19/V20'deki giriş-çıkış uyumsuzluğu için (E4'ün 15m EMA çıkışı geri çekilmeyle çelişiyor).
+    "V23": ("G3", "E7", True),
 }
-B2_SET = {"V13", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21", "V22"}
+B2_SET = {"V13", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21", "V22", "V23"}
 
 
 def BROKER(name):
