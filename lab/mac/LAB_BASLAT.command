@@ -1,7 +1,7 @@
 #!/bin/bash
 # ATLAS canlı laboratuvarı (Mac). Gerçek emir yok; yalnızca scanner.tradingview.com okunur.
 # Durdurmak için: aynı klasörde run/STOP dosyası oluştur (LAB_DURDUR.command).
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 mkdir -p run data/canli
 rm -f run/STOP
 PY=$(command -v python3)
