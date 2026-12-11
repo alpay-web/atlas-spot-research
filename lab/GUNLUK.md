@@ -149,3 +149,12 @@
 - TradingView bid/ask bu akşam da bayat (12 ölçümde hiç değişmedi), close ~15-30 sn'de bir güncelleniyor: önceki bulgu doğrulandı.
 - ATLAS için bağımsız ikinci inceleme geçişi eklendi (docs/atlas-inceleme/ikinci_gecis_2026-12-11.md); bulgular ilk incelemeyle örtüşüyor.
 - Kurulum notu: mac/README.md. Sıradaki: saatlik nöbet (Mac'ten veri çek, rapor, günlük, push).
+
+## 2026-12-11 22:30 (İstanbul) — deneysel araştırma turu başladı
+- Kullanıcı: "boş boş izleme; ajanları kullan, araştır, deneysel çalış, programı geliştir; doğrudan kod yazma".
+- 4 paralel araştırma ajanı başlatıldı (çıktılar docs/arastirma/):
+  1. canli_mikro_yapi.md — top-100 canlı gözlem: tazelik, BTC öncülüğü, kısa vadeli devam/geri dönüş, maliyeti aşan hareket oranı (betimleyici, parametre uydurma yok).
+  2. deneysel_yontemler.md — backtest gerektirmeyen yöntemler: çevrimiçi öğrenme (River/VW), bandit sermaye dağıtımı, changepoint (BOCPD), kesitsel/lead-lag, Hawkes/olay, conformal stop; GitHub repoları.
+  3. atlas_bilgi_birikimi.md — ATLAS'ın aylarca biriken mantığı (sürüm notları dahil) ve G0 yaklaşığının sadakat denetimi; "sadık ATLAS" varyantı önerisi.
+  4. veri_kaynaklari_ve_borsalar.md — daha gerçekçi dolum için yasal veri kaynakları; Türkiye'den yasal borsa seçenekleri; açık kaynak kağıt motorlarının dolum modelleri.
+- Sonraki: ajan çıktılarının sentezi → yeni varyantlar önce DENEMELER.md'ye yazılır → TDD ile uygulanır → bağımsız inceleme → Mac'e dağıtım. Mevcut 24 varyant değişmeden sürüyor.

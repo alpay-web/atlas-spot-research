@@ -4,3 +4,5 @@ __pycache__/
 data/canli/run.log
 data/canli/state.json.tmp
 data/canli/snap_*.jsonl.gz
+data/canli/mac/
+data/canli/ajan_mikro/
