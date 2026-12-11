@@ -12,7 +12,8 @@ Sahibi: alpay-web. Dil: Türkçe.
 4. **Her deneme kayda geçer.** `lab/DENEMELER.md` içine her yeni varyant, eklendiği tarih ve gerekçesiyle yazılır;
    sonuçlar deneme sayısına göre düzeltilir (Deflated Sharpe). Bir varyant eklendikten sonra parametresi değiştirilmez;
    değişiklik = yeni varyant.
-5. Sırlar (API anahtarı, token) repoya asla girmez.
+5. Raporlar kullanıcıya USDT ve yüzde (%) ile verilir; baz puan (bp) yalnızca kod içinde kalır.
+6. Sırlar (API anahtarı, token) repoya asla girmez.
 
 ## Yapı
 - `lab/` canlı laboratuvar: TradingView akışı, kağıt broker, stratejiler, çıkış yığınları.
