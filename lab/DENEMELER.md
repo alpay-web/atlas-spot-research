@@ -1,7 +1,7 @@
 # Deneme kaydı
 
 Kural: bir varyant buraya yazıldıktan sonra parametresi değişmez; değişiklik = yeni varyant.
-Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 18** (R0 kontrolleri dahil).
+Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 22** (R0 kontrolleri dahil).
 
 Ortak koşullar (hepsi için): 50 USDT/işlem, en fazla 3 açık pozisyon, aynı paritede çıkıştan sonra 15 dk bekleme,
 emir bir sonraki TradingView görüntüsünün ask/bid fiyatından dolar (~10 sn gecikme), komisyon her yönde %0,1.
@@ -44,3 +44,17 @@ V01-V12 değişmeden sürüyor; B1 ile B2 arasındaki fark, dolum modelinin sonu
 | V16 | V11 (G1, E5, veto) | B2 |
 | V17 | V09 (R0, E0, veto yok) | B2 |
 | V18 | V08 (R0, E4, veto) | B2 |
+
+## 2026-12-11 07:40 UTC — zirve kovalamayan girişler (V19-V22, B2 dolum)
+
+Gerekçe: İlk 33 canlı işlemin hepsi zararda; G0/G1 momentum girişleri yerel zirvelerde doluyor (XLM'de üç kez).
+Literatürde kısa vadede kripto için hem momentum devamı hem de kısa vadeli geri dönüş (reversal) bulguları var;
+bu set, momentumu kovalamak yerine geri çekilmede ve aşırı satımda girişi ileriye doğru test eder.
+Parametreler yuvarlak/standart değerler; bugünkü veriye göre ayarlanmadı.
+
+| Varyant | Giriş | Çıkış | Veto F1 |
+|---|---|---|---|
+| V19 | G3 geri çekilme: 1h EMA9>EMA21, fiyat 1h EMA21 üstü, 15m RSI 35-48, 5 dk değişim > 0 | E4 | var |
+| V20 | G3 | E5 | var |
+| V21 | G4 ortalamaya dönüş: fiyat 15m alt BB altında, 15m RSI < 30, 4h RSI ≥ 40 | E6: orta bantta kâr al, -%2,5 stop, 2 saat | var |
+| V22 | G4 | E6 | yok |

@@ -51,7 +51,24 @@ def r0_rastgele(s, ctx):
     return ctx["rng"].random() < 0.0005
 
 
-ENTRIES = {"G0": g0_atlas_tv, "G1": g1_erken_momentum, "G2": g2_kirilim, "R0": r0_rastgele}
+def g3_geri_cekilme(s, ctx):
+    """2026-12-11: saatlik yükseliş trendi içinde 15m geri çekilmesinden dönüşte al (zirve kovalamaz).
+    1h EMA9 > EMA21, fiyat 1h EMA21 üstünde, 15m RSI 35-48, son 5 dk değişim pozitif."""
+    if not _ok(s, "close", "EMA9|60", "EMA21|60", "RSI|15", "change|5"):
+        return False
+    return (s["EMA9|60"] > s["EMA21|60"] and s["close"] > s["EMA21|60"]
+            and 35 <= s["RSI|15"] <= 48 and s["change|5"] > 0)
+
+
+def g4_ortalamaya_donus(s, ctx):
+    """2026-12-11: 15m alt Bollinger bandının altında ve RSI 15m < 30 iken al; 4h RSI < 40 ise (çöküş) alma."""
+    if not _ok(s, "close", "BB.lower|15", "RSI|15", "RSI|240"):
+        return False
+    return s["close"] < s["BB.lower|15"] and s["RSI|15"] < 30 and s["RSI|240"] >= 40
+
+
+ENTRIES = {"G0": g0_atlas_tv, "G1": g1_erken_momentum, "G2": g2_kirilim, "R0": r0_rastgele,
+           "G3": g3_geri_cekilme, "G4": g4_ortalamaya_donus}
 
 
 # ---------------- vetoes (F1) ----------------
@@ -127,7 +144,21 @@ def e5_btc_sok(p, s, ctx):
     return None
 
 
-EXITS = {"E0": e0_iz_suren_1, "E2": e2_hizli, "E3": e3_sinyal_bozulma, "E4": e4_sikilasan, "E5": e5_btc_sok}
+def e6_orta_bant(p, s, ctx):
+    """2026-12-11, ortalamaya dönüş çıkışı: 15m Bollinger orta bandına ulaşınca kâr al;
+    felaket stopu -%2,5; 2 saat sınırı."""
+    g = _gain_bp(p, s["bid"])
+    if g <= -250:
+        return "felaket_stop"
+    if _ok(s, "BB.upper|15", "BB.lower|15") and s["bid"] >= (s["BB.upper|15"] + s["BB.lower|15"]) / 2:
+        return "orta_bant"
+    if ctx["ts"] - p.entry_ts >= 7_200_000:
+        return "zaman_siniri"
+    return None
+
+
+EXITS = {"E0": e0_iz_suren_1, "E2": e2_hizli, "E3": e3_sinyal_bozulma, "E4": e4_sikilasan, "E5": e5_btc_sok,
+         "E6": e6_orta_bant}
 
 # Önceden kayıtlı varyantlar (2026-12-11). Değiştirmeyin; yenisini ekleyin.
 VARIANTS = {
@@ -139,8 +170,10 @@ VARIANTS = {
     # Kurallar sırasıyla V01/V04/V05/V11/V09/V08 ile aynı; yalnızca dolum modeli farklı.
     "V13": ("G0", "E0", False), "V14": ("G0", "E4", True), "V15": ("G1", "E4", True),
     "V16": ("G1", "E5", True), "V17": ("R0", "E0", False), "V18": ("R0", "E4", True),
+    # 2026-12-11 07:40 UTC: zirve kovalamayan girişler (G3 geri çekilme, G4 ortalamaya dönüş), B2 dolum.
+    "V19": ("G3", "E4", True), "V20": ("G3", "E5", True), "V21": ("G4", "E6", True), "V22": ("G4", "E6", False),
 }
-B2_SET = {"V13", "V14", "V15", "V16", "V17", "V18"}
+B2_SET = {"V13", "V14", "V15", "V16", "V17", "V18", "V19", "V20", "V21", "V22"}
 
 
 def BROKER(name):
