@@ -17,3 +17,18 @@
 ## 2026-12-11 06:06 UTC nöbet
 - Lab çalışıyor (93 parite). Kapanan işlem: 1. Açık işlemler yalnız V07/V09 (G1 ve rastgele); ATLAS kapıları (G0) ve G2 sabah saatlerinde hiç tetiklenmedi.
 - Kullanıcı: Mac bu akşamdan itibaren açık kalacak → lab/mac/LAB_BASLAT.command ile 7/24 oraya taşınacak.
+
+## 2026-12-11 06:45 UTC nöbet
+- Mac çevrimdışı. Lab çalışıyor. Varyant özetleri (USDT / %):
+  - {'varyant': 'V01', 'islem': 2, 'kazanan': 0, 'toplam_usdt': -1.4301, 'ortalama_yuzde': -1.43}
+  - {'varyant': 'V03', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -1.0535, 'ortalama_yuzde': -2.11}
+  - {'varyant': 'V04', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -0.0999, 'ortalama_yuzde': -0.2}
+  - {'varyant': 'V05', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -0.1099, 'ortalama_yuzde': -0.22}
+  - {'varyant': 'V06', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -0.0999, 'ortalama_yuzde': -0.2}
+  - {'varyant': 'V07', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -0.1996, 'ortalama_yuzde': -0.4}
+  - {'varyant': 'V08', 'islem': 2, 'kazanan': 0, 'toplam_usdt': -0.2147, 'ortalama_yuzde': -0.21}
+  - {'varyant': 'V09', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -1.5221, 'ortalama_yuzde': -3.04}
+  - {'varyant': 'V10', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -0.0999, 'ortalama_yuzde': -0.2}
+  - {'varyant': 'V11', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -0.1099, 'ortalama_yuzde': -0.22}
+  - {'varyant': 'V12', 'islem': 1, 'kazanan': 0, 'toplam_usdt': -0.0999, 'ortalama_yuzde': -0.2}
+- Gözlem: ATLAS kapıları (G0) XLM'de zirveye yakın girdi (V01 %-1,47, V03 %-2,11). RSI 75-85 bölgesinden geç giriş hipotezi izleniyor; karar için en az 30 işlem.
