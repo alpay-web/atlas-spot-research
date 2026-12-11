@@ -1,0 +1,530 @@
+ATLAS_v95.4.py:298:12: F401 [*] `csv` imported but unused
+ATLAS_v95.4.py:298:49: F401 [*] `logging` imported but unused
+ATLAS_v95.4.py:300:49: F401 [*] `typing.Any` imported but unused
+ATLAS_v95.4.py:318:8: F811 [*] Redefinition of unused `sys` from line 298: `sys` redefined here
+ATLAS_v95.4.py:384:16: PLW0602 Using global for `_GLOBAL_LWM_CONFIG` but no assignment is done
+ATLAS_v95.4.py:384:36: PLW0602 Using global for `_GLOBAL_LWM_LOCK` but no assignment is done
+ATLAS_v95.4.py:415:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:420:9: PLR0913 Too many arguments in function definition (6 > 5)
+ATLAS_v95.4.py:420:9: PLR0917 Too many positional arguments (6 > 5)
+ATLAS_v95.4.py:420:9: PLR0911 Too many return statements (7 > 6)
+ATLAS_v95.4.py:602:46: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:798:1: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:800:1: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:811:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:812:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:825:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:825:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:851:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:928:19: F541 [*] f-string without any placeholders
+ATLAS_v95.4.py:1414:12: PLW0602 Using global for `_WS_WATCHDOG` but no assignment is done
+ATLAS_v95.4.py:1415:5: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:1427:32: F811 [*] Redefinition of unused `ThreadPoolExecutor` from line 322: `ThreadPoolExecutor` redefined here
+ATLAS_v95.4.py:1453:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:1466:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:1527:5: PLR0912 Too many branches (14 > 12)
+ATLAS_v95.4.py:1527:5: PLR0915 Too many statements (52 > 50)
+ATLAS_v95.4.py:1621:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:1685:9: SIM105 Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:1687:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:1705:12: PLW0602 Using global for `_log_sample_counters` but no assignment is done
+ATLAS_v95.4.py:1722:12: PLW0603 Using the global statement to update `_log_dedup_cache` is discouraged
+ATLAS_v95.4.py:1725:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:1726:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:1738:43: PLR2004 Magic value used in comparison, consider replacing `5.0` with a constant variable
+ATLAS_v95.4.py:1744:40: PLR2004 Magic value used in comparison, consider replacing `1000` with a constant variable
+ATLAS_v95.4.py:1746:58: PLR2004 Magic value used in comparison, consider replacing `10.0` with a constant variable
+ATLAS_v95.4.py:1770:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:1773:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:1891:29: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:1982:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:2040:38: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:2065:5: PLR0912 Too many branches (21 > 12)
+ATLAS_v95.4.py:2065:5: PLR0915 Too many statements (68 > 50)
+ATLAS_v95.4.py:2159:23: S608 Possible SQL injection vector through string-based query construction
+ATLAS_v95.4.py:2166:5: PLR0912 Too many branches (14 > 12)
+ATLAS_v95.4.py:2166:5: PLR0915 Too many statements (68 > 50)
+ATLAS_v95.4.py:2253:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:2257:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2261:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2265:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2271:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2275:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2279:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2283:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2287:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2291:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2295:9: SIM105 Use `contextlib.suppress(sqlite3.OperationalError)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2308:5: PLR0913 Too many arguments in function definition (20 > 5)
+ATLAS_v95.4.py:2308:5: PLR0917 Too many positional arguments (20 > 5)
+ATLAS_v95.4.py:2409:39: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:2490:56: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:2506:41: PLR2004 Magic value used in comparison, consider replacing `25` with a constant variable
+ATLAS_v95.4.py:2506:82: PLR2004 Magic value used in comparison, consider replacing `10` with a constant variable
+ATLAS_v95.4.py:2565:9: PLR0911 Too many return statements (7 > 6)
+ATLAS_v95.4.py:2565:9: PLR0912 Too many branches (13 > 12)
+ATLAS_v95.4.py:2616:58: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:2739:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:2741:5: PLR0911 Too many return statements (7 > 6)
+ATLAS_v95.4.py:2764:26: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:2910:13: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:2912:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:2917:16: PLW0602 Using global for `_LWM_RAM_TRACKING` but no assignment is done
+ATLAS_v95.4.py:2928:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:3054:12: PLW0603 Using the global statement to update `_session` is discouraged
+ATLAS_v95.4.py:3082:12: PLW0603 Using the global statement to update `_session` is discouraged
+ATLAS_v95.4.py:3082:22: PLW0602 Using global for `_last_session_reset` but no assignment is done
+ATLAS_v95.4.py:3086:9: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:3087:56: PLR2004 Magic value used in comparison, consider replacing `60` with a constant variable
+ATLAS_v95.4.py:3091:13: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:3093:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:3211:53: PLR2004 Magic value used in comparison, consider replacing `-1021` with a constant variable
+ATLAS_v95.4.py:3212:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:3228:87: PLR2004 Magic value used in comparison, consider replacing `300` with a constant variable
+ATLAS_v95.4.py:3252:5: PLR0915 Too many statements (63 > 50)
+ATLAS_v95.4.py:3255:10: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:3380:5: PLR0912 Too many branches (14 > 12)
+ATLAS_v95.4.py:3380:5: PLR0915 Too many statements (55 > 50)
+ATLAS_v95.4.py:3452:29: F541 [*] f-string without any placeholders
+ATLAS_v95.4.py:3586:9: SIM108 Use ternary operator `trend = "BULL" if last_price > last_ema else "BEAR"` instead of `if`-`else`-block
+ATLAS_v95.4.py:3708:5: PLR0911 Too many return statements (8 > 6)
+ATLAS_v95.4.py:3708:5: PLR0912 Too many branches (25 > 12)
+ATLAS_v95.4.py:3708:5: PLR0915 Too many statements (82 > 50)
+ATLAS_v95.4.py:3776:59: PLR2004 Magic value used in comparison, consider replacing `1000` with a constant variable
+ATLAS_v95.4.py:3824:71: PLR2004 Magic value used in comparison, consider replacing `-15` with a constant variable
+ATLAS_v95.4.py:3831:9: F841 Local variable `actual_count` is assigned to but never used
+ATLAS_v95.4.py:3929:5: PLR0912 Too many branches (36 > 12)
+ATLAS_v95.4.py:3929:5: PLR0915 Too many statements (163 > 50)
+ATLAS_v95.4.py:4069:13: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:4071:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:4159:18: F821 Undefined name `current_retry_count`
+ATLAS_v95.4.py:4159:41: F821 Undefined name `MAX_RETRIES`
+ATLAS_v95.4.py:4160:78: F821 Undefined name `MAX_RETRIES`
+ATLAS_v95.4.py:4175:85: F821 Undefined name `MAX_RETRIES`
+ATLAS_v95.4.py:4179:35: F821 Undefined name `current_retry_count`
+ATLAS_v95.4.py:4183:156: F821 Undefined name `MAX_RETRIES`
+ATLAS_v95.4.py:4204:5: PLR0911 Too many return statements (7 > 6)
+ATLAS_v95.4.py:4204:5: PLR0912 Too many branches (13 > 12)
+ATLAS_v95.4.py:4204:5: PLR0915 Too many statements (64 > 50)
+ATLAS_v95.4.py:4251:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:4321:5: PLR0911 Too many return statements (13 > 6)
+ATLAS_v95.4.py:4321:5: PLR0912 Too many branches (34 > 12)
+ATLAS_v95.4.py:4321:5: PLR0915 Too many statements (121 > 50)
+ATLAS_v95.4.py:4665:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:4679:5: PLR0911 Too many return statements (18 > 6)
+ATLAS_v95.4.py:4679:5: PLR0912 Too many branches (68 > 12)
+ATLAS_v95.4.py:4679:5: PLR0915 Too many statements (292 > 50)
+ATLAS_v95.4.py:4705:20: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:4708:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:4758:68: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:4777:68: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:4798:68: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:4809:89: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:4834:68: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:4863:68: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:4875:42: PLR2004 Magic value used in comparison, consider replacing `0.20` with a constant variable
+ATLAS_v95.4.py:4892:68: PLR2004 Magic value used in comparison, consider replacing `25` with a constant variable
+ATLAS_v95.4.py:4917:68: PLR2004 Magic value used in comparison, consider replacing `10` with a constant variable
+ATLAS_v95.4.py:4940:68: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:5023:92: PLR2004 Magic value used in comparison, consider replacing `300` with a constant variable
+ATLAS_v95.4.py:5034:68: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:5159:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:5161:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:5190:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:5252:36: PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
+ATLAS_v95.4.py:5257:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:5261:5: PLR0912 Too many branches (50 > 12)
+ATLAS_v95.4.py:5261:5: PLR0915 Too many statements (156 > 50)
+ATLAS_v95.4.py:5276:84: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:5292:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:5292:33: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:5325:89: PLR2004 Magic value used in comparison, consider replacing `60` with a constant variable
+ATLAS_v95.4.py:5373:76: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:5413:28: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:5449:57: PLR2004 Magic value used in comparison, consider replacing `60` with a constant variable
+ATLAS_v95.4.py:5536:40: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:5540:28: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:5642:5: PLR0912 Too many branches (15 > 12)
+ATLAS_v95.4.py:5642:5: PLR0915 Too many statements (55 > 50)
+ATLAS_v95.4.py:5657:68: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:5671:60: PLR2004 Magic value used in comparison, consider replacing `300` with a constant variable
+ATLAS_v95.4.py:5691:66: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:5694:77: PLR2004 Magic value used in comparison, consider replacing `60` with a constant variable
+ATLAS_v95.4.py:5722:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:5722:37: F841 [*] Local variable `submit_error` is assigned to but never used
+ATLAS_v95.4.py:5727:9: SIM105 Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:5729:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:5733:9: SIM105 Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:5735:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:5761:5: PLR0912 Too many branches (17 > 12)
+ATLAS_v95.4.py:5761:5: PLR0915 Too many statements (73 > 50)
+ATLAS_v95.4.py:5768:12: PLW0602 Using global for `_WS_WATCHDOG_LOCK` but no assignment is done
+ATLAS_v95.4.py:5779:45: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+ATLAS_v95.4.py:5805:33: F541 [*] f-string without any placeholders
+ATLAS_v95.4.py:5828:21: B023 Function definition does not bind loop variable `open_event`
+ATLAS_v95.4.py:5839:36: B023 Function definition does not bind loop variable `ws_app`
+ATLAS_v95.4.py:5864:21: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:5896:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:5919:12: PLW0602 Using global for `_WS_WATCHDOG_LOCK` but no assignment is done
+ATLAS_v95.4.py:5985:42: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+ATLAS_v95.4.py:5986:45: F541 [*] f-string without any placeholders
+ATLAS_v95.4.py:6084:29: PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
+ATLAS_v95.4.py:6099:31: PLR2004 Magic value used in comparison, consider replacing `400` with a constant variable
+ATLAS_v95.4.py:6101:29: F541 [*] f-string without any placeholders
+ATLAS_v95.4.py:6177:5: SIM108 Use ternary operator `slip = (live_px - ref_px) / ref_px if side == "BUY" else (ref_px - live_px) / ref_px` instead of `if`-`else`-block
+ATLAS_v95.4.py:6187:5: PLR0913 Too many arguments in function definition (13 > 5)
+ATLAS_v95.4.py:6187:5: PLR0917 Too many positional arguments (13 > 5)
+ATLAS_v95.4.py:6262:85: PLR2004 Magic value used in comparison, consider replacing `60` with a constant variable
+ATLAS_v95.4.py:6264:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:6339:5: PLR0913 Too many arguments in function definition (10 > 5)
+ATLAS_v95.4.py:6339:5: PLR0917 Too many positional arguments (10 > 5)
+ATLAS_v95.4.py:6339:5: PLR0911 Too many return statements (16 > 6)
+ATLAS_v95.4.py:6339:5: PLR0912 Too many branches (51 > 12)
+ATLAS_v95.4.py:6339:5: PLR0915 Too many statements (197 > 50)
+ATLAS_v95.4.py:6353:77: PLR2004 Magic value used in comparison, consider replacing `60` with a constant variable
+ATLAS_v95.4.py:6356:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:6388:5: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:6404:16: F541 [*] f-string without any placeholders
+ATLAS_v95.4.py:6433:9: SIM108 Use ternary operator `base_qty_est = quote_or_notional if quote_or_notional > 0 else base_free` instead of `if`-`else`-block
+ATLAS_v95.4.py:6470:38: PLR2004 Magic value used in comparison, consider replacing `500` with a constant variable
+ATLAS_v95.4.py:6519:13: PLR1730 [*] Replace `if` statement with `desire = min(desire, max_afford)`
+ATLAS_v95.4.py:6587:13: SIM108 Use ternary operator `est_qty = quote_or_notional if quote_or_notional > 0 else base_free` instead of `if`-`else`-block
+ATLAS_v95.4.py:6623:25: F811 [*] Redefinition of unused `deque` from line 309: `deque` redefined here
+ATLAS_v95.4.py:6644:41: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+ATLAS_v95.4.py:6646:31: PLR2004 Magic value used in comparison, consider replacing `60` with a constant variable
+ATLAS_v95.4.py:6659:36: PLR2004 Magic value used in comparison, consider replacing `429` with a constant variable
+ATLAS_v95.4.py:6968:5: PLR0913 Too many arguments in function definition (6 > 5)
+ATLAS_v95.4.py:6968:5: PLR0917 Too many positional arguments (6 > 5)
+ATLAS_v95.4.py:6968:5: PLR0912 Too many branches (13 > 12)
+ATLAS_v95.4.py:7054:5: PLR0912 Too many branches (17 > 12)
+ATLAS_v95.4.py:7054:5: PLR0915 Too many statements (64 > 50)
+ATLAS_v95.4.py:7189:32: PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
+ATLAS_v95.4.py:7201:26: PLR2004 Magic value used in comparison, consider replacing `-0.05` with a constant variable
+ATLAS_v95.4.py:7203:28: PLR2004 Magic value used in comparison, consider replacing `0.05` with a constant variable
+ATLAS_v95.4.py:7214:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:7234:32: PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
+ATLAS_v95.4.py:7238:24: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:7246:28: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:7248:30: PLR2004 Magic value used in comparison, consider replacing `-5` with a constant variable
+ATLAS_v95.4.py:7259:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:7280:32: PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
+ATLAS_v95.4.py:7291:28: PLR2004 Magic value used in comparison, consider replacing `15` with a constant variable
+ATLAS_v95.4.py:7293:30: PLR2004 Magic value used in comparison, consider replacing `-15` with a constant variable
+ATLAS_v95.4.py:7311:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:7315:5: PLR0912 Too many branches (15 > 12)
+ATLAS_v95.4.py:7315:5: PLR0915 Too many statements (51 > 50)
+ATLAS_v95.4.py:7389:17: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:7391:19: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+ATLAS_v95.4.py:7393:19: PLR2004 Magic value used in comparison, consider replacing `-50` with a constant variable
+ATLAS_v95.4.py:7395:19: PLR2004 Magic value used in comparison, consider replacing `-20` with a constant variable
+ATLAS_v95.4.py:7437:20: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:7440:13: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:7446:31: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:7501:22: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:7517:9: F841 Local variable `last_close` is assigned to but never used
+ATLAS_v95.4.py:7576:17: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:7591:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:7595:5: PLR0912 Too many branches (24 > 12)
+ATLAS_v95.4.py:7595:5: PLR0915 Too many statements (133 > 50)
+ATLAS_v95.4.py:7616:22: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:7697:42: F541 [*] f-string without any placeholders
+ATLAS_v95.4.py:7731:42: F541 [*] f-string without any placeholders
+ATLAS_v95.4.py:7806:53: PLR2004 Magic value used in comparison, consider replacing `65` with a constant variable
+ATLAS_v95.4.py:7809:13: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:7810:46: PLR2004 Magic value used in comparison, consider replacing `40` with a constant variable
+ATLAS_v95.4.py:7822:9: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:7840:5: PLR0913 Too many arguments in function definition (6 > 5)
+ATLAS_v95.4.py:7840:5: PLR0917 Too many positional arguments (6 > 5)
+ATLAS_v95.4.py:7873:42: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:7907:5: PLR0913 Too many arguments in function definition (19 > 5)
+ATLAS_v95.4.py:7907:5: PLR0917 Too many positional arguments (19 > 5)
+ATLAS_v95.4.py:7907:5: PLR0912 Too many branches (17 > 12)
+ATLAS_v95.4.py:7907:5: PLR0915 Too many statements (65 > 50)
+ATLAS_v95.4.py:7990:42: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:8003:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:8062:39: PLR2004 Magic value used in comparison, consider replacing `15` with a constant variable
+ATLAS_v95.4.py:8094:5: PLR0915 Too many statements (62 > 50)
+ATLAS_v95.4.py:8237:5: F841 Local variable `high` is assigned to but never used
+ATLAS_v95.4.py:8238:5: F841 Local variable `low` is assigned to but never used
+ATLAS_v95.4.py:8259:31: PLR2004 Magic value used in comparison, consider replacing `0.02` with a constant variable
+ATLAS_v95.4.py:8435:5: PLR0913 Too many arguments in function definition (7 > 5)
+ATLAS_v95.4.py:8435:5: PLR0917 Too many positional arguments (7 > 5)
+ATLAS_v95.4.py:8435:5: PLR0911 Too many return statements (7 > 6)
+ATLAS_v95.4.py:8435:5: PLR0912 Too many branches (19 > 12)
+ATLAS_v95.4.py:8435:5: PLR0915 Too many statements (91 > 50)
+ATLAS_v95.4.py:8547:17: S324 Probable use of insecure hash functions in `hashlib`: `md5`
+ATLAS_v95.4.py:8609:52: PLR2004 Magic value used in comparison, consider replacing `100` with a constant variable
+ATLAS_v95.4.py:8649:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:8649:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:8661:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:8668:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:8674:5: PLR0913 Too many arguments in function definition (7 > 5)
+ATLAS_v95.4.py:8674:5: PLR0917 Too many positional arguments (7 > 5)
+ATLAS_v95.4.py:8695:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:8739:12: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:8739:30: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+ATLAS_v95.4.py:8760:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:8800:12: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:8800:30: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+ATLAS_v95.4.py:8804:5: PLR0912 Too many branches (17 > 12)
+ATLAS_v95.4.py:8804:5: PLR0915 Too many statements (52 > 50)
+ATLAS_v95.4.py:8812:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:8858:21: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:8860:13: PLR5501 [*] Use `elif` instead of `else` then `if`, to reduce indentation
+ATLAS_v95.4.py:8878:21: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:8893:12: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:8893:30: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+ATLAS_v95.4.py:8989:12: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:8989:30: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+ATLAS_v95.4.py:8998:9: PLC0415 `import` should be at the top-level of a file
+ATLAS_v95.4.py:9058:5: PLR0912 Too many branches (22 > 12)
+ATLAS_v95.4.py:9058:5: PLR0915 Too many statements (85 > 50)
+ATLAS_v95.4.py:9175:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:9190:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:9214:24: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:9216:26: PLR2004 Magic value used in comparison, consider replacing `40` with a constant variable
+ATLAS_v95.4.py:9284:52: PLR2004 Magic value used in comparison, consider replacing `-3` with a constant variable
+ATLAS_v95.4.py:9290:55: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+ATLAS_v95.4.py:9439:28: PLR2004 Magic value used in comparison, consider replacing `3.0` with a constant variable
+ATLAS_v95.4.py:9447:30: PLR2004 Magic value used in comparison, consider replacing `-3.0` with a constant variable
+ATLAS_v95.4.py:9470:5: PLR0911 Too many return statements (15 > 6)
+ATLAS_v95.4.py:9470:5: PLR0912 Too many branches (19 > 12)
+ATLAS_v95.4.py:9470:5: PLR0915 Too many statements (69 > 50)
+ATLAS_v95.4.py:9494:32: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:9514:91: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+ATLAS_v95.4.py:9535:9: F841 Local variable `prev3` is assigned to but never used
+ATLAS_v95.4.py:9539:34: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:9539:63: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:9539:93: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:9545:57: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:9546:34: PLR2004 Magic value used in comparison, consider replacing `0.3` with a constant variable
+ATLAS_v95.4.py:9547:53: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:9568:34: PLR2004 Magic value used in comparison, consider replacing `0.1` with a constant variable
+ATLAS_v95.4.py:9583:32: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:9583:93: PLR2004 Magic value used in comparison, consider replacing `0.4` with a constant variable
+ATLAS_v95.4.py:9594:74: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:9594:103: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:9604:44: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:9604:105: PLR2004 Magic value used in comparison, consider replacing `0.4` with a constant variable
+ATLAS_v95.4.py:9610:33: PLR2004 Magic value used in comparison, consider replacing `0.1` with a constant variable
+ATLAS_v95.4.py:9610:52: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+ATLAS_v95.4.py:9622:55: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:9623:34: PLR2004 Magic value used in comparison, consider replacing `0.3` with a constant variable
+ATLAS_v95.4.py:9624:55: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:9642:32: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:9642:93: PLR2004 Magic value used in comparison, consider replacing `0.4` with a constant variable
+ATLAS_v95.4.py:9651:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:9694:5: PLR0911 Too many return statements (7 > 6)
+ATLAS_v95.4.py:9694:5: PLR0915 Too many statements (56 > 50)
+ATLAS_v95.4.py:9727:32: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:9765:32: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:9765:86: PLR2004 Magic value used in comparison, consider replacing `0.4` with a constant variable
+ATLAS_v95.4.py:9789:32: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:9789:86: PLR2004 Magic value used in comparison, consider replacing `0.4` with a constant variable
+ATLAS_v95.4.py:9808:25: PLR2004 Magic value used in comparison, consider replacing `0.05` with a constant variable
+ATLAS_v95.4.py:9884:5: PLR0913 Too many arguments in function definition (10 > 5)
+ATLAS_v95.4.py:9884:5: PLR0917 Too many positional arguments (10 > 5)
+ATLAS_v95.4.py:9928:9: F841 Local variable `last_bb_mid` is assigned to but never used
+ATLAS_v95.4.py:9984:47: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+ATLAS_v95.4.py:10009:12: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:10009:30: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+ATLAS_v95.4.py:10014:5: PLR0913 Too many arguments in function definition (22 > 5)
+ATLAS_v95.4.py:10014:5: PLR0917 Too many positional arguments (22 > 5)
+ATLAS_v95.4.py:10014:5: PLR0912 Too many branches (65 > 12)
+ATLAS_v95.4.py:10014:5: PLR0915 Too many statements (239 > 50)
+ATLAS_v95.4.py:10097:48: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:10106:80: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:10111:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10125:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10137:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10149:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10159:67: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:10160:34: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:10177:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10183:12: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:10183:30: PLR2004 Magic value used in comparison, consider replacing `0.10` with a constant variable
+ATLAS_v95.4.py:10257:17: PLR2004 Magic value used in comparison, consider replacing `35` with a constant variable
+ATLAS_v95.4.py:10260:20: PLR2004 Magic value used in comparison, consider replacing `25` with a constant variable
+ATLAS_v95.4.py:10280:8: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:10280:26: PLR2004 Magic value used in comparison, consider replacing `0.05` with a constant variable
+ATLAS_v95.4.py:10302:8: SIM300 [*] Yoda condition detected
+ATLAS_v95.4.py:10302:44: PLR2004 Magic value used in comparison, consider replacing `0.6` with a constant variable
+ATLAS_v95.4.py:10307:10: SIM300 [*] Yoda condition detected
+ATLAS_v95.4.py:10315:10: SIM300 [*] Yoda condition detected
+ATLAS_v95.4.py:10331:17: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:10333:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10345:17: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:10347:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10359:17: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:10361:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10371:30: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:10377:17: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:10379:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10386:62: PLR2004 Magic value used in comparison, consider replacing `-0.5` with a constant variable
+ATLAS_v95.4.py:10391:17: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:10393:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10404:10: SIM300 [*] Yoda condition detected
+ATLAS_v95.4.py:10409:13: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:10411:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10415:10: SIM300 [*] Yoda condition detected
+ATLAS_v95.4.py:10427:13: SIM105 Use `contextlib.suppress(BaseException)` instead of `try`-`except`-`pass`
+ATLAS_v95.4.py:10429:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:10501:41: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:10590:5: PLR0912 Too many branches (65 > 12)
+ATLAS_v95.4.py:10590:5: PLR0915 Too many statements (210 > 50)
+ATLAS_v95.4.py:10667:23: PLR2004 Magic value used in comparison, consider replacing `0.85` with a constant variable
+ATLAS_v95.4.py:10670:25: PLR2004 Magic value used in comparison, consider replacing `0.75` with a constant variable
+ATLAS_v95.4.py:10673:25: PLR2004 Magic value used in comparison, consider replacing `0.65` with a constant variable
+ATLAS_v95.4.py:10680:22: PLR2004 Magic value used in comparison, consider replacing `0.85` with a constant variable
+ATLAS_v95.4.py:10682:24: PLR2004 Magic value used in comparison, consider replacing `0.75` with a constant variable
+ATLAS_v95.4.py:10684:24: PLR2004 Magic value used in comparison, consider replacing `0.65` with a constant variable
+ATLAS_v95.4.py:10718:33: F541 [*] f-string without any placeholders
+ATLAS_v95.4.py:10756:36: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:10763:59: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:10811:42: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+ATLAS_v95.4.py:10832:20: PLR2004 Magic value used in comparison, consider replacing `0.7` with a constant variable
+ATLAS_v95.4.py:10832:40: PLR2004 Magic value used in comparison, consider replacing `1.5` with a constant variable
+ATLAS_v95.4.py:10835:34: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:10838:34: PLR2004 Magic value used in comparison, consider replacing `2.0` with a constant variable
+ATLAS_v95.4.py:10849:37: PLR2004 Magic value used in comparison, consider replacing `2.0` with a constant variable
+ATLAS_v95.4.py:10852:39: PLR2004 Magic value used in comparison, consider replacing `1.5` with a constant variable
+ATLAS_v95.4.py:10855:38: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:10860:27: PLR2004 Magic value used in comparison, consider replacing `21` with a constant variable
+ATLAS_v95.4.py:10867:17: SIM114 [*] Combine `if` branches using logical `or` operator
+ATLAS_v95.4.py:10873:17: SIM114 [*] Combine `if` branches using logical `or` operator
+ATLAS_v95.4.py:10883:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:10885:31: F541 [*] f-string without any placeholders
+ATLAS_v95.4.py:10943:5: PLR0913 Too many arguments in function definition (7 > 5)
+ATLAS_v95.4.py:10943:5: PLR0917 Too many positional arguments (7 > 5)
+ATLAS_v95.4.py:10943:5: PLR0911 Too many return statements (12 > 6)
+ATLAS_v95.4.py:10943:5: PLR0912 Too many branches (54 > 12)
+ATLAS_v95.4.py:10943:5: PLR0915 Too many statements (172 > 50)
+ATLAS_v95.4.py:10981:28: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:10983:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:11027:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:11049:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:11049:37: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:11068:32: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11068:50: PLR2004 Magic value used in comparison, consider replacing `0.05` with a constant variable
+ATLAS_v95.4.py:11071:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:11071:37: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:11101:28: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11101:46: PLR2004 Magic value used in comparison, consider replacing `0.10` with a constant variable
+ATLAS_v95.4.py:11104:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:11104:37: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:11117:32: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11117:50: PLR2004 Magic value used in comparison, consider replacing `0.10` with a constant variable
+ATLAS_v95.4.py:11120:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:11120:37: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:11134:32: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11134:50: PLR2004 Magic value used in comparison, consider replacing `0.10` with a constant variable
+ATLAS_v95.4.py:11137:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:11137:37: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:11148:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11148:34: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+ATLAS_v95.4.py:11157:10: PLR1714 Consider merging multiple comparisons: `mode in {"AI-only", "AI-only (XGBoost)"}`.
+ATLAS_v95.4.py:11194:13: F841 Local variable `p_up_at_idx` is assigned to but never used
+ATLAS_v95.4.py:11251:5: PLR0911 Too many return statements (11 > 6)
+ATLAS_v95.4.py:11251:5: PLR0912 Too many branches (20 > 12)
+ATLAS_v95.4.py:11251:5: PLR0915 Too many statements (78 > 50)
+ATLAS_v95.4.py:11292:98: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:11301:92: PLR2004 Magic value used in comparison, consider replacing `300` with a constant variable
+ATLAS_v95.4.py:11342:92: PLR2004 Magic value used in comparison, consider replacing `300` with a constant variable
+ATLAS_v95.4.py:11470:5: PLR0911 Too many return statements (20 > 6)
+ATLAS_v95.4.py:11470:5: PLR0912 Too many branches (107 > 12)
+ATLAS_v95.4.py:11470:5: PLR0915 Too many statements (408 > 50)
+ATLAS_v95.4.py:11506:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11510:12: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11523:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11529:9: F841 Local variable `vol_sizing_enabled` is assigned to but never used
+ATLAS_v95.4.py:11530:9: F841 Local variable `base_risk_pct` is assigned to but never used
+ATLAS_v95.4.py:11539:92: PLR2004 Magic value used in comparison, consider replacing `300` with a constant variable
+ATLAS_v95.4.py:11542:17: F841 Local variable `use_cached` is assigned to but never used
+ATLAS_v95.4.py:11552:68: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:11564:24: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11584:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11664:67: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:11715:55: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:11794:133: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:11840:25: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:11840:45: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:12265:5: PLR0915 Too many statements (133 > 50)
+ATLAS_v95.4.py:12491:17: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:12491:40: PLR2004 Magic value used in comparison, consider replacing `17` with a constant variable
+ATLAS_v95.4.py:12495:1: PLR1730 [*] Replace `if` statement with `_calc_refresh_sec = max(_calc_refresh_sec, 2)`
+ATLAS_v95.4.py:12495:24: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:12643:41: PLR2004 Magic value used in comparison, consider replacing `0.01` with a constant variable
+ATLAS_v95.4.py:12824:42: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:12906:80: PLR2004 Magic value used in comparison, consider replacing `0.65` with a constant variable
+ATLAS_v95.4.py:12906:117: PLR2004 Magic value used in comparison, consider replacing `0.50` with a constant variable
+ATLAS_v95.4.py:12926:33: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:12950:72: PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
+ATLAS_v95.4.py:12953:45: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:12955:37: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:13309:52: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:13553:21: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:13615:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:13864:37: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+ATLAS_v95.4.py:13914:17: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:14300:32: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:14424:5: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:14473:5: SIM113 Use `enumerate()` for index variable `i` in `for` loop
+ATLAS_v95.4.py:14489:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:14514:67: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:14516:13: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:14518:76: PLR2004 Magic value used in comparison, consider replacing `30` with a constant variable
+ATLAS_v95.4.py:14521:5: PLR5501 [*] Use `elif` instead of `else` then `if`, to reduce indentation
+ATLAS_v95.4.py:14587:26: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable
+ATLAS_v95.4.py:14587:49: PLR2004 Magic value used in comparison, consider replacing `17` with a constant variable
+ATLAS_v95.4.py:14621:81: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:14683:67: PLR2004 Magic value used in comparison, consider replacing `0.5` with a constant variable
+ATLAS_v95.4.py:14768:17: PLR5501 [*] Use `elif` instead of `else` then `if`, to reduce indentation
+ATLAS_v95.4.py:14777:62: PLR2004 Magic value used in comparison, consider replacing `60` with a constant variable
+ATLAS_v95.4.py:14813:81: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:14823:28: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:14828:28: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:14868:25: PLR5501 [*] Use `elif` instead of `else` then `if`, to reduce indentation
+ATLAS_v95.4.py:14870:32: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:14927:85: PLR2004 Magic value used in comparison, consider replacing `60` with a constant variable
+ATLAS_v95.4.py:14929:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:14935:20: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:14939:20: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:14984:20: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:15005:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:15015:32: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:15065:33: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:15067:35: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+ATLAS_v95.4.py:15069:35: PLR2004 Magic value used in comparison, consider replacing `-50` with a constant variable
+ATLAS_v95.4.py:15071:35: PLR2004 Magic value used in comparison, consider replacing `-20` with a constant variable
+ATLAS_v95.4.py:15078:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:15122:20: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:15195:16: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:15225:34: PLR2004 Magic value used in comparison, consider replacing `0.15` with a constant variable
+ATLAS_v95.4.py:15227:36: PLR2004 Magic value used in comparison, consider replacing `0.15` with a constant variable
+ATLAS_v95.4.py:15328:9: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:15522:25: PLR5501 [*] Use `elif` instead of `else` then `if`, to reduce indentation
+ATLAS_v95.4.py:15541:55: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:15608:48: PLR2004 Magic value used in comparison, consider replacing `600` with a constant variable
+ATLAS_v95.4.py:15632:52: PLR2004 Magic value used in comparison, consider replacing `600` with a constant variable
+ATLAS_v95.4.py:15677:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:15677:33: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:15747:13: SIM116 Use a dictionary instead of consecutive `if` statements
+ATLAS_v95.4.py:15837:13: SIM102 Use a single `if` statement instead of nested `if` statements
+ATLAS_v95.4.py:15876:24: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:15960:12: S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+ATLAS_v95.4.py:15973:44: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+ATLAS_v95.4.py:15990:45: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable
+ATLAS_v95.4.py:15990:73: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+ATLAS_v95.4.py:16010:29: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:16015:13: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:16017:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+ATLAS_v95.4.py:16017:25: F841 [*] Local variable `e` is assigned to but never used
+ATLAS_v95.4.py:16037:49: SIM115 Use a context manager for opening files
+ATLAS_v95.4.py:16069:29: PLR2004 Magic value used in comparison, consider replacing `8` with a constant variable
+ATLAS_v95.4.py:16167:59: PLR2004 Magic value used in comparison, consider replacing `55` with a constant variable
+ATLAS_v95.4.py:16167:82: PLR2004 Magic value used in comparison, consider replacing `45` with a constant variable
+ATLAS_v95.4.py:16309:66: PLR2004 Magic value used in comparison, consider replacing `-0.5` with a constant variable
+ATLAS_v95.4.py:16346:63: PLR2004 Magic value used in comparison, consider replacing `0.2` with a constant variable
+ATLAS_v95.4.py:16360:84: PLR2004 Magic value used in comparison, consider replacing `300` with a constant variable
+Found 528 errors.
+[*] 50 fixable with the `--fix` option (33 hidden fixes can be enabled with the `--unsafe-fixes` option).

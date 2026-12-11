@@ -1,0 +1,100 @@
+# What other crypto trading apps and open-source bot communities run for SPOT trading, and how it works out
+
+Note on sources: the GitHub API was not reachable in this session. Repo stats come from WebFetch of the GitHub pages (cached copies dated Sept–Dec 2026, shown per item). Reddit threads did not come up in search, so user-report evidence below comes from vendor blogs, dev.to posts and GitHub PRs, and is labelled ANECDOTAL or VENDOR where that applies.
+
+## Q1. What do the most-used open-source spot strategies do on entries and exits, and why are they popular?
+
+### Takeaway
+The most-used open-source spot strategy, freqtrade's NostalgiaForInfinity (NFI), is a 5m long-biased, multi-signal mean-reversion/dip-buying system. Dozens of tagged entry "modes" are each gated by many protection filters. Losses are handled mostly by position adjustment (rebuy/grinding/DCA and derisk) plus wide "doom" stops, not by tight stops. Its popularity seems to come from being free, actively maintained, and ready to run on many pairs (6–12 slots, 40–80 pairs). Hummingbot (market making and V2 controllers), OctoBot (grid/DCA/baskets/TradingView) and Jesse (a framework where you write your own strategy) cover other niches. Passivbot is now perpetual-futures only.
+
+### Cited Findings
+**freqtrade (platform)**
+- freqtrade/freqtrade: ~57.7k stars, 11.9k forks. Spot exchanges listed include Binance, BingX, Bitget, Bybit, Gate, HTX, Hyperliquid, Kraken, OKX (Bitvavo/Kucoin community-tested). README says it is "for educational purposes only" and recommends starting with a dry run. Page snapshot 2026-12-08. — [GitHub freqtrade](https://github.com/freqtrade/freqtrade)
+- freqtrade/freqtrade-strategies: ~5.7k stars, 1.5k forks, GPL-3.0. README: strategies are "for educational purposes only", are starting points and not ready-to-use systems, and results "depend heavily on the pairs, timeframe, and timerange" used. Advised order is backtest, then dry-run, then real money. — [GitHub freqtrade-strategies](https://github.com/freqtrade/freqtrade-strategies)
+
+**NostalgiaForInfinity (iterativv/NostalgiaForInfinity)**
+- ~3.5–3.6k stars, 766 forks, GPL-3.0. Timeframe must be 5m. Recommended setup: 6–12 max open trades with unlimited stake, a 40–80 pair volume pairlist, stablecoin quote pairs (USDT/USDC) preferred over BTC/ETH, and leveraged tokens (*BULL/*BEAR/*UP/*DOWN) blacklisted. Required config: `use_exit_signal` true, `exit_profit_only` false, `ignore_roi_if_entry_signal` true. — [GitHub NFI README](https://github.com/iterativv/NostalgiaForInfinity)
+- X7 architecture (third-party DeepWiki summary of the code, version v17.4.319). Long entry tags are grouped by mode: Normal (1-13), Pump (21-26), Quick (41-53), Rebuy (61-63), High Profit (81-82), Rapid (101-110), Grind (120), BTC (121), Top Coins (141-145), Scalp (161-163). Grind mode trades 52 major coins and Top Coins mode 56. Informative timeframes are 15m/1h/4h/1d, and 800 startup candles are needed. — [DeepWiki NFI X7 overview](https://deepwiki.com/iterativv/NostalgiaForInfinity/2.3-nostalgiaforinfinityx7-overview)
+- Stop thresholds per DeepWiki, the same for spot and futures: regular 10%, "doom" 20%, rebuy 100% (in effect no stop), rapid 20%, scalp 20%. `stoploss_on_exchange` is off by default. `position_adjustment_enable`, `grinding_enable` and `derisk_enable` are all True by default. Rebuy mode averages down on losers, and derisk trims size at set profit levels. Grinding v1 has 6 levels, and v2 adds derisk and buyback. — [DeepWiki NFI X7 overview](https://deepwiki.com/iterativv/NostalgiaForInfinity/2.3-nostalgiaforinfinityx7-overview)
+- How NFI development handles losses (example PR #1367, merged 1 Oct 2026, X8 signal 192). 17 of 20 losses came from one exit, `exit_long_normal_stoploss_doom`, at about -30% to -33%. The contributor did not change exits. Instead they added 8 more entry-protection filter chains (6 → 14), and losses fell from 20 to 0 across seven 1-year backtests (2020–2026). Limits: all seven windows were used for fitting with no held-out year, and there is no live validation. The text and table also disagree on how many windows flipped positive. — [NFI PR #1367](https://github.com/iterativv/NostalgiaForInfinity/pull/1367)
+- PRs from late 2026 show the same pattern running across the strategy: "X8: signal 171: add entry protections", "signal 105: add entry protections (spot universe round)", "signal 147: add entry protections", and a fix for a sign error in short grind loss-recovery. — [PR #1494](https://github.com/iterativv/NostalgiaForInfinity/pull/1494), [PR #1531](https://github.com/iterativv/NostalgiaForInfinity/pull/1531), [PR #1567](https://github.com/iterativv/NostalgiaForInfinity/pull/1567), [PR #1456](https://github.com/iterativv/NostalgiaForInfinity/pull/1456)
+
+**Hummingbot**
+- hummingbot/hummingbot: ~20.9k stars, 5.1k forks, Apache-2.0. Self-described "high-frequency crypto trading bots". About 25 spot connectors appear in the README tables. Snapshot 2026-10-31. — [GitHub hummingbot](https://github.com/hummingbot/hummingbot)
+- Framework: V1 (legacy) strategies such as Pure Market Making and Avellaneda-Stoikov market making are "still supported", but new work goes into V2. V2 has Executors (position, DCA, grid, arbitrage, XEMM, TWAP, LP), Scripts, and Controllers ("production-grade, modular sub-strategies"). — [Hummingbot strategies](https://hummingbot.org/strategies/), [GitHub hummingbot](https://github.com/hummingbot/hummingbot)
+- Controllers listed: market making (pmm_simple, pmm_dynamic, dman_maker_v2), directional (bollinger_v1/v2, bollingrid, macd_bb_v1, supertrend_v1, ai_livestream, dman_v3), and generic (grid_strike, multi_grid_strike, xemm_multiple_levels, arbitrage_controller, stat_arb, hedge_asset, pmm_v1, pmm_mister, quantum_grid_allocator, lp_rebalancer). — [Hummingbot controllers](https://hummingbot.org/strategies/v2-strategies/controllers/)
+
+**Jesse**
+- jesse-ai/jesse: ~8.7k stars, 1.3k forks, MIT. A framework where you write your own strategy, not a ready strategy. Supports spot and futures. Has built-in risk helpers (stop-loss/take-profit orders, sizing as % of balance via `utils.size_to_qty`) and handles partial fills. Snapshot 2026-10-29. — [GitHub Jesse](https://github.com/jesse-ai/jesse)
+
+**OctoBot**
+- Drakkar-Software/OctoBot: ~6.6k stars, 1.3k forks, GPL-3.0+. Strategies: grid, DCA, crypto baskets, AI (OpenAI/Ollama), TradingView alerts, market making. Spot on Binance, Coinbase, Hyperliquid, MEXC, plus others. Snapshot 2026-09-19. — [GitHub OctoBot](https://github.com/drakkar-software/octobot)
+
+**Passivbot**
+- enarjord/passivbot: ~2.2k stars, 701 forks, Unlicense. v9.0.0 released 2026-12-05. It is a contrarian market maker for **perpetual futures**, and the README does not mention spot. The default `trailing_martingale` strategy adds to a position as price moves against it, within exposure limits. "Unstucking" realizes small losses on stuck positions over time, with an account-wide loss gate. "Forager" picks markets by volume, volatility and directionality. — [GitHub Passivbot](https://github.com/enarjord/passivbot)
+
+**Commercial bots (core logic)**
+- Pionex Grid: buys low and sells high within a range. Above the upper limit it has sold everything, and below the lower limit it holds a full position and stops trading until price returns. Only "Trailing up" exists; there is no trailing down. Optional TP/SL (price, or PnL% on grid profit + trend PnL) sells all grid positions when hit. 0.05% fee per trade. — [Pionex Grid FAQ](https://intercom.help/pionex/en/articles/15500905-grid-trading-bot-faq)
+- Binance: Spot Grid is "ideal for sideways markets". Spot DCA buys or sells gradually. The Rebalancing bot holds a target allocation. Auto-Invest makes scheduled DCA buys. The blog gives only generic TP/SL advice. — [Binance blog: trading bots guide](https://www.binance.com/en/blog/all/binance-trading-bots-a-guide-to-automate-your-crypto-trading-2261278791783674500)
+- The "DCA bot" as most vendors sell it (3Commas, Cryptohopper, Bitsgap, Pionex/KuCoin) places a base order, then larger safety orders as price falls, then closes everything when the weighted-average entry reaches the TP target. That is a downward grid, not true time-based DCA (VENDOR source: Cryptohopper). — [Cryptohopper DCA comparison](https://www.cryptohopper.com/blog/dca-bot-an-honest-comparison-vendors-won-t-publish-13428)
+- 3Commas DCA's safety-order volume scale above 1.0 makes each safety order larger than the last. Its API parameter is literally `martingale_volume_coefficient` (VENDOR-competitor source: HaasOnline). — [HaasOnline: why grid bots blow up](https://haasonline.com/blog/why-most-grid-trading-bots-blow-up)
+
+### Inferences
+- NFI's popularity looks less like proof of edge and more like convenience: a maintained, free, plug-and-play 5m multi-pair system with a large community. Its loss design averages down and then grinds back out, which is close to the commercial DCA-bot model, with many entry filters added on top.
+- NFI's very wide stops (10–20% doom, 100% on rebuy) and default position adjustment mean its success depends on coins mean-reverting. That is the same structural bet as DCA/grid bots.
+- Open-source tools have split into "framework" (Jesse, Hummingbot V2, freqtrade core) and "ready strategy" (NFI, OctoBot presets). Passivbot no longer fits a spot comparison.
+
+### Gaps
+- Could not get exact NFI X7/X8 grind level thresholds, derisk percentages, or stake-split rules. The DeepWiki summary omits them, and the source file (`NostalgiaForInfinityX7.py`) was not read in full.
+- Did not verify Cryptohopper's own strategy set or 3Commas grid/DCA defaults from first-party docs.
+- Hummingbot per-controller triple-barrier fields (stop_loss/take_profit/time_limit/trailing_stop/cooldown) were not on the docs pages fetched. Controller source code would be needed.
+- The freqtrade core licence was not shown on the page fetched. It is GPL-3.0 per general knowledge, but that is not verified here.
+
+## Q2. What do users report about live vs backtest/dry-run results?
+
+### Takeaway
+No independent, verifiable live track record was found for NFI or for any commercial bot. Evidence is either the developers' own backtests, which are often fitted on the full history with no hold-out, or anecdotes. The well-known freqtrade backtest pitfalls all inflate backtests compared with live: slippage, unfilled limit orders, lookahead bias, and same-candle ROI/trailing-stop exits. Grid and DCA users mostly report "roughly flat-to-modest after fees", with gains in ranges given back in trends.
+
+### Cited Findings
+- freqtrade backtesting traps: backtests assume every limit order fills. Slippage destroys strategies whose average profit per trade is under about 0.5%, especially on low-volume pairs. Lookahead bias happens because signals are computed over the whole dataframe. Tight trailing stops or ROI on 1h candles create fake profits (one example went from $2,500 to $65,150 in 11 days in backtest, which is not achievable live). An EMA crossover made +11% on 1h candles and the profit vanished when rerun on 5m candles with 1h signals. Warning sign: average trade duration shorter than the candle. — [Brook Miles: Backtesting Traps](https://brookmiles.github.io/freqtrade-stuff/2021/04/12/backtesting-traps)
+- Protections only take part in backtests/hyperopt if `--enable-protections` is set, and VolumePairList does not support backtesting. NFI recommends a volume pairlist, so NFI backtests use a static pairlist and live runs a dynamic one. — [freqtrade docs: plugins/protections](https://www.freqtrade.io/en/stable/plugins/#protections)
+- NFI PR #1367: the improvement from 20 losses to 0 was fitted on all seven backtest windows, with "no held-out year" and no live validation claimed. — [NFI PR #1367](https://github.com/iterativv/NostalgiaForInfinity/pull/1367)
+- ANECDOTAL (dev.to, the author calls the figures "illustrative", and it was a BTC perp grid on Gate.io at 2x, not spot): six months of grid trading gave small gains in ranging months, most of it given back in trends, net "roughly flat-to-modest after fees". Mistakes listed: range too tight (bot idle for two weeks after a $3k BTC move), no drawdown stop, over-leverage, and funding paid while long-gridding a downtrend. — [dev.to grid bot 6 months](https://dev.to/joe_hans_6c082d6c1caf189f/i-ran-a-gateio-btc-grid-bot-for-6-months-real-returns-and-3-fatal-mistakes-2i1p)
+- ANECDOTAL/VENDOR (Cryptohopper): the only number given is one self-reported user whose bear-market DCA bot reached an average entry about 34% below their manual buys over eight months. The page itself says this is not verified and not typical, and that no original market data was computed. — [Cryptohopper DCA comparison](https://www.cryptohopper.com/blog/dca-bot-an-honest-comparison-vendors-won-t-publish-13428)
+- Trustpilot/G2 review pages exist for Pionex and 3Commas, but their contents were not fetched or verified here. — [Trustpilot Pionex](https://www.trustpilot.com/review/Pionex.com), [G2 3Commas](https://www.g2.com/products/3commas)
+
+### Inferences
+- When a strategy is tuned by adding filters until the past losses go away (the NFI PR style), backtests overstate live results unless out-of-sample checks are run. A bot builder should expect live results meaningfully below backtest and should require a dry-run period first.
+- 5m strategies with many small trades are the most exposed to slippage and fee drag. NFI fits that profile, so fee tier and pair liquidity matter a lot.
+
+### Gaps
+- No Reddit (r/freqtrade, r/algotrading) threads with NFI live P&L were found by search in this session. The freqtrade Discord, where NFI live results are mainly shared, cannot be searched.
+- No audited or independent performance stats for 3Commas, Pionex, Binance or Cryptohopper bots were found. Vendors publish marketing "APY" figures only, and none were captured here.
+- Trustpilot review contents were not read, so I cannot characterise complaint themes with citations.
+
+## Q3. Which loss-control features are widely used, and what consistently fails or helps survival?
+
+### Takeaway
+In freqtrade the standard toolkit is four protections: CooldownPeriod, StoplossGuard, MaxDrawdown and LowProfitPairs. Pair locks, AgeFilter/VolatilityFilter pairlist filters, and blacklisting leveraged tokens are common too. Across all products, the same failure appears every time: grid and DCA/martingale bots sold for ranges blow up or stall when price trends down out of the range, because they average down with growing size and no exit. Survival is credited to wide ranges, low or no leverage, an external drawdown or stop-loss limit, capping safety-order ladders, and filtering entries (not trading in bad regimes).
+
+### Cited Findings
+- freqtrade protections. **StoplossGuard** locks trading after `trade_limit` stoploss exits within a lookback (per pair or global, optional `only_per_side`, `required_profit`). **MaxDrawdown** halts trading when drawdown exceeds `max_allowed_drawdown`; `calculation_mode: "equity"` is recommended for new setups. **LowProfitPairs** locks a pair whose profit over the lookback is below `required_profit`. **CooldownPeriod** locks a pair for N candles after any exit. — [freqtrade docs](https://www.freqtrade.io/en/stable/plugins/#protections)
+- Docs example for a 1h strategy: CooldownPeriod 5 candles; MaxDrawdown equity mode, 48-candle lookback, trade_limit 20, 20% max DD, 4-candle stop; StoplossGuard 24-candle lookback, trade_limit 4, 2-candle stop; LowProfitPairs 6-candle lookback, trade_limit 2, required_profit 0.02, 60-candle stop; LowProfitPairs 24-candle lookback, trade_limit 4, required 0.01, 2-candle stop. — [freqtrade docs](https://www.freqtrade.io/en/stable/plugins/#protections)
+- Pairlist filters: AgeFilter drops pairs listed fewer than `min_days_listed` days (default 10). VolatilityFilter keeps pairs inside a volatility band. — [freqtrade docs](https://www.freqtrade.io/en/stable/plugins/#protections)
+- NFI-specific: it controls losses through entry-protection chains plus wide doom stops and grinding/derisk, not through freqtrade's generic protections. It also blacklists leveraged tokens. — [NFI README](https://github.com/iterativv/NostalgiaForInfinity), [DeepWiki](https://deepwiki.com/iterativv/NostalgiaForInfinity/2.3-nostalgiaforinfinityx7-overview), [PR #1367](https://github.com/iterativv/NostalgiaForInfinity/pull/1367)
+- Grid failure modes (VENDOR-competitor HaasOnline). "Stall": a trend fills one side of the ladder, the bot stops cycling and holds inventory that is marked down. "Bleed": growing order sizes push break-even further away. Pionex has no trailing-down, so when price exits below range "All investments have been fully acquired" and the only ways out are a stop-loss or a manual reset. Bitsgap's Trailing Down adds capital as price falls. Coverage rule of thumb: slots × spread under about 20%. — [HaasOnline](https://haasonline.com/blog/why-most-grid-trading-bots-blow-up); confirmed for Pionex by [Pionex FAQ](https://intercom.help/pionex/en/articles/15500905-grid-trading-bot-faq) (below range = full position, no trailing down)
+- DCA-bot failure modes (VENDOR Cryptohopper). In long downtrends each safety order is lower and larger, capital is used up, and TP stays above spot ("bag-holding"). Other causes: an underfunded ladder, spacing too tight that burns capital in shallow dips, a TP set too high, and a missing stop-loss, which the page calls "a major driver of large losses". — [Cryptohopper](https://www.cryptohopper.com/blog/dca-bot-an-honest-comparison-vendors-won-t-publish-13428)
+- Passivbot's answer to stuck martingale positions is "unstucking": it realizes small losses gradually, limited by a realized-loss memory and an account-wide loss gate. — [Passivbot](https://github.com/enarjord/passivbot)
+- Hummingbot V2 manages each position through Executors with a defined start and finish ("meant to start and finish"), so every position has a lifecycle. — [Hummingbot strategies](https://hummingbot.org/strategies/)
+- ANECDOTAL: the grid user credited survival to lowering leverage from 5x to 2x and adding a balance floor guardrail, and said the lack of a drawdown stop was a mistake. — [dev.to](https://dev.to/joe_hans_6c082d6c1caf189f/i-ran-a-gateio-btc-grid-bot-for-6-months-real-returns-and-3-fatal-mistakes-2i1p)
+
+### Inferences
+Recurring lessons for a spot bot:
+- **What fails consistently:** (1) grid in a trending market, especially a downtrend through the lower bound; (2) DCA/martingale safety-order ladders in long downtrends, ending in bag-holding; (3) strategies with many small-edge trades once fees and slippage are counted; (4) backtests over-fitted by adding filters until past losses disappear.
+- **What gets credited for survival:** regime or entry filtering (NFI's whole approach), a hard account-level drawdown guard (freqtrade MaxDrawdown, external stop), pair-level cooldowns and locks after losses, capped or non-increasing add-on sizes, wide grid ranges sized to volatility, and staying on liquid stablecoin pairs without leveraged tokens.
+- On fast exits: even NFI depends on wide stops plus grinding instead of quick exits. A "fast exit" design would be the opposite of the most popular community strategy. It would trade fewer bag-holds for more realized small losses, which is the trade-off Passivbot's unstucking makes explicitly.
+
+### Gaps
+- No usage statistics showing how many freqtrade users enable each protection. "Widely used" here is based on docs prominence, not survey data.
+- No first-party 3Commas or Cryptohopper docs were read for their stop-loss/trailing/cooldown features. Cryptohopper's own table marks most rivals' risk-tool support as "unverified".
+- Binance's grid/DCA FAQ pages (TP/SL, trailing) were found but not fetched: [Binance Spot Grid FAQ](https://www.binance.com/en/support/faq/d5f441e8ab544a5b98241e00efb3a4ab), [Binance Rebalancing FAQ](https://www.binance.com/en/support/faq/29bbbd2e7fc24085be7a8a7d02779457).

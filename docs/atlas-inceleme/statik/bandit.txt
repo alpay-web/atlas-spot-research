@@ -1,0 +1,1135 @@
+Run started:2026-12-10 20:01:02.862881+00:00
+
+Test results:
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:415:8
+414	                global_enabled = settings.get("lwm_enabled", False) or settings.get("lwm_sell_enabled", False)
+415	        except:
+416	            pass
+417	        
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:800:0
+799	    _init_lwm_table()
+800	except:
+801	    pass
+802	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:825:4
+824	            _GLOBAL_LWM_CONFIG["max_upside_abandon_pct"] = saved_config.get("lwm_max_upside", 3.0)
+825	    except Exception as e:
+826	        pass
+827	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:851:4
+850	            _GLOBAL_LWM_CONFIG["sell_enabled"] = settings.get("lwm_sell_enabled", _GLOBAL_LWM_CONFIG["sell_enabled"])
+851	    except:
+852	        pass
+853	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:1466:8
+1465	            executor.shutdown(wait=False)
+1466	        except:
+1467	            pass
+1468	        _append_log_txt(f"⚠️ Executor shutdown warning: {e}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:1621:8
+1620	            _append_log_txt("🔧 Async DB Writer stopped (Connection closed)")
+1621	        except Exception:
+1622	            pass
+1623	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:1687:8
+1686	            st.experimental_rerun()
+1687	        except Exception:
+1688	            pass
+1689	            
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:1982:8
+1981	            _POSITION_FIX_THREAD["thread"].join(timeout=2.0)
+1982	        except Exception:
+1983	            pass
+1984	    
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./ATLAS_v95.4.py:2159:24
+2158	
+2159	            c.execute(f"INSERT INTO trade_logs ({columns}) VALUES ({placeholders})", tuple(log_data.values()))
+2160	            # --- DÜZELTME SONU ---
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:2253:8
+2252	            c.execute("CREATE INDEX IF NOT EXISTS idx_ta_regime ON trade_analytics(entry_regime)")
+2253	        except:
+2254	            pass
+2255	        
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:2739:15
+2738	            # Fonksiyon henüz tanımlanmadı, main'de çağrılacak
+2739	            if random.randint(1, 100) == 1:
+2740	                _append_log_txt("⏳ start_position_price_monitor henüz tanımlanmadı, main'de çağrılacak")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:2912:12
+2911	                c.execute("DELETE FROM lwm_tracking")
+2912	            except:
+2913	                pass  # Tablo yoksa sorun değil
+2914	        # conn.commit() ve conn.close() SİLİNDİ
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:2928:8
+2927	                _append_log_txt("🧹 LWM: RAM temizlendi")
+2928	        except:
+2929	            pass
+2930	        
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:3093:12
+3092	                _session.close()
+3093	            except:
+3094	                pass
+3095	            _session = None
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:3212:4
+3211	        if isinstance(j, dict) and j.get("code") == -1021: return True
+3212	    except Exception: pass
+3213	    return ("-1021" in (getattr(resp,"text","") or ""))
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:4071:12
+4070	                clear_flag_exit_state(symbol)
+4071	            except:
+4072	                pass
+4073	            
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:4251:8
+4250	                position_quantity = wallet_balance
+4251	        except:
+4252	            pass
+4253	        
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:4665:15
+4664	        except Exception as e:
+4665	            if random.randint(1, 100) == 1:
+4666	                _append_log_txt(f"⚠️ LWM P_UP/Skor okuma hatası ({symbol}): {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:4705:19
+4704	                _lwm_db_save(symbol, data)
+4705	                if random.randint(1, 10) == 1:  # %10 örnekleme
+4706	                    _lwm_log(f"🔄 LWM STATUS RESTORE: {symbol} status='ready_reentry' (filtre başarısız)")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:4708:15
+4707	        except Exception as e:
+4708	            if random.randint(1, 100) == 1:
+4709	                _append_log_txt(f"⚠️ LWM RESTORE hatası ({symbol}): {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:5159:15
+5158	        except Exception as stop_err:
+5159	            if random.randint(1, 100) == 1:
+5160	                _append_log_txt(f"⚠️ LWM stop_tracking hatası ({symbol}): {stop_err}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:5190:8
+5189	                lwm_enabled_global = _GLOBAL_DATA_STORE.get("settings", {}).get("lwm_enabled", False)
+5190	        except:
+5191	            pass
+5192	        
+
+--------------------------------------------------
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Severity: Medium   Confidence: Low
+   CWE: CWE-400 (https://cwe.mitre.org/data/definitions/400.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b113_request_without_timeout.html
+   Location: ./ATLAS_v95.4.py:5250:19
+5249	        url = f"{base_url}/api/v3/ticker/price?symbol={symbol}"
+5250	        response = requests.get(url, timeout=API_CONFIG["timeouts"]["http_request"])
+5251	        
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:5292:12
+5291	                    _monitor_position_prices_worker._shadow_last_update = now_ts
+5292	            except Exception as e:
+5293	                pass  # Shadow hatasında ana işlemi engelleme
+5294	            
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:5413:27
+5412	                    except Exception as e:
+5413	                        if random.randint(1, 100) == 1:
+5414	                            _append_log_txt(f"⚠️ Smart Exit monitor hatası: {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:5536:39
+5535	                                except Exception as score_err:
+5536	                                    if random.randint(1, 100) == 1:
+5537	                                        _append_log_txt(f"⚠️ FLAG_EXIT score hatası: {score_err}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:5540:27
+5539	                    except Exception as e:
+5540	                        if random.randint(1, 100) == 1:
+5541	                            _append_log_txt(f"⚠️ FLAG_EXIT monitor hatası: {e}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:5722:16
+5721	                        )
+5722	                except Exception as submit_error:
+5723	                    pass  # ✅ v51: Log spam önle
+5724	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:5729:8
+5728	            _append_log_txt(f"UYARI: WS JSON parse hatası: {e} | Gelen Mesaj (ilk 150 karakter): {message[:150]}...")
+5729	        except Exception:
+5730	            # ✅ CRITICAL: Log write failed (disk full, etc.) - don't crash WebSocket!
+5731	            pass  # Silently continue - WebSocket must stay alive
+5732	    except Exception as e:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:5735:8
+5734	            _append_log_txt(f"HATA: WS Mesaj işleme hatası: {e}")
+5735	        except Exception:
+5736	            # ✅ CRITICAL: Log write failed - don't crash WebSocket!
+5737	            pass  # Silently continue
+5738	def _ws_on_error(ws, error):
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:5864:20
+5863	                            ws_app.close()
+5864	                    except:
+5865	                        pass
+5866	                    # Thread daemon olduğu için join'e gerek yok, ama referansları temizle
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:5896:4
+5895	            ws_app.close()
+5896	    except:
+5897	        pass
+5898	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:6264:12
+6263	                    live_px = D(str(ws_data["live_price"]))
+6264	            except:
+6265	                pass
+6266	            
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:6356:4
+6355	            price_source = "WS"
+6356	    except:
+6357	        pass
+6358	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:8003:12
+8002	                    vol_reason = f"VOL({vol_ratio:.1f}x)"
+8003	            except:
+8004	                pass
+8005	        
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: ./ATLAS_v95.4.py:8547:16
+8546	    ], axis=1)
+8547	    data_hash = hashlib.md5(data_sample.to_json().encode()).hexdigest()
+8548	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:8649:4
+8648	        conn.close()
+8649	    except Exception as e:
+8650	        pass  # Sessizce devam et
+8651	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:8661:4
+8660	        return st.session_state.get("shadow_trading_enabled", True)
+8661	    except:
+8662	        pass
+8663	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:8668:4
+8667	            return _GLOBAL_DATA_STORE.get("settings", {}).get("shadow_trading_enabled", True)
+8668	    except:
+8669	        pass
+8670	    
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:8739:11
+8738	        # ✅ v53.66: %1 örneklemeli hata loglama
+8739	        if random.random() < 0.01:
+8740	            _append_log_txt(f"⚠️ SHADOW LOG ERROR: {type(e).__name__}: {str(e)[:100]}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:8800:11
+8799	        # ✅ v53.66: %1 örneklemeli hata loglama
+8800	        if random.random() < 0.01:
+8801	            _append_log_txt(f"⚠️ SHADOW CLOSE ERROR: {type(e).__name__}: {str(e)[:100]}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:8858:20
+8857	                            pnl_pct = (current_price - entry_price) / entry_price * 100
+8858	                    except:
+8859	                        pass
+8860	            else:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:8878:20
+8877	                            pnl_pct = (current_price - entry_price) / entry_price * 100
+8878	                    except:
+8879	                        pass
+8880	            
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:8893:11
+8892	        # ✅ v53.66: %1 örneklemeli hata loglama
+8893	        if random.random() < 0.01:
+8894	            _append_log_txt(f"⚠️ SHADOW UPDATE ERROR: {type(e).__name__}: {str(e)[:100]}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:8989:11
+8988	        # ✅ v53.66: %1 örneklemeli hata loglama
+8989	        if random.random() < 0.01:
+8990	            _append_log_txt(f"⚠️ SHADOW REPORT ERROR: {type(e).__name__}: {str(e)[:100]}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:9175:16
+9174	                        fail_reasons.append(f"DIV_BLOCK({bearish_div:.0%})")
+9175	                except:
+9176	                    pass
+9177	            
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:9190:16
+9189	                        fail_reasons.append(f"STM_BLOCK({stm_direction}, {stm_momentum:.1f}%)")
+9190	                except:
+9191	                    pass
+9192	            
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:10009:11
+10008	    except Exception as e:
+10009	        if random.random() < 0.01:
+10010	            _append_log_txt(f"⚠️ TF Score hesaplama hatası: {e}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10111:4
+10110	                macd_hist_1h_prev_bps = (macd_hist_1h_prev / current_price) * 10000
+10111	    except:
+10112	        pass
+10113	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10125:4
+10124	            divergence_result = detect_rsi_divergence_leading(close_1h, rsi_1h_series, lookback=divergence_lookback)
+10125	    except:
+10126	        pass
+10127	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10137:4
+10136	            volume_spike_result = detect_volume_spike_leading(df_15m, lookback=volume_spike_lookback, spike_threshold=volume_spike_threshold)
+10137	    except:
+10138	        pass
+10139	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10149:4
+10148	            stm_result = detect_short_term_momentum_leading(df_15m, lookback=stm_lookback)
+10149	    except:
+10150	        pass
+10151	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10177:4
+10176	                    candle_blocked = True
+10177	    except:
+10178	        pass
+10179	    
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:10183:11
+10182	        # ✅ v53.48: Yetersiz veri logla (örnekleme ile - %10)
+10183	        if random.random() < 0.10:
+10184	            missing = []
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:10280:7
+10279	    # ✅ v53.48: Debug log (örnekleme ile - %5)
+10280	    if random.random() < 0.05:
+10281	        _append_log_txt(f"📊 MOM_DEBUG: {symbol} | Dir_15m={momentum_dir_15m:+.0f}, Dir_1h={momentum_dir_1h:+.0f}, Dir_4h={momentum_dir_4h:+.0f} | Aligned={momentum_aligned:+.1f}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10333:16
+10332	                    log_shadow_trade(symbol, _shadow_price, "DIV_BLOCK", reason, SCORE)
+10333	                except:
+10334	                    pass
+10335	        
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10347:16
+10346	                    log_shadow_trade(symbol, _shadow_price, "VOL_BLOCK", reason, SCORE)
+10347	                except:
+10348	                    pass
+10349	        
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10361:16
+10360	                    log_shadow_trade(symbol, _shadow_price, "STM_BLOCK", reason, SCORE)
+10361	                except:
+10362	                    pass
+10363	        
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10379:16
+10378	                    log_shadow_trade(symbol, _shadow_price, "CANDLE_BLOCK", reason, SCORE)
+10379	                except:
+10380	                    pass
+10381	        
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10393:16
+10392	                    log_shadow_trade(symbol, _shadow_price, "MOM_BLOCK", reason, SCORE)
+10393	                except:
+10394	                    pass
+10395	        
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10411:12
+10410	                log_shadow_trade(symbol, _shadow_price, "RSI_OVERBOUGHT_BLOCK", reason, SCORE)
+10411	            except:
+10412	                pass
+10413	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10429:12
+10428	                log_shadow_trade(symbol, _shadow_price, "RSI_BLOCK", reason, SCORE)
+10429	            except:
+10430	                pass
+10431	    
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:10981:27
+10980	                        # Log sadece %1 örnekleme
+10981	                        if random.randint(1, 100) == 1:
+10982	                            _append_log_txt(f"🎯 COIN EXIT: {symbol} - EXIT eşiği {coin_exit} (kaynak: {sltp_config.get('source', 'unknown')})")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:10983:16
+10982	                            _append_log_txt(f"🎯 COIN EXIT: {symbol} - EXIT eşiği {coin_exit} (kaynak: {sltp_config.get('source', 'unknown')})")
+10983	                except:
+10984	                    pass
+10985	            
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:11027:12
+11026	                    _GLOBAL_DATA_STORE["score_values"][symbol] = score
+11027	            except:
+11028	                pass
+11029	            
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:11049:16
+11048	                            return None, last_idx
+11049	                except Exception as e:
+11050	                    pass
+11051	                
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11068:31
+11067	                        if not macd_ok:
+11068	                            if random.random() < 0.05:  # %5 örnekleme
+11069	                                _append_log_txt(f"📊 MACD RISING BLOCK: {symbol} BUY engellendi (Hist={macd_hist_bps:.2f}bps, Prev={macd_hist_prev_bps:.2f}bps)")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:11071:16
+11070	                            return None, last_idx
+11071	                except Exception as e:
+11072	                    pass
+11073	                
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11101:27
+11100	                    if rsi_fails:
+11101	                        if random.random() < 0.10:  # %10 örnekleme
+11102	                            _append_log_txt(f"📊 RSI_ENTRY_BLOCK: {symbol} BUY engellendi ({', '.join(rsi_fails)})")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:11104:16
+11103	                        return None, last_idx
+11104	                except Exception as e:
+11105	                    pass
+11106	                
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11117:31
+11116	                        if bearish_div >= div_threshold:
+11117	                            if random.random() < 0.10:  # %10 örnekleme
+11118	                                _append_log_txt(f"📊 DIV_ENTRY_BLOCK: {symbol} BUY engellendi (Bearish Div={bearish_div:.0%})")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:11120:16
+11119	                            return None, last_idx
+11120	                except Exception as e:
+11121	                    pass
+11122	                
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11134:31
+11133	                        if stm_direction in ["DOWN", "STRONG_DOWN"] and stm_momentum <= stm_threshold:
+11134	                            if random.random() < 0.10:  # %10 örnekleme
+11135	                                _append_log_txt(f"📊 STM_ENTRY_BLOCK: {symbol} BUY engellendi ({stm_direction}, Mom={stm_momentum:.1f}%)")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:11137:16
+11136	                            return None, last_idx
+11137	                except Exception as e:
+11138	                    pass
+11139	                
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11148:15
+11147	        except Exception as e:
+11148	            if random.random() < 0.01:
+11149	                _append_log_txt(f"⚠️ Score Engine hatası: {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11506:15
+11505	            take_profit_pct = sltp_tp
+11506	            if random.randint(1, 50) == 1:
+11507	                _append_log_txt(f"🎯 PRESET SL/TP: {symbol} - Sabit SL={stop_loss_pct}%, TP={take_profit_pct}% (kaynak: {sltp_source})")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11510:11
+11509	        # ✅ v8 DEBUG: SL/TP modunu logla (her 100 işlemde 1)
+11510	        if random.randint(1, 100) == 1:
+11511	            _append_log_txt(f"🔧 SL/TP DEBUG: {symbol} - Mod={sl_tp_mode}, SL={stop_loss_pct}%, TP={take_profit_pct}%, Kaynak={sltp_source}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11523:15
+11522	            atr_tp_mult = sltp_tp
+11523	            if random.randint(1, 50) == 1:
+11524	                _append_log_txt(f"🎯 PRESET SL/TP: {symbol} - ATR {atr_sl_mult}×/{atr_tp_mult}× (kaynak: {sltp_source})")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11564:23
+11563	                except Exception as e:
+11564	                    if random.randint(1, 100) == 1:
+11565	                        _append_log_txt(f"⚠️ ATR SL/TP yerinde hesaplama hatası ({symbol}): {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11584:15
+11583	        except Exception as e:
+11584	            if random.randint(1, 100) == 1:
+11585	                _append_log_txt(f"⚠️ Kill-switch kontrol hatası: {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:11715:54
+11714	            # Retry stats loglama (her 10 işlemde 1)
+11715	            if retry_stats.get("attempts", 0) > 1 and random.randint(1, 10) == 1:
+11716	                _append_log_txt(f"📊 DYNAMIC_SLIP STATS: {symbol} | Attempts={retry_stats['attempts']} Level={retry_stats['passed_level']} Slip={retry_stats['final_slip_pct']:.3f}%")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:11840:24
+11839	                                    _append_log_txt(f"🛑 LWM DURDURULDU: {symbol} normal BUY ile pozisyon açıldı (DRY-RUN)")
+11840	                        except Exception as e:
+11841	                            pass
+11842	                else:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:12926:32
+12925	                                                current_prices[sym] = ws_data["live_price"]
+12926	                                except:
+12927	                                    pass
+12928	                                
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:12953:44
+12952	                                                    current_prices[sym] = float(data["price"])
+12953	                                            except:
+12954	                                                pass
+12955	                                    except:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:12955:36
+12954	                                                pass
+12955	                                    except:
+12956	                                        pass
+12957	                                
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:13615:8
+13614	                    st.info(f"📊 **Güncel ATR Değerleri** ({sample_symbol}): SL = %{sample_sl:.2f} | TP = %{sample_tp:.2f}")
+13615	        except:
+13616	            pass
+13617	    
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:13914:16
+13913	                    remaining = f" ({remaining_sec/60:.0f} dk kaldı)"
+13914	                except:
+13915	                    pass
+13916	            st.error(f"⏸️ Trading DURAKLATILDI{remaining}: {ks_status.get('pause_reason', '')}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:14823:27
+14822	                    if smc_result["signal"] is None:
+14823	                        if random.randint(1, 100) == 1:  # ✅ v8 FIX: %1 örnekleme - UI donmasını önler
+14824	                            _append_log_txt(f"🔷 SMC FILTER: {symbol} {final_sig} engellendi (SMC sinyali yok)")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:14828:27
+14827	                    elif smc_result["signal"] != final_sig:
+14828	                        if random.randint(1, 100) == 1:  # ✅ v8 FIX: %1 örnekleme - UI donmasını önler
+14829	                            _append_log_txt(f"🔷 SMC FILTER: {symbol} {final_sig} engellendi (SMC: {smc_result['signal']})")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:14870:31
+14869	                            # SMC EXIT onayladı
+14870	                            if random.randint(1, 100) == 1:
+14871	                                _append_log_txt(f"✅ SMC EXIT FILTER: {symbol} EXIT onaylandı (SMC: {raw_signal}, güç: {raw_strength}, reasons: {reasons})")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:14929:12
+14928	                    ws_ref_px = D(str(ws_data["live_price"]))
+14929	            except:
+14930	                pass
+14931	            
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:14935:19
+14934	                # Log sadece %1 örnekleme
+14935	                if random.randint(1, 100) == 1:
+14936	                    _append_log_txt(f"📡 WS ref_px: {symbol} = {ref_px:.6f}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:14939:19
+14938	                ref_px = signal_ref_price(df_live, final_idx, final_sig)
+14939	                if random.randint(1, 100) == 1:
+14940	                    _append_log_txt(f"📊 KLINE ref_px (fallback): {symbol} = {ref_px:.6f}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:14984:19
+14983	            except Exception as e:
+14984	                if random.randint(1, 100) == 1:
+14985	                    _append_log_txt(f"⚠️ LWM display hatası ({symbol}): {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:15005:15
+15004	        except Exception as e:
+15005	            if random.randint(1, 100) == 1:
+15006	                _append_log_txt(f"⚠️ MTF display hatası ({symbol}): {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:15078:15
+15077	        except Exception as e:
+15078	            if random.randint(1, 100) == 1:
+15079	                _append_log_txt(f"⚠️ Sentiment display hatası ({symbol}): {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:15122:19
+15121	            except Exception as e:
+15122	                if random.randint(1, 100) == 1:
+15123	                    _append_log_txt(f"⚠️ ATR SL display hatası ({symbol}): {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:15195:15
+15194	            # ✅ v52 FIX: Hataları logla (%1 örnekleme - dar boğaz önleme)
+15195	            if random.randint(1, 100) == 1:
+15196	                _append_log_txt(f"⚠️ Smart Exit hatası ({symbol}): {e}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:15328:8
+15327	                _GLOBAL_DATA_STORE["ui_signals"][symbol] = signal_display
+15328	        except:
+15329	            pass
+15330	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:15677:12
+15676	                            st.session_state[session_key] = now
+15677	            except Exception as e:
+15678	                pass  # Sessizce geç
+15679	
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:15876:23
+15875	                except Exception as e:
+15876	                    if random.randint(1, 100) == 1:
+15877	                        _append_log_txt(f"⚠️ Smart Exit UI display hatası: {e}")
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ./ATLAS_v95.4.py:15960:11
+15959	    except Exception as e:
+15960	        if random.randint(1, 100) == 1:
+15961	            _append_log_txt(f"⚠️ PnL hesaplaması hatası: {e}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:16010:28
+16009	                                remaining = f" ({remaining_sec/60:.0f} dk kaldı)"
+16010	                            except:
+16011	                                pass
+16012	                        st.error(f"🛡️ **KILL-SWITCH AKTİF:** Trading duraklatıldı{remaining}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:16015:12
+16014	                        st.warning(f"🛡️ Duraklatılmış coinler: {', '.join(ks_status['paused_coins'].keys())}")
+16015	            except:
+16016	                pass
+16017	    except Exception as e:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./ATLAS_v95.4.py:16017:4
+16016	                pass
+16017	    except Exception as e:
+16018	        pass  # Analytics henüz veri yoksa sessizce geç
+16019	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 11881
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 102
+		Medium: 2
+		High: 1
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 1
+		Medium: 1
+		High: 103
+Files skipped (0):
