@@ -13,3 +13,7 @@
 - Testler: 17 (birim + Hypothesis), ruff/bandit temiz, sır taraması temiz.
 - Repo kullanım haritası: lab/REPO_KULLANIMI.md.
 - Açık iş: süreklilik. Bulut arka plan süreci tur bitince ölür; Mac çevrimdışı.
+
+## 2026-12-11 06:06 UTC nöbet
+- Lab çalışıyor (93 parite). Kapanan işlem: 1. Açık işlemler yalnız V07/V09 (G1 ve rastgele); ATLAS kapıları (G0) ve G2 sabah saatlerinde hiç tetiklenmedi.
+- Kullanıcı: Mac bu akşamdan itibaren açık kalacak → lab/mac/LAB_BASLAT.command ile 7/24 oraya taşınacak.
