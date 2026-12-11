@@ -1,11 +1,12 @@
 {
- "ts": 1796980340155,
- "time_utc": "2026-12-11 09:12:20",
+ "ts": 1796980940171,
+ "time_utc": "2026-12-11 09:22:20",
  "symbols": 93,
  "open": {
   "V05": [
    "BINANCE:JSTUSDT",
-   "BINANCE:SENTUSDT"
+   "BINANCE:SENTUSDT",
+   "BINANCE:BIANRENSHENGUSDT"
   ],
   "V06": [
    "BINANCE:JSTUSDT"
@@ -22,7 +23,8 @@
   ],
   "V11": [
    "BINANCE:JSTUSDT",
-   "BINANCE:SENTUSDT"
+   "BINANCE:SENTUSDT",
+   "BINANCE:BIANRENSHENGUSDT"
   ],
   "V12": [
    "BINANCE:JSTUSDT"
@@ -53,7 +55,12 @@
    "BINANCE:HYPEUSDT"
   ],
   "V23": [
-   "BINANCE:LTCUSDT"
+   "BINANCE:LTCUSDT",
+   "BINANCE:ALGOUSDT"
+  ],
+  "V24": [
+   "BINANCE:JSTUSDT",
+   "BINANCE:BIANRENSHENGUSDT"
   ]
  }
 }

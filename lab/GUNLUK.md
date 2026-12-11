@@ -111,3 +111,27 @@
 - V15/V16 çıkışı B2 ile yenilenen kotasyondan (0,1146) doldu: %-3,57. Kayıtlı en kötü an (%-0,67) yalnız bid'e bakıyor, bu yüzden düşüşü göremedi.
 - Ders: çıkış kuralları bayat bid'e baktığı için çöküşte geç kalıyor. Kayıtlı varyantlar değişmez; ileride çıkış kararlarını
   min(bid, son fiyat) ile veren bir çıkış ailesi yeni varyant olarak düşünülebilir (gerekçe: veri kalitesi, parametre ayarı değil).
+
+## 2026-12-11 09:31 UTC nöbet
+- Mac çevrimdışı. V24 eklendi (G1+E8 taze fiyatla çıkış). 24 varyant.
+- Toplam 110 kapanan işlem, 9 kazanan, -32.19 USDT.
+  - V01: 2 işlem, 0 kazanan, -1.43 USDT (ort. %-1.43)
+  - V02: 1 işlem, 0 kazanan, -1.57 USDT (ort. %-3.14)
+  - V03: 2 işlem, 0 kazanan, -1.67 USDT (ort. %-1.67)
+  - V04: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V05: 13 işlem, 2 kazanan, -2.52 USDT (ort. %-0.39)
+  - V06: 3 işlem, 1 kazanan, -0.29 USDT (ort. %-0.19)
+  - V07: 6 işlem, 0 kazanan, -2.46 USDT (ort. %-0.82)
+  - V08: 16 işlem, 0 kazanan, -1.85 USDT (ort. %-0.23)
+  - V09: 5 işlem, 0 kazanan, -4.14 USDT (ort. %-1.66)
+  - V10: 1 işlem, 0 kazanan, -0.10 USDT (ort. %-0.20)
+  - V11: 13 işlem, 2 kazanan, -2.52 USDT (ort. %-0.39)
+  - V12: 3 işlem, 1 kazanan, -0.29 USDT (ort. %-0.19)
+  - V13: 1 işlem, 0 kazanan, -0.70 USDT (ort. %-1.40)
+  - V15: 7 işlem, 1 kazanan, -3.23 USDT (ort. %-0.92)
+  - V16: 7 işlem, 1 kazanan, -3.23 USDT (ort. %-0.92)
+  - V17: 3 işlem, 1 kazanan, -1.79 USDT (ort. %-1.19)
+  - V18: 16 işlem, 0 kazanan, -2.96 USDT (ort. %-0.37)
+  - V19: 5 işlem, 0 kazanan, -0.67 USDT (ort. %-0.27)
+  - V20: 5 işlem, 0 kazanan, -0.67 USDT (ort. %-0.27)
+- B1/B2 eş kural: V01/V13: B1 %-1.43 (2), B2 %-1.40 (1); V05/V15: B1 %-0.39 (13), B2 %-0.92 (7); V11/V16: B1 %-0.39 (13), B2 %-0.92 (7); V09/V17: B1 %-1.66 (5), B2 %-1.19 (3); V08/V18: B1 %-0.23 (16), B2 %-0.37 (16)
