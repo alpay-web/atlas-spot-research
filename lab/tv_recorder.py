@@ -19,9 +19,11 @@ COLS = ["close", "bid", "ask", "volume", "change|1", "change|5", "change|15", "c
 
 
 def post(url, body):
-    req = urllib.request.Request(url, data=json.dumps(body).encode(),
+    if url not in (SCAN_COIN, SCAN_CRYPTO):   # yalnızca halka açık TradingView tarayıcısı; kimlik doğrulama yok
+        raise ValueError(f"izin verilmeyen adres: {url}")
+    req = urllib.request.Request(url, data=json.dumps(body).encode(),  # noqa: S310 - adres sabit listeyle sınırlı
                                  headers={"Content-Type": "application/json", "User-Agent": "atlas-research/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310
         return json.loads(r.read())
 
 

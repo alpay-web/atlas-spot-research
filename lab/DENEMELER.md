@@ -1,0 +1,30 @@
+# Deneme kaydı
+
+Kural: bir varyant buraya yazıldıktan sonra parametresi değişmez; değişiklik = yeni varyant.
+Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 12** (R0 kontrolleri dahil).
+
+Ortak koşullar (hepsi için): 50 USDT/işlem, en fazla 3 açık pozisyon, aynı paritede çıkıştan sonra 15 dk bekleme,
+emir bir sonraki TradingView görüntüsünün ask/bid fiyatından dolar (~10 sn gecikme), komisyon her yönde %0,1.
+Evren: TradingView piyasa değeri top-100 içinde Binance spot USDT paritesi olanlar; sarılmış/sabit/tokenize hisse
+varlıkları hariç (WBETH, WBTC, RWUSD, BNSOL, NVDAB, SPCXB, U). Canlı başlangıç: 2026-12-11.
+
+| Varyant | Giriş | Çıkış | Veto F1 | Gerekçe |
+|---|---|---|---|---|
+| V01 | G0 ATLAS kapıları (TV yaklaşığı) | E0 %1 iz süren | yok | ATLAS'ın bugünkü mantığının referansı |
+| V02 | G0 | E2 hızlı (-%2,5 felaket, 30 dk'da +20 bp yoksa çık, 24 s) | yok | "Hızlı karar, kaybı küçült" isteği; sadece çıkış farkı |
+| V03 | G0 | E4 sıkılaşan iz + başabaş | yok | E2 + kârı koruma |
+| V04 | G0 | E4 | var | Vetoların katkısını V03'e göre ölçmek |
+| V05 | G1 erken momentum | E4 | var | ATLAS kapıları geç kalıyor mu? (RSI 75-85 aşırı ısınmış bölge) |
+| V06 | G2 BB kırılımı + ADX | E4 | var | Kırılım tipi giriş |
+| V07 | G1 | E0 | yok | Erken giriş + ATLAS çıkışı |
+| V08 | R0 rastgele | E4 | var | Kontrol: çıkış+veto tek başına ne yapıyor |
+| V09 | R0 rastgele | E0 | yok | Kontrol: maliyet tabanı (sıfır sinyal) |
+| V10 | G0 | E5 (E4 + BTC şoku çıkışı) | var | BTC küçük altcoinlere ~1 dk önde gidiyor bulgusu |
+| V11 | G1 | E5 | var | 〃 |
+| V12 | G2 | E5 | var | 〃 |
+
+Veto F1: spread > 5 bp, BTC 5 dk değişim < -%0,3, UTC 00-06 (Asya gecesi, likidite ~%30 düşük).
+
+Değerlendirme (önceden ilan edildi, sonradan değişmez): bir varyant "umut verici" sayılmak için
+(1) en az 30 kapanmış işlem, (2) maliyet sonrası ortalama > 0 bp ve rastgele kontrolden (V08/V09) iyi,
+(3) 12 denemeye göre düzeltilmiş Sharpe olasılığı > 0,95. Bunlar sağlanmadan gerçek parayla ilgili hiçbir karar yok.
