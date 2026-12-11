@@ -140,3 +140,12 @@
 - Canlı laboratuvar 09:22 UTC'de durdu: bulut ağı scanner.tradingview.com'a 403 veriyor (izin kalkmış). Aşılmadı. Mac bağlantısı ücretsiz planda kapalı (bilgisayar araçları ücretli plan istiyor).
 - Çözüm yolları: TradingView iznini yeniden vermek (claude.ai > Ayarlar > Yetenekler) ya da ücretli plan + Mac.
 - Bu arada keşif 1 yapıldı: docs/kesif/KESIF_1.md. Canlı veri toplanamadığı için yeni varyant eklenmedi.
+
+## 2026-12-11 22:15 (İstanbul) — Mac'e taşındı
+- Yeni oturum. Mac bağlı (bilgisayar araçları açık). Lab Mac'te çalışıyor: 93 parite, 10 sn aralık, 19:14 UTC'de yeniden başladı.
+- 09:22-19:14 UTC arası 9,8 saatlik boşluk gaps.jsonl'a yazıldı; boşlukta açık kalan pozisyonlar boşluk sonrası ilk fiyattan kapandı
+  (6 işlem, ör. V16/V24 BIANRENSHENG %-2,5/%-2,8). Raporlarda "boşluktan etkilenen" olarak ayrı gösterilecek; varyant kuralları değişmedi.
+- Mac'ten api.binance.com TLS reset (errno 54), Mac'in tarayıcısı da açamadı. Aşılmadı (kural 3). TradingView Mac'ten erişilebilir.
+- TradingView bid/ask bu akşam da bayat (12 ölçümde hiç değişmedi), close ~15-30 sn'de bir güncelleniyor: önceki bulgu doğrulandı.
+- ATLAS için bağımsız ikinci inceleme geçişi eklendi (docs/atlas-inceleme/ikinci_gecis_2026-12-11.md); bulgular ilk incelemeyle örtüşüyor.
+- Kurulum notu: mac/README.md. Sıradaki: saatlik nöbet (Mac'ten veri çek, rapor, günlük, push).
