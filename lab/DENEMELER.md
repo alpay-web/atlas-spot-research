@@ -71,3 +71,12 @@ Bu bir parametre ayarı değil, mantıksal çelişkinin giderilmesi; yine de den
 KITE 09:01-09:03 UTC arasında %-2,6 düştü; TradingView bid'i bu sırada bayat kaldı. E5 kararını bid'e baktığı için
 çöküşü görmedi, çıkış %-3,57'den oldu. V24 = G1 + E8 (E5'in aynısı, ama karar min(bid, son fiyat) ile), veto var, B2 dolum.
 Not: G1 seçimi, en sık tetiklenen giriş olduğu için (yeterli örnek). Seçim etkisi olabilir; değerlendirmede V16 ile eş karşılaştırılacak.
+
+## 2026-12-12 09:00 — Kabul ölçütü (sahip: "Seçtiğimiz yöntemin bir dayanağı olmalı ve birden fazla kez yüksek kâr getirmeli")
+
+Bu tarihten itibaren hiçbir varyant/popülasyon üyesi aşağıdakilerin HEPSİ sağlanmadan "kazanan" sayılmaz ve gerçek parayla ilgili bir öneriye konu olmaz:
+1. **Dayanak:** Kuralın, sonuçlardan önce yazılmış bir teorik ya da ampirik gerekçesi olmalı (literatür, piyasa mekanizması, ATLAS bilgi birikimi). Yalnızca "popülasyonda en iyi çıktı" dayanak değildir.
+2. **Tekrar:** En az 3 ayrı, örtüşmeyen canlı dönemde (her biri ≥ 3 gün ve ≥ 30 kapanmış işlem) maliyet sonrası pozitif; dönemlerden en az biri adayın seçilmesinden SONRA (ileriye dönük doğrulama).
+3. **İstatistik:** Toplam deneme sayısına göre düzeltilmiş Deflated Sharpe olasılığı > 0,95; aynı dönemde rastgele-giriş kontrol popülasyonunun en iyi %5'ini geçmeli.
+4. **Rejim:** En az bir yükselen ve bir düşen/yatay piyasa döneminde zarar etmemeli (BTC yönüyle sınıflandırılır).
+5. **Uygulanabilirlik:** Sonuç temkinli dolum (B2/B3) ile elde edilmeli; tek bir paritenin/tek bir olayın kârın yarısından fazlasını oluşturmaması.
