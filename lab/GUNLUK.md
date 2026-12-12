@@ -188,3 +188,9 @@
 - Sahip: TradingView yeni kaynak hazır olana dek sürsün (koşul riski sahipte).
 - Yeni ajanlar: kaçan fırsat analisti (lab/analiz/firsat.py + docs/arastirma/firsat_analizi_2026-12-12.md), wickline incelemesi (docs/arastirma/wickline_incelemesi.md).
 - Sahip ilkesi: araştırma hiç durmaz; program geliştirmede ajanlar kullanılır; "kâr edilebilirdi ama program şöyle davrandı" analizleri sürekli.
+
+## 2026-12-12 09:00 (İstanbul) — wickline incelemesi
+- docs/arastirma/wickline_incelemesi.md: wickline (MIT) veri sağlayıcı değil; kaynakları (Binance/Coinbase/Bybit/OKX) bizden erişilemiyor. Değeri: Pine uyumlu indicators.js;
+  ATLAS-TV farkları: BB ddof=1 (~%2,6 geniş, kalıcı), düz 14 barda RSI 0 vs 100. Öneri: lab/gosterge.py (tv_uyumlu + atlas_sadik), 1 dk mum kaydı, B3 broker (high|1/low|1 dokunuşu, önce stop), yerel pano.
+- KARAR: göstergeleri geçmiş mumla ISITMAK kural 2'yi ihlal etmez (gösterge değerini hesaplamak parametre ayarı değil; TradingView de aynısını yapıyor). Parametre ayarı yine yasak.
+- Yeni geliştirme ajanı: lab/altyapi/ (gösterge motoru, 1 dk mum kaydı, B3 broker).
