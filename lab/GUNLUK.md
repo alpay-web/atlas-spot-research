@@ -194,3 +194,9 @@
   ATLAS-TV farkları: BB ddof=1 (~%2,6 geniş, kalıcı), düz 14 barda RSI 0 vs 100. Öneri: lab/gosterge.py (tv_uyumlu + atlas_sadik), 1 dk mum kaydı, B3 broker (high|1/low|1 dokunuşu, önce stop), yerel pano.
 - KARAR: göstergeleri geçmiş mumla ISITMAK kural 2'yi ihlal etmez (gösterge değerini hesaplamak parametre ayarı değil; TradingView de aynısını yapıyor). Parametre ayarı yine yasak.
 - Yeni geliştirme ajanı: lab/altyapi/ (gösterge motoru, 1 dk mum kaydı, B3 broker).
+
+## 2026-12-12 09:05 (İstanbul) — öğrenen katman hazır (entegre değil)
+- lab/aileler/ogrenen.py: OnlineLogit, BarrierLabeler (±%0,6 / 30 dk, sızıntısız), MetaFiltre X1 (p̂≥0,70, 2.000 etiket ısınma), ThompsonHedge X2 (nakit kollu), ACIStop X6 (α=0,10, γ=0,005). 48 test geçti (doğrulandı), ruff temiz.
+- KARARLAR (sahip "sen karar ver"): ajanın netleştirdiği sabitler (OGRENEN.md §6) önceden kayda geçmiş sayılır ve sabitlenir; veri boşluğundan etkilenen işlemler X2 ödül akışından çıkarılır (veri kalitesi gerekçesi);
+  X1 için ctx["symbol"] eklenecek; volume|1 FIELDS'e ve İ4 tazelik vetosu ortak altyapıya altyapı ajanı çıktısıyla birlikte eklenecek.
+- Yeni ajan: popülasyon motoru (lab/populasyon/): on binlerce parametre kombinasyonu gölge defterlerde, keşif/doğrulama ayrımı, Deflated Sharpe + FDR + rastgele kontrol popülasyonu.
