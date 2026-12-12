@@ -174,3 +174,10 @@
 - Sıradaki uygulama sırası (TDD, her biri önce DENEMELER'e yazılarak): (1) ortak altyapı: veri tazeliği vetosu + gölge çıkış katmanı +
   volume|1 alanı; (2) V25 Sadık ATLAS + V26 geç giriş freni; (3) X4 CUSUM olay girişi + zaman stopu, X5 kesitsel rotasyon;
   (4) X3 BOCPD gölge çıkış; (5) X1/X2/X6 öğrenen katman.
+
+## 2026-12-12 08:50 (İstanbul) — veri kaynağı bulguları, uygulama ajanları
+- veri_kaynaklari_ve_borsalar.md: TradingView Kullanım Koşulları 12(a) belgelenmemiş uç noktaların izinsiz otomatik sorgulanmasını yasaklıyor → mevcut lab için uyum riski, sahibe soruldu.
+- Mac erişim testi (control/probe_venues.py, salt okunur): Bybit TR erişilebilir (RTT ~140 ms, WS 101) ama spot'ta yalnız 3 TRY paritesi, USDT yok;
+  OKX global "connection reset" (Binance gibi). Hatta global borsaları kesen bir filtre olası (rapor: Türk Telekom "Güvenli İnternet", doğrulanmadı).
+- BtcTurk / Binance TR TRY erişim testi otomatik mod tarafından engellendi (yetkisiz erişim); sahibin onayı bekleniyor.
+- Uygulama ajanları başladı (lab/aileler/): sadik_atlas.py (V25/V26), ogrenen.py (X1/X2/X6, saf Python). Entegrasyon ve DENEMELER kaydı ana oturumda.
