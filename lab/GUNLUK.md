@@ -181,3 +181,10 @@
   OKX global "connection reset" (Binance gibi). Hatta global borsaları kesen bir filtre olası (rapor: Türk Telekom "Güvenli İnternet", doğrulanmadı).
 - BtcTurk / Binance TR TRY erişim testi otomatik mod tarafından engellendi (yetkisiz erişim); sahibin onayı bekleniyor.
 - Uygulama ajanları başladı (lab/aileler/): sadik_atlas.py (V25/V26), ogrenen.py (X1/X2/X6, saf Python). Entegrasyon ve DENEMELER kaydı ana oturumda.
+
+## 2026-12-12 08:50 (İstanbul) — erişim testi 2, yeni ajanlar
+- Sahip onayıyla TR erişim testi: BtcTurk "connection reset" (yerli borsa da kesiliyor), www.binance.tr reset; api.binance.me (Binance TR, BTCTRY 20 kademe) ERİŞİLEBİLİR.
+  Global ve yerli borsaların toptan kesilmesi hatta bir içerik filtresi (ör. "Güvenli İnternet" profili) olabileceğini düşündürüyor; sahibe bildirildi, aşılmadı.
+- Sahip: TradingView yeni kaynak hazır olana dek sürsün (koşul riski sahipte).
+- Yeni ajanlar: kaçan fırsat analisti (lab/analiz/firsat.py + docs/arastirma/firsat_analizi_2026-12-12.md), wickline incelemesi (docs/arastirma/wickline_incelemesi.md).
+- Sahip ilkesi: araştırma hiç durmaz; program geliştirmede ajanlar kullanılır; "kâr edilebilirdi ama program şöyle davrandı" analizleri sürekli.
