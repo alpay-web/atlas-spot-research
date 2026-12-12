@@ -200,3 +200,8 @@
 - KARARLAR (sahip "sen karar ver"): ajanın netleştirdiği sabitler (OGRENEN.md §6) önceden kayda geçmiş sayılır ve sabitlenir; veri boşluğundan etkilenen işlemler X2 ödül akışından çıkarılır (veri kalitesi gerekçesi);
   X1 için ctx["symbol"] eklenecek; volume|1 FIELDS'e ve İ4 tazelik vetosu ortak altyapıya altyapı ajanı çıktısıyla birlikte eklenecek.
 - Yeni ajan: popülasyon motoru (lab/populasyon/): on binlerce parametre kombinasyonu gölge defterlerde, keşif/doğrulama ayrımı, Deflated Sharpe + FDR + rastgele kontrol popülasyonu.
+
+## 2026-12-12 09:20 (İstanbul) — Sadık ATLAS modülü hazır (entegre değil)
+- lab/aileler/sadik_atlas.py: V25 (ATLAS değerleri) / V26 (skor>88 alma) + deneysel XA-XF; ATLAS fonksiyonlarıyla 120 senaryoda skor ve eylem birebir. lab/aileler toplam 84 test geçti (doğrulandı), ruff temiz.
+- ATLAS koddan yeni bulgular: SMC Order Block hiç tetiklenmiyor; coin kill switch fiilen kalıcı (30 dk dolunca hemen yeniden tetikleniyor); LWM yeniden girişi sonrası takip normal girişi engellemeye devam ediyor.
+- 4 saatlik barlarda 50 bar ısınma ≈ 8,3 gün. KARAR (09:00 ısıtma kararıyla tutarlı): lab'ın kendi canlı snap kayıtlarıyla ısıtılacak; ayrıca daha hızlı başlamak için deneysel varyantlar ısınmayı beklemeden yalnız 5m/15m/1h bileşenleriyle değil, aynen ATLAS gibi çalışacak — erken başlayamayan kısım beklenir, uydurulmaz.
