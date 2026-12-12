@@ -158,3 +158,19 @@
   3. atlas_bilgi_birikimi.md — ATLAS'ın aylarca biriken mantığı (sürüm notları dahil) ve G0 yaklaşığının sadakat denetimi; "sadık ATLAS" varyantı önerisi.
   4. veri_kaynaklari_ve_borsalar.md — daha gerçekçi dolum için yasal veri kaynakları; Türkiye'den yasal borsa seçenekleri; açık kaynak kağıt motorlarının dolum modelleri.
 - Sonraki: ajan çıktılarının sentezi → yeni varyantlar önce DENEMELER.md'ye yazılır → TDD ile uygulanır → bağımsız inceleme → Mac'e dağıtım. Mevcut 24 varyant değişmeden sürüyor.
+
+## 2026-12-12 08:40 (İstanbul)
+- Gece internet koptu (kullanıcı doğruladı): 20:51-05:33 UTC arası 8,7 saatlik boşluk (gaps.jsonl). Lab süreç olarak ayakta kaldı, ağ gelince devam etti.
+- Saatlik nöbet zinciri 23:16'da kullanım sınırı nedeniyle koptu. Yerine tekrarlayan zamanlı görev kuruldu: "ATLAS lab nöbeti (2 saatte bir)", her 2 saatte :35'te, Mac'e bağlı, yalnızca izleme/raporlama.
+- Durum (182 işlem): boşluksuz 153 işlem, 12 kazanan, -45,09 USDT, işlem başı ort. %-0,59. Gece boşluğunda açık kalan 27 işlem +14,75 USDT
+  (ort. %+1,09; piyasa gece yükseldi). Betimleyici not: hızlı çıkışlar kazananları erken kesiyor olabilir (deneysel_yontemler.md: medyan MFE %0,007,
+  "sinyal bozuldu" çıkışı medyan 1,7 dk). Bu bir hipotez; kayıtlı varyantlar değişmedi.
+- Raporlar: docs/arastirma/atlas_bilgi_birikimi.md (G0 sadakat açıkları: skor≥80 kapısı yok, LWM yok, skor/Smart Exit çıkışı yok),
+  docs/arastirma/deneysel_yontemler.md (X1-X6). Mikro yapı ve veri kaynakları ajanları kullanım sınırı sonrası devam ediyor.
+- KARAR (sahip "sen karar ver" dedi): öğrenen varyantlar (X1 çevrimiçi meta-filtre, X2 bandit dağıtıcı, X6 conformal stop) için kural 2 yorumu:
+  öğrenme kuralı ve hiperparametreler önceden DENEMELER.md'ye yazılır; model ağırlıkları yalnızca canlı akıştan ve etiket ufku dolduktan sonra
+  güncellenir; geçmiş veriyle ön eğitim yok. Bu "backtest yok" kuralıyla uyumlu kabul edildi.
+- ATLAS ayarları (bar aralığı, Bar Sync, RSI15m tavanı, tarayıcı modu): sahip hatırlamıyor → ATLAS varsayılanları (5 dk, kapalı, 95, "En Çok Yükselenler").
+- Sıradaki uygulama sırası (TDD, her biri önce DENEMELER'e yazılarak): (1) ortak altyapı: veri tazeliği vetosu + gölge çıkış katmanı +
+  volume|1 alanı; (2) V25 Sadık ATLAS + V26 geç giriş freni; (3) X4 CUSUM olay girişi + zaman stopu, X5 kesitsel rotasyon;
+  (4) X3 BOCPD gölge çıkış; (5) X1/X2/X6 öğrenen katman.
