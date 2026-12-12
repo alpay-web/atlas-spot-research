@@ -80,3 +80,9 @@ Bu tarihten itibaren hiçbir varyant/popülasyon üyesi aşağıdakilerin HEPSİ
 3. **İstatistik:** Toplam deneme sayısına göre düzeltilmiş Deflated Sharpe olasılığı > 0,95; aynı dönemde rastgele-giriş kontrol popülasyonunun en iyi %5'ini geçmeli.
 4. **Rejim:** En az bir yükselen ve bir düşen/yatay piyasa döneminde zarar etmemeli (BTC yönüyle sınıflandırılır).
 5. **Uygulanabilirlik:** Sonuç temkinli dolum (B2/B3) ile elde edilmeli; tek bir paritenin/tek bir olayın kârın yarısından fazlasını oluşturmaması.
+
+## 2026-12-12 09:01 — Bilgi ve deney dengesi (sahip ilkesi)
+"Tamamen bilgiye dayalı adım atma; deneysel çalış; bilgi yanlış olabilir; fikir için bilgi sahibi ol."
+- Literatür ve ATLAS birikimi FİKİR kaynağıdır, karar değil. Kararı ileriye dönük canlı sonuç verir.
+- Her deney turunda varyantların bir kısmı bilerek kanıtı zayıf/tartışmalı ya da literatürle ÇELİŞEN fikirlerden seçilir (ör. "stop zararlıdır" bulgusunun tersini, "gece vetosu"nun tersini sınamak).
+- Kabul ölçütündeki "dayanak" şartı, mekanizma düzeyinde mantıklı bir gerekçe ile de sağlanır; hakemli kanıt şart değildir. Tekrar ve istatistik şartları değişmez.
