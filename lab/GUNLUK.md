@@ -212,3 +212,9 @@
 - Durum (322 işlem): boşluksuz 212 işlem, 13 kazanan, -54,08 USDT, ort. %-0,51. Boşluktan etkilenen 110 işlem -30,01 USDT.
 - Dikkat çeken: rastgele kontrol V08 (R0+E4) 30 işlemde 0 kazanan, ort. %-0,25 (≈ maliyet); bilgi tabanlı girişlerin çoğu rastgele kontrolden KÖTÜ (V15/V16 %-0,78, V05/V11 %-0,47).
   Yorum (hipotez): E4 çıkış yığını bayat TV verisiyle her girişi küçük zararla kapatıyor; mevcut girişlerin rastgeleye üstünlüğü yok. Kayıtlı varyantlar değişmedi.
+
+## 2026-12-15 21:05 (İstanbul) — düzeltme ve yeni ajanlar
+- Düzeltme: 81 saatlik boşluk uyku değil AĞ kesintisi. errors.jsonl: 4.514 TLS el sıkışma zaman aşımı (son 12-14 03:53 UTC), 1.825 DNS hatası (son 12-15 17:39), 44 bağlantı reddi. Mac açıkmış; TradingView'a ulaşılamamış.
+- Commit: lab/analiz (fırsat analisti), lab/altyapi (gösterge/mum/B3; tüm lab 199 test), docs/arastirma/alternatif_veri.md.
+- Başlatılan ajanlar: entegrasyon (Sadık ATLAS, öğrenen katman, H1–H7, B3 eşleri, rastgele kontroller), basit kurallar ailesi (lab/basit/), canlı fırsat analizi (7 saatlik görüntü, 3 gün).
+- Sahip kararı bekleyen: anahtarlı ama ücretsiz VERİ servisleri (Coinalyze, CryptoPanic vb.) kural 1 kapsamında mı?
