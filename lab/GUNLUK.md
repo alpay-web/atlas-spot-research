@@ -205,3 +205,10 @@
 - lab/aileler/sadik_atlas.py: V25 (ATLAS değerleri) / V26 (skor>88 alma) + deneysel XA-XF; ATLAS fonksiyonlarıyla 120 senaryoda skor ve eylem birebir. lab/aileler toplam 84 test geçti (doğrulandı), ruff temiz.
 - ATLAS koddan yeni bulgular: SMC Order Block hiç tetiklenmiyor; coin kill switch fiilen kalıcı (30 dk dolunca hemen yeniden tetikleniyor); LWM yeniden girişi sonrası takip normal girişi engellemeye devam ediyor.
 - 4 saatlik barlarda 50 bar ısınma ≈ 8,3 gün. KARAR (09:00 ısıtma kararıyla tutarlı): lab'ın kendi canlı snap kayıtlarıyla ısıtılacak; ayrıca daha hızlı başlamak için deneysel varyantlar ısınmayı beklemeden yalnız 5m/15m/1h bileşenleriyle değil, aynen ATLAS gibi çalışacak — erken başlayamayan kısım beklenir, uydurulmaz.
+
+## 2026-12-15 20:55 (İstanbul) — 3 günlük aradan dönüş
+- Mac 12-12 08:30 UTC → 12-15 17:35 UTC (81 saat) çevrimdışı/uykuda; lab ağ gelince devam etti. Zamanlı nöbet ilk çalıştırmada kullanım sınırına takıldı, sonra "cihaz yok" diye askıya alındı; yeniden açıldı (her 2 saatte :35).
+- 12-12'de kullanım sınırına takılan 5 ajan devam ettirildi (altyapı, fırsat analisti, popülasyon motoru — sahip isteğiyle "çok basit kurallar" ailesi eklendi —, alternatif veri, canlı mikro yapı).
+- Durum (322 işlem): boşluksuz 212 işlem, 13 kazanan, -54,08 USDT, ort. %-0,51. Boşluktan etkilenen 110 işlem -30,01 USDT.
+- Dikkat çeken: rastgele kontrol V08 (R0+E4) 30 işlemde 0 kazanan, ort. %-0,25 (≈ maliyet); bilgi tabanlı girişlerin çoğu rastgele kontrolden KÖTÜ (V15/V16 %-0,78, V05/V11 %-0,47).
+  Yorum (hipotez): E4 çıkış yığını bayat TV verisiyle her girişi küçük zararla kapatıyor; mevcut girişlerin rastgeleye üstünlüğü yok. Kayıtlı varyantlar değişmedi.
