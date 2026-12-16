@@ -21,9 +21,10 @@ COLS = ["close", "bid", "ask", "volume", "change|1", "change|5", "change|15", "c
 def post(url, body):
     if url not in (SCAN_COIN, SCAN_CRYPTO):   # yalnızca halka açık TradingView tarayıcısı; kimlik doğrulama yok
         raise ValueError(f"izin verilmeyen adres: {url}")
-    req = urllib.request.Request(url, data=json.dumps(body).encode(),  # noqa: S310 - adres sabit listeyle sınırlı
+    # güvenlik (S310): adres yukarıda iki sabit TradingView adresiyle sınırlı
+    req = urllib.request.Request(url, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "User-Agent": "atlas-research/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310
+    with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read())
 
 
@@ -53,8 +54,8 @@ def snapshot(tickers):
 def main(out_dir="data", every=20, hours=24.0):
     os.makedirs(out_dir, exist_ok=True)
     tickers, missing = universe()
-    json.dump({"tickers": tickers, "missing_on_binance": missing, "ts": time.time()},
-              open(os.path.join(out_dir, "universe.json"), "w"), indent=1)
+    with open(os.path.join(out_dir, "universe.json"), "w") as f:
+        json.dump({"tickers": tickers, "missing_on_binance": missing, "ts": time.time()}, f, indent=1)
     print(f"{len(tickers)} parite izleniyor; Binance'te olmayan: {missing[:20]}", flush=True)
     end = time.time() + hours * 3600
     while time.time() < end:
@@ -70,7 +71,7 @@ def main(out_dir="data", every=20, hours=24.0):
                     w.writerow(["ts_ms", "symbol"] + COLS)
                 for r in rows:
                     w.writerow([ts, r["s"]] + r["d"])
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - kaydedici her hatada sürer
             print(time.strftime("%H:%M:%S"), "hata:", type(e).__name__, str(e)[:200], flush=True)
         time.sleep(max(1.0, every - (time.time() - t0)))
 

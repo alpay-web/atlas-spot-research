@@ -1,114 +1,158 @@
 """Canlı laboratuvar ana döngüsü: python -m lab.run [saniye_arası] [çalışma_saati]
 
-Her turda TradingView'dan top-100 Binance spot görüntüsünü çeker, bekleyen emirleri doldurur,
-çıkışları ve girişleri değerlendirir. Durumu data/canli/state.json'a yazar; yeniden başlayınca kaldığı
-yerden devam eder. İşlemler data/canli/trades.jsonl, sinyaller data/canli/signals.jsonl.
+Her turda TradingView'dan top-100 Binance spot görüntüsünü çeker ve lab.motor.Laboratuvar'a verir (bekleyen emirleri
+doldurur, çıkışları ve girişleri değerlendirir). Gerçek emir yok; yalnız scanner.tradingview.com okunur.
+
+Dosyalar (data/canli/):
+- state.json: defterler + küçük durum, 30 sn'de bir (eski sürümün dosyasıyla uyumlu yüklenir; açık pozisyonlar korunur).
+- state_ek.json: Sadık ATLAS bar deposu, X1/X6 öğrenen durum, 1 dk mum defteri; 5 dk'da bir ve çıkışta.
+- trades.jsonl, signals.jsonl, gaps.jsonl, errors.jsonl; snap_YYYYMMDD_HH.jsonl.gz (görüntüler);
+  mum1m_YYYYMMDD_HH.jsonl.gz (1 dk mumlar); x1_*.jsonl, x6_ornek.jsonl, golge.jsonl (öğrenen/gölge kayıtlar).
+- heartbeat.json: son tur zamanı, açık pozisyonlar, döngü süresi (ms), devre dışı varyantlar.
 """
+import glob
 import gzip
 import json
 import os
-import random
 import sys
 import time
 
 from lab import tv_recorder as tv
-from lab.broker import Book, BookB2
-from lab.strategies import BROKER, ENTRIES, EXITS, FIELDS, VARIANTS, f1_veto
+from lab.altyapi.mum import yaz_saatlik
+from lab.motor import Laboratuvar
+from lab.strategies import FIELDS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "canli")
-# Sarılmış, sabitlenmiş veya tokenize hisse varlıkları: kendi fiyat hareketi yok ya da farklı seans saati
 GAP_MS = 60_000
+AGIR_KAYIT_S = 300
+# Sarılmış, sabitlenmiş veya tokenize hisse varlıkları: kendi fiyat hareketi yok ya da farklı seans saati
 EXCLUDE = {"BINANCE:WBETHUSDT", "BINANCE:WBTCUSDT", "BINANCE:RWUSDUSDT", "BINANCE:BNSOLUSDT",
            "BINANCE:NVDABUSDT", "BINANCE:SPCXBUSDT", "BINANCE:UUSDT"}
 
 
-def load_state(books):
-    path = os.path.join(OUT, "state.json")
-    if os.path.exists(path):
-        st = json.load(open(path))
-        for name, b in books.items():
-            if name in st.get("books", {}):
-                b.load(st["books"][name])
-        load_state.last_ts = st.get("ts")
-        return st.get("tickers")
-    return None
+def _oku_json(path):
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        return json.load(f)
 
 
-load_state.last_ts = None
+def _yaz_json(path, obj, **kw):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, **kw)
+    os.replace(tmp, path)
 
 
-def save_state(books, tickers):
-    tmp = os.path.join(OUT, "state.json.tmp")
-    json.dump({"ts": int(time.time() * 1000), "tickers": tickers,
-               "books": {n: b.state() for n, b in books.items()}}, open(tmp, "w"))
-    os.replace(tmp, os.path.join(OUT, "state.json"))
-
-
-def append(name, rows):
+def append(name, rows, out=OUT):
     if rows:
-        with open(os.path.join(OUT, name), "a") as f:
-            for r in rows:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        with open(os.path.join(out, name), "a") as f:
+            f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+
+
+def bosluklari_oku(out=OUT):
+    path = os.path.join(out, "gaps.jsonl")
+    if not os.path.exists(path):
+        return []
+    with open(path) as f:
+        return [(g["from"], g["to"]) for g in map(json.loads, filter(None, map(str.strip, f)))]
+
+
+def snap_kayitlari(dosyalar, bitis_ts=None):
+    """Kaydedilmiş görüntüler [(ts, snaps)] (dosya adı = zaman sırası)."""
+    for yol in sorted(dosyalar, key=os.path.basename):
+        with gzip.open(yol, "rt") as f:
+            for satir in f:
+                try:
+                    d = json.loads(satir)
+                except json.JSONDecodeError:
+                    continue                                  # yarım yazılmış son satır
+                if bitis_ts is None or d["ts"] < bitis_ts:
+                    yield d["ts"], d["d"]
+
+
+def kur(out=OUT, tohum=None):
+    """Laboratuvarı durum dosyalarından kurar; (lab, tickers) döner."""
+    lab = Laboratuvar(int(time.time()) if tohum is None else tohum)
+    st = _oku_json(os.path.join(out, "state.json")) or {}
+    agir = _oku_json(os.path.join(out, "state_ek.json"))
+    lab.yukle(st, agir)
+    lab.bosluklar = bosluklari_oku(out)
+    if not (agir and agir.get("sadik_depo")) and lab.sadik:
+        # İlk başlatma: Sadık ATLAS barlarını lab'ın kendi canlı kayıtlarıyla ısıt (yalnız bar; karar yok).
+        n = lab.isit_sadik(snap_kayitlari(glob.glob(os.path.join(out, "snap_*.jsonl.gz")), int(time.time() * 1000)))
+        append("errors.jsonl", [{"ts": int(time.time() * 1000), "bilgi": f"sadik_isinma {n} goruntu"}], out)
+    return lab, st.get("tickers")
+
+
+def kaydet(lab, tickers, out=OUT, agir=False):
+    st = lab.durum()
+    st["ts"] = lab.last_ts
+    st["tickers"] = tickers
+    _yaz_json(os.path.join(out, "state.json"), st)
+    if agir:
+        _yaz_json(os.path.join(out, "state_ek.json"), lab.agir_durum())
+
+
+def isle(lab, ts, t0, snaps, out=OUT):
+    """Bir görüntüyü işler ve çıktıları dosyalara yazar."""
+    r = lab.adim_isle(ts, snaps, time.gmtime(t0).tm_hour)
+    if r["bosluk"]:
+        append("gaps.jsonl", [r["bosluk"]], out)
+    append("trades.jsonl", r["kapanan"], out)
+    append("signals.jsonl", r["sinyaller"], out)
+    append("errors.jsonl", r["hatalar"], out)
+    for ad, rows in r["ek"].items():
+        append(ad, rows, out)
+    if r["mum1m"]:
+        yaz_saatlik(out, r["mum1m"])
+    return r
+
+
+def heartbeat(lab, ts, t0, nsym, ag_ms, out=OUT):
+    hb = {"ts": ts, "time_utc": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t0)), "symbols": nsym,
+          "open": {n: list(b.positions) for n, b in lab.books.items() if b.positions},
+          "dongu": lab.sure_ozeti(), "ag_ms": round(ag_ms, 1), "varyant": len(lab.books),
+          "devre_disi": lab.devre_disi, "bilesen_hata": sorted(lab.bilesen_hata),
+          "x1": {"ogrenilen": lab.mf.model.n_ogrenilen, "sayac": lab.mf.sayac}, "x6": lab.aci.kapsama()}
+    _yaz_json(os.path.join(out, "heartbeat.json"), hb, indent=1)
 
 
 def main(every=10.0, hours=0.0):
     os.makedirs(OUT, exist_ok=True)
-    books = {n: (BookB2(n) if BROKER(n) == "B2" else Book(n)) for n in VARIANTS}
-    tickers = load_state(books)
+    lab, tickers = kur()
     if not tickers:
         tickers, _ = tv.universe()
     tickers = [t for t in tickers if t not in EXCLUDE]
-    rng = random.Random(int(time.time()))
     end = time.time() + hours * 3600 if hours else float("inf")
-    last_save = 0
-    last_ts = (load_state.last_ts or 0)
+    last_save = last_agir = time.time()
     while time.time() < end:
         t0 = time.time()
         try:
             data = tv.post(tv.SCAN_CRYPTO, {"symbols": {"tickers": tickers}, "columns": FIELDS})["data"]
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - ağ hataları çeşitli; kaydedilir, döngü sürer
             append("errors.jsonl", [{"ts": int(t0 * 1000), "err": f"{type(e).__name__}: {e}"[:300]}])
             time.sleep(every)
             continue
+        ag_ms = (time.time() - t0) * 1000
         ts = int(t0 * 1000)
-        if last_ts and ts - last_ts > GAP_MS:
-            n = sum(b.cancel_buys() for b in books.values())
-            append("gaps.jsonl", [{"from": last_ts, "to": ts, "cancelled_buys": n}])
-        last_ts = ts
         snaps = {r["s"]: dict(zip(FIELDS, r["d"], strict=True)) for r in data if len(r["d"]) == len(FIELDS)}
-        quotes = {s: (v.get("bid"), v.get("ask"), v.get("close")) for s, v in snaps.items()}
-        ctx = {"ts": ts, "utc_hour": time.gmtime(t0).tm_hour, "btc": snaps.get("BINANCE:BTCUSDT"), "rng": rng}
-        closed, signals = [], []
-        for name, (g, e, veto) in VARIANTS.items():
-            b = books[name]
-            closed += b.on_snapshot(ts, quotes)
-            for sym, p in list(b.positions.items()):
-                s = snaps.get(sym)
-                if s and s.get("bid"):
-                    why = EXITS[e](p, s, ctx)
-                    if why:
-                        b.order(sym, "SELL", ts, s["bid"], why, seen=(s["bid"], s["ask"]))
-            for sym, s in snaps.items():
-                if not s.get("ask") or not ENTRIES[g](s, ctx):
-                    continue
-                v = f1_veto(s, ctx) if veto else None
-                placed = False if v else b.order(sym, "BUY", ts, s["ask"], g, seen=(s["bid"], s["ask"]))
-                if placed or v:
-                    signals.append({"ts": ts, "variant": name, "symbol": sym, "ask": s["ask"], "bid": s["bid"],
-                                        "veto": v, "placed": placed})
-        append("trades.jsonl", closed)
-        append("signals.jsonl", signals)
-        with gzip.open(os.path.join(OUT, time.strftime("snap_%Y%m%d_%H.jsonl.gz", time.gmtime(t0))), "at") as f:
-            f.write(json.dumps({"ts": ts, "d": snaps}) + "\n")
-        if t0 - last_save > 30:
-            save_state(books, tickers)
-            hb = {"ts": ts, "time_utc": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t0)), "symbols": len(snaps),
-                  "open": {n: list(b.positions) for n, b in books.items() if b.positions}}
-            json.dump(hb, open(os.path.join(OUT, "heartbeat.json"), "w"), indent=1)
-            last_save = t0
+        try:
+            isle(lab, ts, t0, snaps)
+            with gzip.open(os.path.join(OUT, time.strftime("snap_%Y%m%d_%H.jsonl.gz", time.gmtime(t0))), "at") as f:
+                f.write(json.dumps({"ts": ts, "d": snaps}) + "\n")
+            if t0 - last_save > 30:
+                agir = t0 - last_agir > AGIR_KAYIT_S
+                kaydet(lab, tickers, agir=agir)
+                heartbeat(lab, ts, t0, len(snaps), ag_ms)
+                last_save = t0
+                if agir:
+                    last_agir = t0
+        except Exception as e:  # noqa: BLE001 - tur düzeyinde son savunma; lab düşmez
+            append("errors.jsonl", [{"ts": ts, "err": f"tur: {type(e).__name__}: {e}"[:300]}])
         time.sleep(max(0.5, every - (time.time() - t0)))
-    save_state(books, tickers)
+    kaydet(lab, tickers, agir=True)
 
 
 if __name__ == "__main__":

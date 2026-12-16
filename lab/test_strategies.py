@@ -1,8 +1,18 @@
 import random
 
 from lab.broker import Position
-from lab.strategies import (ENTRIES, EXITS, VARIANTS, e0_iz_suren_1, e2_hizli, e4_sikilasan, e5_btc_sok,
-                            f1_veto, g0_atlas_tv, spread_bp)
+from lab.strategies import (
+    ENTRIES,
+    EXITS,
+    VARIANTS,
+    e0_iz_suren_1,
+    e2_hizli,
+    e4_sikilasan,
+    e5_btc_sok,
+    f1_veto,
+    g0_atlas_tv,
+    spread_bp,
+)
 
 
 def snap(**kw):

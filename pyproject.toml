@@ -1,5 +1,10 @@
 [tool.ruff]
 line-length = 120
 
+[tool.ruff.lint.per-file-ignores]
+# V01-V24'ün kullandığı broker dondurulmuştur (kural 4): yalnız stil uyarıları (içe aktarma sırası, Optional, dict()),
+# davranış riski olmasa da dosyaya dokunulmadı.
+"lab/broker.py" = ["I001", "UP045", "C408"]
+
 [tool.pytest.ini_options]
 testpaths = ["lab"]

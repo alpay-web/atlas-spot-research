@@ -255,3 +255,12 @@
 
 - Dikkat çeken: en büyük iki sonuç da boşluk sırasında açık kalan pozisyonlardan: V17 KAIA +9,27 USDT (%+18,54), V07 NEAR -4,71 USDT (%-9,41; iz süren %1 stop veri yokken çalışamadı). Strateji kanıtı sayılmaz.
   30+ boşluksuz işleme ulaşan tek varyant rastgele kontrol V08, o da negatif.
+
+## 2026-12-16 — altyapı entegrasyonu (kodlandı, dağıtılmadı)
+- Kapsam (kırmızı takım 12-15 sonrası): önce altyapı; yeni varyant en aza. Ayrıntı: lab/ENTEGRASYON.md.
+- Bağlandı: FIELDS +1 dk alanlar, lab/motor.py (G/Ç'siz çekirdek), mum defteri + gölge gösterge karşılaştırması, ctx["symbol"],
+  varyant başına istisna yakalama + devre dışı bırakma, state_ek.json, heartbeat döngü süresi, replay ve benchmark.
+- Kayda girenler: V25 Sadık ATLAS, V26 eşleştirilmiş kontrol (R0 + V25'in aynı çıkışı, aynı İ4/B2). Toplam deneme 26.
+  H1-H7, X1/X2/X6, XA-XF, B3 eşleri kodda numarasız TASLAK, kapalı.
+- V01-V24 değişmedi: regresyon testi eski run.py döngüsünün kopyasıyla birebir aynı işlem/sinyal/defter durumu.
+- Sıradaki: sahip incelemesi → Mac'e dağıtım (ENTEGRASYON.md adımları) → ilk 10 dk heartbeat kontrolü.

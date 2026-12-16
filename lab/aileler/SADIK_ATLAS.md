@@ -112,6 +112,9 @@ Test, ATLAS fonksiyonlarını `atlas.py`'den AST ile çıkarıp pandas'la çalı
 
 ## 4. Varyant kayıt taslakları (DENEMELER.md için)
 
+> **2026-12-16 notu:** Kayda yalnız V25 girdi. "V26" numarası eşleştirilmiş rastgele kontrole (R0 + V25'in aynı çıkışı)
+> verildi; aşağıdaki geç giriş freni ve §5 deneysel ayarlar numarasız, kapalı taslaktır (`lab/yeni_varyantlar.py`, `lab/ENTEGRASYON.md`).
+
 **V25 — Sadık ATLAS** (2026-12-12). Giriş/çıkış: `SadikAtlas(gec_giris_freni=False)`, varsayılan `Ayarlar()`,
 B2 broker, maks. 3 pozisyon, 50 USDT. ATLAS v95.4 Score Engine karar yolu sahibin config'iyle (enter 80 / exit 75 /
 panic 50; RSI 15m 75-95, 1h ≥ 70, 4h ≥ 55; ağırlıklar 0,30/0,40/0,30; SMA-RSI; açık mum; 5 dk grafik TF; DIV/VOL/STM/

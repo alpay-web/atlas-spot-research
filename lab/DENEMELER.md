@@ -1,7 +1,7 @@
 # Deneme kaydı
 
 Kural: bir varyant buraya yazıldıktan sonra parametresi değişmez; değişiklik = yeni varyant.
-Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 24** (R0 kontrolleri dahil).
+Sonuçlar toplam deneme sayısına göre düzeltilir (Deflated Sharpe). **Toplam deneme: 26** (R0 kontrolleri dahil; 2026-12-16'da V25, V26 eklendi).
 
 Ortak koşullar (hepsi için): 50 USDT/işlem, en fazla 3 açık pozisyon, aynı paritede çıkıştan sonra 15 dk bekleme,
 emir bir sonraki TradingView görüntüsünün ask/bid fiyatından dolar (~10 sn gecikme), komisyon her yönde %0,1.
@@ -86,3 +86,27 @@ Bu tarihten itibaren hiçbir varyant/popülasyon üyesi aşağıdakilerin HEPSİ
 - Literatür ve ATLAS birikimi FİKİR kaynağıdır, karar değil. Kararı ileriye dönük canlı sonuç verir.
 - Her deney turunda varyantların bir kısmı bilerek kanıtı zayıf/tartışmalı ya da literatürle ÇELİŞEN fikirlerden seçilir (ör. "stop zararlıdır" bulgusunun tersini, "gece vetosu"nun tersini sınamak).
 - Kabul ölçütündeki "dayanak" şartı, mekanizma düzeyinde mantıklı bir gerekçe ile de sağlanır; hakemli kanıt şart değildir. Tekrar ve istatistik şartları değişmez.
+
+## 2026-12-16 — Altyapı (varyant değil) ve Sadık ATLAS + eşleştirilmiş rastgele kontrol (V25, V26)
+
+**Altyapı (hiçbir V01-V24 kararını değiştirmez; `lab/test_regresyon.py` eski run.py döngüsünün kopyasıyla birebir
+aynı işlem/sinyal/defter durumu üretildiğini sentetik ve kayıtlı canlı görüntülerde doğrular):**
+`FIELDS`'e `open|1, high|1, low|1, close|1, volume|1` eklendi (ad ile eşlenir); 1 dk mumlar `mum1m_*.jsonl.gz`'ye, mum
+defteri ve gösterge motoru gölge modda (`golge.jsonl`, karar vermez); `ctx["symbol"]`; varyant başına istisna yakalama;
+heartbeat'te döngü süresi. B3 dokunuş broker'ı ve öğrenen/hipotez varyantları kodda numarasız TASLAK olarak hazır ve
+KAPALI (kırmızı takım 2026-12-15 §2: önce çalışma süresi ve veri; yeni aile eklenmez). Açılırlarsa önce buraya yazılır.
+
+**Ortak koşullar (V25, V26):** 50 USDT/işlem, en fazla 3 açık pozisyon, aynı paritede çıkıştan sonra 15 dk bekleme
+(broker), komisyon her yönde %0,1, **B2 dolum**, F1 vetosu **yok** (ATLAS'ta yok), **İ4 tazelik vetosu var** (son 120 sn'de
+close değişmemişse ya da bid/ask 180 sn'den eskiyse giriş yok; ilk görüntüde değişim bilinmediği için veto).
+Laboratuvar evreni (top-100, aynı hariç tutulanlar) — sonuç "ATLAS mantığı, laboratuvar evreni" diye raporlanır.
+
+| Varyant | Giriş | Çıkış ve tutma | Gerekçe / dayanak | Karşılaştırma |
+|---|---|---|---|---|
+| V25 | Sadık ATLAS (`lab/aileler/sadik_atlas.py`, `SadikAtlas(False, Ayarlar())`): ATLAS v95.4 Score Engine MTF skoru ≥ 80 (4 sa ADX'e göre ±2), RSI 15m 75-95 / 1h ≥ 70 / 4h ≥ 55 (SMA-RSI), DIV/VOL/STM/CANDLE/MOM blokları, düşük ADX (5 dk < 25), MACD 1 sa yükselen, rejim BEAR vetosu, SMC; kovalamama %0,2 (sinyalden sonraki görüntüde teyit); cooldown 60 sn + kayıp cooldown 300/600/900 sn (%0,5/%1); kill switch 5 kayıp → 60 dk, coin 3 → 30 dk; LWM (2,5/1,0/0,50/20/2,5, UI sinyali şart). Isınma her TF'de 50 bar (4 sa ≈ 8,3 gün) | Aynı modül: %1 iz süren stop (`min(bid, close)` ile, HWM close'tan), skor ≤ 75 çıkışı, panik ≤ 50, Smart Exit (RSI 97 / 85+diverjans / BB %5 & RSI>90 / hacim 5×); zaman sınırı yok. Değerlendirme 60 sn | G0 yaklaşığının sadakat açıkları (atlas_bilgi_birikimi.md §4); ATLAS'ı tek başına ve uzun ufukta, ücretli ve ileriye dönük değerlendirmek (kırmızı takım E4 düzeltmesi). Bütün değerler ATLAS/sahibin config'i (SADIK_ATLAS.md §3-4); geçmiş veriye bakılmadı | V26 (eşleştirilmiş kontrol); bilgi için V13 |
+| V26 | **R0 rastgele** (%0,05 olasılık/görüntü/parite, V08 ile aynı oran, kendi rastgele üreticisi) **ve** parite Sadık ATLAS ısınmasını tamamlamış (`isindi`) | **V25 ile aynı**: ayrı bir `SadikAtlas(False, Ayarlar())` örneğinin `exit()`'i (aynı bar deposu, aynı ayarlar, aynı %1 iz/skor/panik/Smart Exit, aynı 60 sn değerlendirme); aynı B2 dolum, aynı İ4, aynı (yok) F1 | Kırmızı takım E3: V08 bir maliyet ölçeridir (E4'ün EMA çıkışı rastgele girişlerin yarısını 12 sn'de kapatıyor). Doğru kontrol aynı çıkış yığını, aynı veto, aynı tutma mantığına sahip, yalnız girişi rastgele olandır. Isınma şartı, kontrolün pozisyonlarının V25'inkilerle aynı çıkış rejimini (skor çıkışı açık) görmesi içindir; parametre değildir | V25 ile eş: işlem başı ortalama, tutma süresine göre normalize getiri, çıkış nedeni dağılımı |
+
+Değerlendirme (önceden ilan): 2026-12-12 kabul ölçütü aynen; V25 yalnız V26'dan (aynı dönem, eş) ayrışırsa "bilgi taşıyor"
+sayılır. V26'nın işlem hızı V25'ten farklı olacaktır; karşılaştırma işlem başı ve tutma-saati başı yapılır. Isınma
+laboratuvarın kendi canlı görüntü kayıtlarıyla (`snap_*.jsonl.gz`, yalnız bar kurulur, karar verilmez; GUNLUK 12-12 09:20
+KARARI) ilk başlatmada yapılır; kayıtlarda yalnız `close` ve `volume|15` var, boşluklar doldurulmaz.

@@ -1,7 +1,8 @@
 """Özellik tabanlı testler (trailofbits property-based-testing yaklaşımı, Hypothesis)."""
-from hypothesis import given, settings, strategies as st
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
-from lab.broker import Book, FEE
+from lab.broker import FEE, Book
 
 price = st.floats(min_value=1e-6, max_value=1e6, allow_nan=False, allow_infinity=False)
 spread = st.floats(min_value=0, max_value=0.05)

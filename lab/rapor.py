@@ -33,7 +33,8 @@ def satir(ad, s):
 
 def main():
     islemler = oku("trades.jsonl")
-    hb = json.load(open(os.path.join(OUT, "heartbeat.json")))
+    with open(os.path.join(OUT, "heartbeat.json")) as f:
+        hb = json.load(f)
     print(f"Son görüntü: {hb['time_utc']} UTC, {hb['symbols']} parite")
     print("Açık pozisyon:", {k: len(v) for k, v in hb["open"].items()} or "yok")
     ozetler = ozet(islemler)

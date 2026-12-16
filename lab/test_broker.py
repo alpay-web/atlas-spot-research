@@ -1,4 +1,4 @@
-from lab.broker import Book, FEE
+from lab.broker import FEE, Book
 
 
 def test_buy_fills_at_next_snapshot_ask_not_the_seen_price():

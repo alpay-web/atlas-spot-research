@@ -96,10 +96,13 @@ class BarDeposu:
     def __init__(self, max_bar=MAX_BAR):
         self.max_bar = max_bar
         self.d = {}   # sym -> tf -> {"kapali": [...], "acik": bar|None, "eksik": bool}
+        self.surum = {}   # sym -> guncelle sayacı (yalnız bellek içi önbellek anahtarı; state()'e girmez)
+        self._onb = {}    # (sym, tf, min_bars, rsi_yontemi) -> (imza, tf_parcalari sonucu)
 
     def guncelle(self, sym, ts, close, hacimler=None):
         if close is None or not close > 0:
             return
+        self.surum[sym] = self.surum.get(sym, 0) + 1
         for tf, ms in TF_MS.items():
             st = self.d.setdefault(sym, {}).setdefault(tf, {"kapali": [], "acik": None, "eksik": True})
             t0 = ts - ts % ms
@@ -134,6 +137,27 @@ class BarDeposu:
     def load(self, st):
         self.max_bar = st.get("max_bar", MAX_BAR)
         self.d = st.get("d", {})
+        self.surum, self._onb = {}, {}
+
+    def _imza(self, sym, tf):
+        st = self.d.get(sym, {}).get(tf)
+        if not st or st["acik"] is None:
+            return (self.surum.get(sym, 0), None)
+        k = st["kapali"]
+        return (self.surum.get(sym, 0), st["eksik"], len(k), k[-1][0] if k else None, tuple(st["acik"]))
+
+    def parcalar(self, sym, tf, min_bars=50, rsi_yontemi="sma"):
+        """tf_parcalari(self.bars(sym, tf), ...) ile aynı sonuç; aynı bar durumunda tekrar hesaplanmaz.
+        Birden çok varyant aynı depoyu paylaştığında (V25/V26/XA-XF) aynı turda bir kez hesaplanır.
+        Saf bellek içi önbellek: davranışı değiştirmez (anahtar barların imzasıdır)."""
+        k = (sym, tf, min_bars, rsi_yontemi)
+        imza = self._imza(sym, tf)
+        c = self._onb.get(k)
+        if c is not None and c[0] == imza:
+            return c[1]
+        v = tf_parcalari(self.bars(sym, tf), min_bars, rsi_yontemi)
+        self._onb[k] = (imza, v)
+        return v
 
 
 # ---------------------------------------------------------------- göstergeler (pandas karşılıkları)
@@ -394,10 +418,13 @@ def mum_blok(bars1h, min_strength=0.5, min_tier=3):
     return (i["direction"] == "BEARISH" and 0 < i["tier"] <= min_tier and i["strength"] >= min_strength), i
 
 
-def atlas_skor(b15, b1h, b4h, a: Ayarlar):
+def atlas_skor(b15, b1h, b4h, a: Ayarlar, parcalar=None):
     """atlas_score_mtf 10014-10552: skor, eşikler, RSI kapıları ve DIV/VOL/STM/CANDLE/MOM blokları.
-    Döner: dict (score, action, gate, ...) ya da yetersiz veride None."""
-    p15, p1, p4 = (tf_parcalari(b, a.isinma_bar, a.rsi_yontemi) for b in (b15, b1h, b4h))
+    Döner: dict (score, action, gate, ...) ya da yetersiz veride None.
+    parcalar: önceden hesaplanmış (p15, p1, p4) tf_parcalari sonuçları (BarDeposu.parcalar önbelleği)."""
+    if parcalar is None:
+        parcalar = tuple(tf_parcalari(b, a.isinma_bar, a.rsi_yontemi) for b in (b15, b1h, b4h))
+    p15, p1, p4 = parcalar
     if p15 is None or p1 is None or p4 is None:
         return None
     w15, w1, w4 = a.w15m, a.w1h, a.w4h
@@ -650,10 +677,15 @@ class SadikAtlas:
         self.gerekce[sym] = {"ts": ts, "karar": karar, "kapi": kapi, **kw}
 
     # ---- değerlendirme
+    def _skor(self, sym):
+        a = self.a
+        p = tuple(self.bars.parcalar(sym, tf, a.isinma_bar, a.rsi_yontemi) for tf in ("15m", "1h", "4h"))
+        return atlas_skor(self.bars.bars(sym, "15m"), self.bars.bars(sym, "1h"), self.bars.bars(sym, "4h"), a, p)
+
     def _degerlendir(self, sym):
         """Tam giriş sinyali (G5 madde 1-10 + V26 freni). Döner (sinyal, kapı, skor_dict)."""
         b5 = self.bars.bars(sym, "5m")
-        sk = atlas_skor(self.bars.bars(sym, "15m"), self.bars.bars(sym, "1h"), self.bars.bars(sym, "4h"), self.a)
+        sk = self._skor(sym)
         if sk is None:
             return False, "YETERSIZ_VERI", None
         self.skor[sym] = sk["score"]
@@ -855,7 +887,7 @@ class SadikAtlas:
             h[1] = close
         if why is None and ts - self.son_cikis_deg.get(sym, -10**15) >= DEGERLENDIRME_MS and self.isindi(sym):
             self.son_cikis_deg[sym] = ts
-            sk = atlas_skor(self.bars.bars(sym, "15m"), self.bars.bars(sym, "1h"), self.bars.bars(sym, "4h"), a)
+            sk = self._skor(sym)
             if sk is not None:
                 self.skor[sym] = sk["score"]
                 if sk["action"] == "PANIC_EXIT":
