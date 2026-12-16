@@ -1,0 +1,24 @@
+# KARARLAR
+
+## 2026-12-16 — Kırmızı takım + kripto konseyi sonrası yön
+Dayanak: docs/arastirma/canli_mikro_yapi.md, kirmizi_takim_2026-12-15.md, kripto_konseyi_2026-12-16.md.
+
+1. **Ufuk:** Dakika ve saat ölçeğinde yeni giriş sinyali eklenmez. Ölçülen kısa vadeli etkiler %0,01–0,10, maliyet ~%0,27; TV verisi 30–120 sn bayat.
+   Ana yön: günde bir karar, 3–14 gün tutma. Saat ölçeği yalnız veto ve ölçüm için.
+2. **Mevcut V01–V24:** Kayıtlı oldukları için çalışmaya devam eder (değiştirilmez); yeni kısa vadeli eşleri açılmaz.
+3. **Açılacak (entegrasyonda DENEMELER.md'ye önceden yazılarak):**
+   - KT1 mutlak trend (30 günlük getiri > 0 ise içeride, değilse USDT), günlük karar; eşli rastgele kontrol KT1-R; al-tut sepeti referansı.
+   - KT1b aynı kural yalnız BTC/ETH.
+   - KT5 ufuk merdiveni (aynı rastgele girişe 1 sa / 4 sa / 24 sa / 7 gün sabit çıkış) — maliyet ve ufuk ölçümü.
+   - Sadık ATLAS V25 + aynı çıkışlı rastgele eşi (sahibin kendi yöntemini ölçmek için).
+4. **Beklemede:** popülasyon motoru (çoklu test yükü), öğrenen katman, H1–H7, XA–XF, B3 eşleri — kodda kapalı bayrakla. KT2 (olay gölge çalışması) ve KT3 (kaskad sonrası alım) ikinci tur.
+5. **Kural:** Veri yoksa giriş yok; kesinti sırasında açık kalan pozisyonların sonucu strateji kanıtı sayılmaz.
+6. **Başarı kademeleri:** (1) zarar etmeyi bırakmak → (2) eşli rastgeleyi yenmek → (3) düşüş derinliğinde al-tut sepetini yenmek → (4) kabul ölçütüyle 3 dönem tekrar → (5) ancak sonra gerçek para konuşması (vergi durumu mali müşavirle teyit).
+7. **Ajan bütçesi:** Aynı anda en fazla 2–3 ağır ajan.
+
+### Sahip kararı bekleyen
+- Ücretsiz salt okunur veri anahtarları (kural 1 kapsamı).
+- Küçük gerçek emirle kayma ölçümü (kural 1 istisnası).
+- Binance erişimi yasal bir ülkede sunucu (kural 3 kapsamı).
+- Yeni başarı tanımı ve tek seferlik mühürlü geçmiş veri elemesi (kural 2).
+- Mac internet kesintileri (çalışma süresi ~%7).
