@@ -271,3 +271,9 @@
   Sadık ATLAS 1.853 kayıtlı görüntüyle ısındı (boşluklu; V25 4 sa TF için ~8 gün bekleyecek). 26 varyant açık.
 - Sahip notu: evde olmadığında internet kapalı oluyor (normal). Çalışma süresi bu yüzden düşük; gün ufkundaki kurallar için önemli kısıt.
 - Yeni ajan: milisaniye ölçeğinde işlem araştırması (sahip sorusu).
+
+## 2026-12-16 21:35 (İstanbul) — basit aile canlıda (c27a2c1)
+- V27–V34 (KT1, KT1-R, KT1b, KT5, E1, E1-R, E2, E2-K) DENEMELER'e yazıldı (tohum 20261216), run.py'ye ayrı defterlerle bağlandı; 243 test.
+- Mac: yedek lab_yedek_20261216b, yeniden başlatıldı; döngü max 18 ms, hata yok. İlk günlük karar (18,3 sa gecikmeli):
+  KT1/KT1b kapı KAPALI (BTC 30 g getirisi negatif) → nakit. E1 (ters, deneysel) WLFI, KITE, ZRO, FF, VIRTUAL aldı.
+- Toplam kayıtlı deneme: 34.
