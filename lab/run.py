@@ -19,6 +19,7 @@ import time
 
 from lab import tv_recorder as tv
 from lab.altyapi.mum import yaz_saatlik
+from lab.basit.basit import BasitAile
 from lab.motor import Laboratuvar
 from lab.strategies import FIELDS
 
@@ -26,6 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "canli")
 GAP_MS = 60_000
 AGIR_KAYIT_S = 300
+BASIT_TOHUM = 20261216          # DENEMELER 2026-12-16 basit aile kaydı; değişmez
 # Sarılmış, sabitlenmiş veya tokenize hisse varlıkları: kendi fiyat hareketi yok ya da farklı seans saati
 EXCLUDE = {"BINANCE:WBETHUSDT", "BINANCE:WBTCUSDT", "BINANCE:RWUSDUSDT", "BINANCE:BNSOLUSDT",
            "BINANCE:NVDABUSDT", "BINANCE:SPCXBUSDT", "BINANCE:UUSDT"}
@@ -86,13 +88,37 @@ def kur(out=OUT, tohum=None):
     return lab, st.get("tickers")
 
 
-def kaydet(lab, tickers, out=OUT, agir=False):
+def kaydet(lab, tickers, out=OUT, agir=False, aile=None):
     st = lab.durum()
+    if aile is not None:
+        st["basit"] = aile.durum()
     st["ts"] = lab.last_ts
     st["tickers"] = tickers
     _yaz_json(os.path.join(out, "state.json"), st)
     if agir:
         _yaz_json(os.path.join(out, "state_ek.json"), lab.agir_durum())
+
+
+def basit_kur(tickers, out=OUT):
+    aile = BasitAile(tickers, tohum=BASIT_TOHUM)
+    d = (_oku_json(os.path.join(out, "state.json")) or {}).get("basit")
+    if d:
+        aile.yukle(d)
+    return aile
+
+
+def basit_isle(aile, ts, snaps, out=OUT):
+    """Basit aile (günlük karar) ayrı defterlerde; hatası ana lab'ı etkilemez."""
+    try:
+        o = aile.gozle(ts, snaps)
+        append("basit_trades.jsonl", o["islemler"], out)
+        append("basit_kt5.jsonl", o["kt5"], out)
+        if o["gunluk"]:
+            append("basit_gunluk.jsonl", [o["gunluk"]], out)
+        if o["kesinti"]:
+            append("basit_kesinti.jsonl", [o["kesinti"]], out)
+    except Exception as e:  # noqa: BLE001
+        append("errors.jsonl", [{"ts": ts, "err": f"basit: {type(e).__name__}: {e}"[:300]}], out)
 
 
 def isle(lab, ts, t0, snaps, out=OUT):
@@ -125,6 +151,7 @@ def main(every=10.0, hours=0.0):
     if not tickers:
         tickers, _ = tv.universe()
     tickers = [t for t in tickers if t not in EXCLUDE]
+    aile = basit_kur(tickers)
     end = time.time() + hours * 3600 if hours else float("inf")
     last_save = last_agir = time.time()
     while time.time() < end:
@@ -140,11 +167,12 @@ def main(every=10.0, hours=0.0):
         snaps = {r["s"]: dict(zip(FIELDS, r["d"], strict=True)) for r in data if len(r["d"]) == len(FIELDS)}
         try:
             isle(lab, ts, t0, snaps)
+            basit_isle(aile, ts, snaps)
             with gzip.open(os.path.join(OUT, time.strftime("snap_%Y%m%d_%H.jsonl.gz", time.gmtime(t0))), "at") as f:
                 f.write(json.dumps({"ts": ts, "d": snaps}) + "\n")
             if t0 - last_save > 30:
                 agir = t0 - last_agir > AGIR_KAYIT_S
-                kaydet(lab, tickers, agir=agir)
+                kaydet(lab, tickers, agir=agir, aile=aile)
                 heartbeat(lab, ts, t0, len(snaps), ag_ms)
                 last_save = t0
                 if agir:
@@ -152,7 +180,7 @@ def main(every=10.0, hours=0.0):
         except Exception as e:  # noqa: BLE001 - tur düzeyinde son savunma; lab düşmez
             append("errors.jsonl", [{"ts": ts, "err": f"tur: {type(e).__name__}: {e}"[:300]}])
         time.sleep(max(0.5, every - (time.time() - t0)))
-    kaydet(lab, tickers, agir=True)
+    kaydet(lab, tickers, agir=True, aile=aile)
 
 
 if __name__ == "__main__":

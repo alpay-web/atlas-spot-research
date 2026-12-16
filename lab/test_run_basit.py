@@ -1,0 +1,23 @@
+"""run.py basit aile bağlantısı: durum kaydı/yükleme ve hata yalıtımı."""
+import json
+
+from lab import run
+
+
+def test_basit_durum_kaydedilir_ve_yuklenir(tmp_path):
+    t = ["BINANCE:BTCUSDT", "BINANCE:ETHUSDT"]
+    a = run.basit_kur(t, out=str(tmp_path))
+    snaps = {s: {"close": 100.0, "bid": 99.9, "ask": 100.1, "Perf.1M": 5.0, "ATR": 3.0} for s in t}
+    run.basit_isle(a, 1_797_000_000_000, snaps, out=str(tmp_path))
+    st = {"basit": a.durum()}
+    (tmp_path / "state.json").write_text(json.dumps(st))
+    b = run.basit_kur(t, out=str(tmp_path))
+    assert b.durum() == a.durum()
+
+
+def test_basit_hata_lab_i_dusurmez(tmp_path):
+    class Bozuk:
+        def gozle(self, ts, snaps):
+            raise ValueError("x")
+    run.basit_isle(Bozuk(), 1, {}, out=str(tmp_path))
+    assert "basit: ValueError" in (tmp_path / "errors.jsonl").read_text()

@@ -110,3 +110,28 @@ Değerlendirme (önceden ilan): 2026-12-12 kabul ölçütü aynen; V25 yalnız V
 sayılır. V26'nın işlem hızı V25'ten farklı olacaktır; karşılaştırma işlem başı ve tutma-saati başı yapılır. Isınma
 laboratuvarın kendi canlı görüntü kayıtlarıyla (`snap_*.jsonl.gz`, yalnız bar kurulur, karar verilmez; GUNLUK 12-12 09:20
 KARARI) ilk başlatmada yapılır; kayıtlarda yalnız `close` ve `volume|15` var, boşluklar doldurulmaz.
+
+## 2026-12-16 18:45 UTC — basit kurallar ailesi (KARARLAR 2026-12-16 madde 3; günde bir karar, gün-hafta tutma)
+Gerekçe: Kısa vadeli 24 varyant rastgele girişten kötü. Maliyet ~%0,27, ölçülen kısa vadeli etkiler %0,01-0,10. Konsey: günde bir karar,
+3-14 gün tutma. Parametreler konsey tablosundan, yuvarlak; hiçbir veriye bakılarak seçilmedi. Ortak: 50 USDT dilim, B2 dolum, komisyon %0,1/taraf,
+karar 00:10 UTC'den sonraki ilk görüntüde, gün içi stop yok, veri yoksa giriş yok, kaçan karar günü olan işlemler kanıt dışı.
+Alanlar: `Perf.1M` (30 g getiri vekili), `ATR` (günlük). Kod: lab/basit/basit.py.
+
+| Varyant | Kural | Kontrol / kıyas |
+|---|---|---|
+| V27 KT1 | 30 g getirisi > 0 olanlardan ilk 5; BTC 30 g ≤ 0 ise yeni giriş yok; ≥ 7 g tut; sonra aday + ilk 10 ise kal; -%20 felaket; 250 USDT | KT1-R, ALTUT-SEPET (gölge), nakit |
+| V28 KT1-R | Her gün KT1'in pozisyon sayısı kadar rastgele parite; aynı 7 g ve felaket; fazlalık 7 günü dolmuşlardan rastgele çıkar | kontrol |
+| V29 KT1b | KT1, evren yalnız BTC/ETH; 100 USDT | KT1 ile eşli fark, ALTUT-BTCETH |
+| V30 KT5 | Günde 4 rastgele an ve parite; 1 sa / 4 sa / 24 sa / 7 g sabit çıkış; stop yok (ölçüm, tek deneme sayılır) | kendi içinde eşli |
+| V31 E1 (deneysel, ters) | KT1'in tersi: 30 g getirisi < 0 olanlardan en kötü 5; kapı yok | E1-R |
+| V32 E1-R | KT1-R mekanizması, E1'in pozisyon sayısıyla | kontrol |
+| V33 E2 (deneysel) | BTC, ETH: 50 × min(1, %3 / (ATR/fiyat)) USDT; haftalık ayar; 5 USDT altı emir yok | E2-K |
+| V34 E2-K | Aynı takvimde E2'nin o güne kadarki ortalama ağırlığıyla sabit ağırlık | kontrol |
+
+Önceden ilan edilen değerlendirme: (1) KT1 − KT1-R haftalık eşli fark ve %90 GA. %90 GA tümüyle < 0 ise "trend bu evrende yok".
+(2) KT1 en büyük düşüşü ≤ ALTUT-SEPET'inkinin yarısı. (3) Rastgele popülasyona göre yüzdelik ≥ 0,95 (M = 1.000, günlük kapanışlar,
+7 günlük blok bootstrap GA). (4) Kabul ölçütü (3 dönem, DSR > 0,95). KT1b için KT1 − KT1b farkı. KT5 için her ufukta
+|brüt hareket| medyanının %0,27'ye oranı ve net ortalama. E2 için E2 − E2-K günlük getiri farkı ve en büyük düşüş.
+Deneme sayısı +8 (ALTUT gölgeleri seçime konu olmadığından sayılmaz).
+
+Rastgele tohum: 20261216 (lab/run.py BASIT_TOHUM). Defterler V01–V26'dan ayrı (basit_trades.jsonl, basit_kt5.jsonl, basit_gunluk.jsonl). Toplam kayıtlı deneme: 34.

@@ -38,7 +38,8 @@ def test_fields_1dk_alanlari_iceriyor():
     assert FIELDS[:20] == ["close", "bid", "ask", "change|5", "change|15", "change|60", "EMA9|15", "EMA21|15",
                            "EMA9|60", "EMA21|60", "RSI|15", "RSI|60", "RSI|240", "ADX|60", "ADX|15", "BB.upper|15",
                            "BB.lower|15", "open|60", "close|60", "volume|15"]
-    assert FIELDS[20:] == ["open|1", "high|1", "low|1", "close|1", "volume|1"]
+    assert FIELDS[20:25] == ["open|1", "high|1", "low|1", "close|1", "volume|1"]
+    assert FIELDS[25:] == ["Perf.1M", "ATR"]
 
 
 # ---------------- V26 kontrolü yalnız ısınmış paritede girer ----------------

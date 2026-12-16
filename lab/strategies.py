@@ -11,7 +11,9 @@ FIELDS = ["close", "bid", "ask", "change|5", "change|15", "change|60",
           "BB.upper|15", "BB.lower|15", "open|60", "close|60", "volume|15",
           # 2026-12-15: 1 dk mum alanları (mum defteri, B3 dokunuş, X1 hacim özelliği). Ad ile eşlenir;
           # V01-V24 bu alanları okumaz, davranışları değişmez (lab/test_regresyon.py).
-          "open|1", "high|1", "low|1", "close|1", "volume|1"]
+          "open|1", "high|1", "low|1", "close|1", "volume|1",
+          # 2026-12-16: basit aile (lab/basit): ~1 aylık getiri ve günlük ATR. V01-V26 okumaz.
+          "Perf.1M", "ATR"]
 
 
 def _ok(s, *keys):
