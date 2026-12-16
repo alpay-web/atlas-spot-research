@@ -277,3 +277,42 @@
 - Mac: yedek lab_yedek_20261216b, yeniden başlatıldı; döngü max 18 ms, hata yok. İlk günlük karar (18,3 sa gecikmeli):
   KT1/KT1b kapı KAPALI (BTC 30 g getirisi negatif) → nakit. E1 (ters, deneysel) WLFI, KITE, ZRO, FF, VIRTUAL aldı.
 - Toplam kayıtlı deneme: 34.
+
+## 2026-12-16 21:42 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR; heartbeat 9 sn (18:42:33 UTC), 93 parite, döngü medyan 16 ms, devre dışı varyant ve bileşen hatası yok. V01–V24'te 25 açık pozisyon (14 farklı coin).
+  Nöbet yeniden başlatma yapmadı. run.log'daki 21:20 ve 21:27 yeniden başlatmaları ana sohbetin iki dağıtımı.
+- Boşluk: önceki nöbetten beri yeni boşluk kaydı yok (son boşluk 17:50 UTC'de bitti). 18:00 ve 18:29 UTC'de birer "Connection reset" hatası; veri akışı sürdü.
+- Son nöbetten beri kapanan (yaklaşık 45 dk): 21 işlem, 1 kazanan, -3,96 USDT, ort. %-0,38. Boşluksuz 20 işlem, 0 kazanan, -4,24 USDT, ort. %-0,42; boşluktan etkilenen 1 işlem (V07 JST, +0,28 USDT, %+0,56).
+- Toplam: 388 işlem, 74 kazanan, -92,17 USDT, ort. %-0,48. Boşluksuz 238 işlem, 16 kazanan, -58,35 USDT, ort. %-0,49. Boşluktan etkilenen 150 işlem, 58 kazanan, -33,82 USDT, ort. %-0,45.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 2 | 0 | -1,43 | -1,43 | 0 |
+| V02 | 1 | 0 | -1,57 | -3,14 | 0 |
+| V03 | 2 | 0 | -1,67 | -1,67 | 0 |
+| V04 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V05 | 21 | 3 | -4,55 | -0,43 | 2 |
+| V06 | 6 | 1 | -0,62 | -0,21 | 1 |
+| V07 | 8 | 0 | -3,41 | -0,85 | 1 |
+| V08 | 32 | 0 | -3,93 | -0,25 | 2 |
+| V09 | 4 | 0 | -2,62 | -1,31 | 0 |
+| V10 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V11 | 21 | 3 | -4,55 | -0,43 | 2 |
+| V12 | 6 | 1 | -0,62 | -0,21 | 1 |
+| V13 | 1 | 0 | -0,70 | -1,40 | 0 |
+| V15 | 15 | 1 | -5,81 | -0,77 | 2 |
+| V16 | 15 | 1 | -5,81 | -0,77 | 2 |
+| V17 | 3 | 1 | -1,79 | -1,19 | 0 |
+| V18 | 31 | 1 | -5,59 | -0,36 | 3 |
+| V19 | 26 | 1 | -4,44 | -0,34 | 1 |
+| V20 | 26 | 1 | -4,44 | -0,34 | 1 |
+| V21 | 0 | - | - | - | 0 |
+| V22 | 1 | 1 | +0,05 | +0,10 | 0 |
+| V23 | 7 | 1 | -2,12 | -0,61 | 0 |
+| V24 | 8 | 0 | -2,56 | -0,64 | 2 |
+
+- V14, V25 ve V26'da kapanmış işlem yok. Basit aile (V27–V34) ayrı defterde: E1 ve E1-R 5'er, E2 ve E2-K 2'şer pozisyon açtı; KT1, KT1-R, KT1b nakitte. Yukarıdaki sayılara dahil değil.
+- Dikkat çeken: boşluksuz 20 yeni işlemin hiçbiri kazanmadı. Bunlar 20 bağımsız gözlem değil: V05/V11, V06/V12, V15/V16 ve V19/V20 boşluksuz toplamları birebir aynı.
+  30+ boşluksuz işlemi olan varyantlar V08 (rastgele kontrol) ve ilk kez V18; ikisi de negatif.
+- Not (değiştirilmedi): DENEMELER.md 4. satırı hâlâ "Toplam deneme: 26" diyor, 137. satırı doğru sayıyı (34) veriyor. Deflated Sharpe düzeltmesi 34 ile yapılmalı.

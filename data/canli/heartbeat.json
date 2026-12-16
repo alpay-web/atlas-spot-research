@@ -1,46 +1,83 @@
 {
- "ts": 1797443794565,
- "time_utc": "2026-12-16 17:56:34",
+ "ts": 1797446523784,
+ "time_utc": "2026-12-16 18:42:03",
  "symbols": 93,
  "open": {
   "V05": [
-   "BINANCE:BIANRENSHENGUSDT"
+   "BINANCE:SENTUSDT",
+   "BINANCE:WLDUSDT"
   ],
   "V06": [
-   "BINANCE:WLDUSDT"
+   "BINANCE:FFUSDT"
   ],
   "V07": [
    "BINANCE:TRXUSDT",
-   "BINANCE:JSTUSDT",
-   "BINANCE:BIANRENSHENGUSDT"
+   "BINANCE:BIANRENSHENGUSDT",
+   "BINANCE:SENTUSDT"
   ],
   "V09": [
    "BINANCE:OPUSDT",
-   "BINANCE:JSTUSDT"
+   "BINANCE:JSTUSDT",
+   "BINANCE:SKYUSDT"
   ],
   "V11": [
-   "BINANCE:BIANRENSHENGUSDT"
-  ],
-  "V12": [
+   "BINANCE:SENTUSDT",
    "BINANCE:WLDUSDT"
   ],
+  "V12": [
+   "BINANCE:FFUSDT"
+  ],
   "V15": [
-   "BINANCE:BIANRENSHENGUSDT"
+   "BINANCE:SENTUSDT",
+   "BINANCE:WLDUSDT"
   ],
   "V16": [
-   "BINANCE:BIANRENSHENGUSDT"
+   "BINANCE:SENTUSDT",
+   "BINANCE:WLDUSDT"
   ],
   "V17": [
-   "BINANCE:PUMPUSDT"
+   "BINANCE:PUMPUSDT",
+   "BINANCE:GRTUSDT",
+   "BINANCE:INJUSDT"
   ],
   "V21": [
    "BINANCE:STRKUSDT"
   ],
   "V22": [
-   "BINANCE:STRKUSDT"
+   "BINANCE:STRKUSDT",
+   "BINANCE:TRUMPUSDT"
+  ],
+  "V23": [
+   "BINANCE:CFXUSDT"
   ],
   "V24": [
-   "BINANCE:BIANRENSHENGUSDT"
+   "BINANCE:SENTUSDT",
+   "BINANCE:WLDUSDT"
   ]
+ },
+ "dongu": {
+  "son_ms": 15.7,
+  "medyan_ms": 16.0,
+  "p95_ms": 25.0,
+  "max_ms": 88.0,
+  "n": 83
+ },
+ "ag_ms": 2699.2,
+ "varyant": 26,
+ "devre_disi": {},
+ "bilesen_hata": [],
+ "x1": {
+  "ogrenilen": 0,
+  "sayac": {
+   "kabul": 0,
+   "ret": 0,
+   "isinma": 0
+  }
+ },
+ "x6": {
+  "n": 0,
+  "isabet": 0,
+  "oran": null,
+  "alfa_t": 0.1
  }
 }
