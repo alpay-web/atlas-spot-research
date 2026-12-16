@@ -218,3 +218,40 @@
 - Commit: lab/analiz (fırsat analisti), lab/altyapi (gösterge/mum/B3; tüm lab 199 test), docs/arastirma/alternatif_veri.md.
 - Başlatılan ajanlar: entegrasyon (Sadık ATLAS, öğrenen katman, H1–H7, B3 eşleri, rastgele kontroller), basit kurallar ailesi (lab/basit/), canlı fırsat analizi (7 saatlik görüntü, 3 gün).
 - Sahip kararı bekleyen: anahtarlı ama ücretsiz VERİ servisleri (Coinalyze, CryptoPanic vb.) kural 1 kapsamında mı?
+
+## 2026-12-16 20:57 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR; heartbeat 12 sn (17:56:34 UTC), 93 parite, 15 açık pozisyon (7 farklı coin). Yeniden başlatma yapılmadı (gerek yoktu).
+- Boşluk: 12-15 18:36 → 12-16 17:50 UTC, yaklaşık 23,2 saat veri yok (arada yalnız 02:52-02:53 UTC'de ~50 sn veri). Neden ağ/DNS: errors.jsonl'de saatte ~360 kez "nodename nor servname";
+  her 10 sn'de hata yazıldığı için Mac ve lab bu sürede ayaktaydı. 17:50:57 UTC'den beri veri akıyor. Önceki kısa boşluk: 12-15 18:15-18:25 UTC (10 dk).
+- Son nöbetten beri kapanan: 45 işlem, 17 kazanan, -4,12 USDT, ort. %-0,18. Bunun boşluksuzu yalnız 6 işlem (3 kazanan, -0,03 USDT, ort. %-0,01); boşluktan etkilenen 39 işlem (14 kazanan, -4,09 USDT, ort. %-0,21).
+- Toplam: 367 işlem, 73 kazanan, -88,21 USDT, ort. %-0,48. Boşluksuz 218 işlem, 16 kazanan, -54,11 USDT, ort. %-0,50. Boşluktan etkilenen 149 işlem, 57 kazanan, -34,10 USDT, ort. %-0,46.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % |
+|---|---|---|---|---|
+| V01 | 2 | 0 | -1,43 | -1,43 |
+| V02 | 1 | 0 | -1,57 | -3,14 |
+| V03 | 2 | 0 | -1,67 | -1,67 |
+| V04 | 1 | 0 | -0,10 | -0,20 |
+| V05 | 19 | 3 | -4,25 | -0,45 |
+| V06 | 5 | 1 | -0,52 | -0,21 |
+| V07 | 7 | 0 | -2,95 | -0,84 |
+| V08 | 30 | 0 | -3,74 | -0,25 |
+| V09 | 4 | 0 | -2,62 | -1,31 |
+| V10 | 1 | 0 | -0,10 | -0,20 |
+| V11 | 19 | 3 | -4,25 | -0,45 |
+| V12 | 5 | 1 | -0,52 | -0,21 |
+| V13 | 1 | 0 | -0,70 | -1,40 |
+| V15 | 13 | 1 | -5,10 | -0,78 |
+| V16 | 13 | 1 | -5,10 | -0,78 |
+| V17 | 3 | 1 | -1,79 | -1,19 |
+| V18 | 28 | 1 | -5,26 | -0,38 |
+| V19 | 25 | 1 | -4,27 | -0,34 |
+| V20 | 25 | 1 | -4,27 | -0,34 |
+| V21 | 0 | - | - | - |
+| V22 | 1 | 1 | +0,05 | +0,10 |
+| V23 | 7 | 1 | -2,12 | -0,61 |
+| V24 | 6 | 0 | -1,85 | -0,62 |
+
+- Dikkat çeken: en büyük iki sonuç da boşluk sırasında açık kalan pozisyonlardan: V17 KAIA +9,27 USDT (%+18,54), V07 NEAR -4,71 USDT (%-9,41; iz süren %1 stop veri yokken çalışamadı). Strateji kanıtı sayılmaz.
+  30+ boşluksuz işleme ulaşan tek varyant rastgele kontrol V08, o da negatif.
