@@ -11,7 +11,7 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 - Her çalıştırma sonunda `lab/GUNLUK.md`'ye 3-5 satır.
 
 ## Kuyruk (öncelik sırasıyla)
-- [ ] K1 Entegrasyon ajanının çıktısını incele (regresyon testi: V01–V24 aynı işlemler), `pytest`/`ruff` temiz → commit. Durum `dağıtıma hazır` olursa aşağıya yaz.
+- [x] K1 (2026-12-16, 12d87ad) Entegrasyon ajanının çıktısını incele (regresyon testi: V01–V24 aynı işlemler), `pytest`/`ruff` temiz → commit. Durum `dağıtıma hazır` olursa aşağıya yaz.
 - [x] K2 (2026-12-16) Kırmızı takım + kripto konseyi → lab/KARARLAR.md. Eski: Kırmızı takım raporu (`docs/arastirma/kirmizi_takim_2026-12-15.md`) → savunucu ajan karşı görüş yazsın (`docs/arastirma/savunma_2026-12-15.md`) → ana kararlar `lab/KARARLAR.md`'ye.
 - [ ] K3 KARARLAR.md madde 3: KT1, KT1-R, KT1b, KT5 + basit kurallar ailesi (`lab/basit/`) incele, entegrasyona ekle (yeni varyant = DENEMELER.md kaydı).
 - [ ] K4 (BEKLEMEDE — KARARLAR madde 4) Popülasyon motoru (`lab/populasyon/`) incele; kırmızı takımın çoklu test eleştirisine göre kapsamı daralt/onayla.
@@ -23,7 +23,7 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 Yalnız ana sohbetin `dağıtıma hazır` diye işaretlediği sürüm dağıtılır. Dağıtımdan önce Mac'teki `lab/`
 `lab_yedek_<tarih>/` olarak kopyalanır; dağıtımdan sonra 3 dk heartbeat ve errors.jsonl kontrolü,
 sorun varsa yedeğe dönülür.
-- dağıtıma hazır: (yok)
+- dağıtıldı: 12d87ad 2026-12-16 21:20 (yedek lab_yedek_20261216)
 
 ## Sahip kararı bekleyen
 - Ücretsiz, salt okunur VERİ anahtarları (Coinalyze, CryptoPanic) kural 1 kapsamında mı?

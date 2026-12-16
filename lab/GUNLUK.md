@@ -264,3 +264,10 @@
   H1-H7, X1/X2/X6, XA-XF, B3 eşleri kodda numarasız TASLAK, kapalı.
 - V01-V24 değişmedi: regresyon testi eski run.py döngüsünün kopyasıyla birebir aynı işlem/sinyal/defter durumu.
 - Sıradaki: sahip incelemesi → Mac'e dağıtım (ENTEGRASYON.md adımları) → ilk 10 dk heartbeat kontrolü.
+
+## 2026-12-16 21:25 (İstanbul) — Mac'e dağıtım (12d87ad)
+- Yedek: Mac'te lab_yedek_20261216/ (+ state.json.yedek). Yeni lab kopyalandı, control/RESTART ile yeniden başlatıldı.
+- İlk kontrol (2,5 dk): heartbeat taze, 93 parite, döngü medyan 14 ms / max 30 ms, devre dışı varyant yok, bileşen hatası yok.
+  Sadık ATLAS 1.853 kayıtlı görüntüyle ısındı (boşluklu; V25 4 sa TF için ~8 gün bekleyecek). 26 varyant açık.
+- Sahip notu: evde olmadığında internet kapalı oluyor (normal). Çalışma süresi bu yüzden düşük; gün ufkundaki kurallar için önemli kısıt.
+- Yeni ajan: milisaniye ölçeğinde işlem araştırması (sahip sorusu).
