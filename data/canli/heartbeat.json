@@ -1,68 +1,93 @@
 {
- "ts": 1797446523784,
- "time_utc": "2026-12-16 18:42:03",
+ "ts": 1797546930373,
+ "time_utc": "2026-12-17 22:35:30",
  "symbols": 93,
  "open": {
+  "V01": [
+   "BINANCE:LINKUSDT"
+  ],
+  "V02": [
+   "BINANCE:LINKUSDT"
+  ],
   "V05": [
-   "BINANCE:SENTUSDT",
-   "BINANCE:WLDUSDT"
+   "BINANCE:PUMPUSDT",
+   "BINANCE:POLUSDT",
+   "BINANCE:LUNCUSDT"
   ],
   "V06": [
-   "BINANCE:FFUSDT"
+   "BINANCE:HBARUSDT",
+   "BINANCE:NIGHTUSDT"
   ],
   "V07": [
    "BINANCE:TRXUSDT",
-   "BINANCE:BIANRENSHENGUSDT",
-   "BINANCE:SENTUSDT"
+   "BINANCE:BTCUSDT",
+   "BINANCE:NIGHTUSDT"
   ],
   "V09": [
-   "BINANCE:OPUSDT",
    "BINANCE:JSTUSDT",
-   "BINANCE:SKYUSDT"
+   "BINANCE:SKYUSDT",
+   "BINANCE:ATOMUSDT"
   ],
   "V11": [
-   "BINANCE:SENTUSDT",
-   "BINANCE:WLDUSDT"
+   "BINANCE:PUMPUSDT",
+   "BINANCE:POLUSDT",
+   "BINANCE:LUNCUSDT"
   ],
   "V12": [
-   "BINANCE:FFUSDT"
+   "BINANCE:HBARUSDT",
+   "BINANCE:NIGHTUSDT"
+  ],
+  "V13": [
+   "BINANCE:LINKUSDT"
   ],
   "V15": [
-   "BINANCE:SENTUSDT",
-   "BINANCE:WLDUSDT"
+   "BINANCE:PUMPUSDT",
+   "BINANCE:POLUSDT",
+   "BINANCE:LUNCUSDT"
   ],
   "V16": [
-   "BINANCE:SENTUSDT",
-   "BINANCE:WLDUSDT"
+   "BINANCE:PUMPUSDT",
+   "BINANCE:POLUSDT",
+   "BINANCE:LUNCUSDT"
   ],
   "V17": [
-   "BINANCE:PUMPUSDT",
    "BINANCE:GRTUSDT",
-   "BINANCE:INJUSDT"
+   "BINANCE:ARBUSDT"
+  ],
+  "V18": [
+   "BINANCE:PUMPUSDT"
+  ],
+  "V19": [
+   "BINANCE:ETHUSDT"
+  ],
+  "V20": [
+   "BINANCE:ETHUSDT"
   ],
   "V21": [
-   "BINANCE:STRKUSDT"
+   "BINANCE:INJUSDT"
   ],
   "V22": [
-   "BINANCE:STRKUSDT",
-   "BINANCE:TRUMPUSDT"
+   "BINANCE:INJUSDT"
   ],
   "V23": [
-   "BINANCE:CFXUSDT"
+   "BINANCE:INJUSDT",
+   "BINANCE:ONDOUSDT",
+   "BINANCE:BIANRENSHENGUSDT"
   ],
   "V24": [
-   "BINANCE:SENTUSDT",
-   "BINANCE:WLDUSDT"
+   "BINANCE:PUMPUSDT",
+   "BINANCE:POLUSDT",
+   "BINANCE:LUNCUSDT"
   ]
  },
  "dongu": {
-  "son_ms": 15.7,
-  "medyan_ms": 16.0,
-  "p95_ms": 25.0,
-  "max_ms": 88.0,
-  "n": 83
+  "son_ms": 20.2,
+  "medyan_ms": 20.4,
+  "p95_ms": 24.5,
+  "max_ms": 121.3,
+  "n": 360
  },
- "ag_ms": 2699.2,
+ "ag_ms": 526.4,
  "varyant": 26,
  "devre_disi": {},
  "bilesen_hata": [],
