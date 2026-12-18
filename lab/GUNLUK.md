@@ -439,3 +439,43 @@
   Kapanış nedenleri: iz_suren_%1 11, zaman_siniri 6, sikilasan_iz 4. Uzun tutulan (2 saat civarı) işlemler çoğunlukla kazandı: V17 ADA +0,76 USDT (%+1,53), V21/V22 BTC +0,51'er (%+1,02). V07 7 işlemin 7'sini kaybetti (-2,58 USDT; hepsi iz_suren_%1, 20–47 dk).
   Hiçbir eşik aşılmadı (kayıp yok, veri kesintisi yok). 30+ boşluksuz işlemi olan V05, V08 (rastgele kontrol), V11, V18, V19, V20'nin hepsi hâlâ negatif. V22 7 işlemde %+0,00 ile başabaş; sonuç çıkarmak için çok az.
 - Basit aile (V27–V34, ayrı defter, yukarıdaki sayılara dahil değil): pozisyonlar değişmedi (son_gun 20805). Yatırılan tutar üzerinden giriş fiyatından beri brüt (son fiyatla): E1 %+5,13, E1-R (rastgele eş) %+4,50, E2 ve E2-K %+5,72 (yalnız BTC/ETH lotları; 60,29 USDT nakit ayrı). KT1, KT1-R, KT1b nakitte. ALTUT karşılaştırması bu nöbette hesaplanmadı.
+
+## 2026-12-18 07:35 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR; heartbeat 4 sn (04:35:40 UTC), 93 parite, 26 varyant, döngü medyan 21,3 ms / max 34,1 ms, ağ 516 ms, devre dışı varyant ve bileşen hatası yok. V01–V24'te 11 açık pozisyon (V02 1, V07 3, V09 3, V17 2, V23 1). Nöbet yeniden başlatma yapmadı; run.log'da 16 Aralık 21:28'den beri yeniden başlama yok.
+- Boşluk: önceki nöbetten beri YENİ BOŞLUK YOK (gaps.jsonl hâlâ 14 kayıt, sonuncusu 17 Aralık 22:06 UTC). errors.jsonl'de 17 Aralık 22:06 UTC'den beri yeni hata yok. Veri yaklaşık 6,5 saattir kesintisiz.
+- Son nöbetten beri kapanan: 11 işlem (11 farklı işlem), 4 kazanan, -1,75 USDT, ort. %-0,32. Hepsi boşluksuz; boşluktan etkilenen yeni işlem yok.
+- Toplam: 700 işlem, 136 kazanan, -35,61 USDT, ort. %-0,10. Boşluksuz 506 işlem, 47 kazanan, -109,72 USDT, ort. %-0,43. Boşluktan etkilenen 194 işlem, 89 kazanan, +74,11 USDT, ort. %+0,76.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 2 | 0 | -1,43 | -1,43 | 0 |
+| V02 | 1 | 0 | -1,57 | -3,14 | 0 |
+| V03 | 2 | 0 | -1,67 | -1,67 | 0 |
+| V04 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V05 | 33 | 4 | -7,09 | -0,43 | 0 |
+| V06 | 11 | 1 | -2,94 | -0,54 | 0 |
+| V07 | 24 | 1 | -8,49 | -0,71 | 4 |
+| V08 | 46 | 0 | -6,35 | -0,28 | 0 |
+| V09 | 11 | 2 | -4,33 | -0,79 | 1 |
+| V10 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V11 | 33 | 4 | -6,89 | -0,42 | 0 |
+| V12 | 11 | 1 | -2,94 | -0,54 | 0 |
+| V13 | 1 | 0 | -0,70 | -1,40 | 0 |
+| V15 | 26 | 3 | -8,02 | -0,62 | 0 |
+| V16 | 26 | 3 | -7,77 | -0,60 | 0 |
+| V17 | 13 | 7 | -0,23 | -0,03 | 3 |
+| V18 | 44 | 2 | -9,59 | -0,44 | 0 |
+| V19 | 83 | 3 | -13,64 | -0,33 | 0 |
+| V20 | 83 | 3 | -13,64 | -0,33 | 0 |
+| V21 | 5 | 3 | -0,72 | -0,29 | 0 |
+| V22 | 10 | 6 | +0,27 | +0,05 | 3 |
+| V23 | 19 | 3 | -7,25 | -0,76 | 0 |
+| V24 | 20 | 1 | -4,54 | -0,45 | 0 |
+
+- V14, V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken: Sakin nöbet, hiçbir eşik aşılmadı. Kapanış nedenleri: iz_suren_%1 8, zaman_siniri 3.
+  V07 yine 4'te 4 kaybetti (WLD, FF, STX, NIGHT; toplam -2,21 USDT, 20–44 dk tutma); V07 son 11 boşluksuz işleminin 11'ini kaybetti, boşluksuz 24 işlemde 1 kazanan.
+  V22'nin 3 zaman_siniri çıkışı (≈2 saat): GRAM +0,37 (%+0,73), BTC +0,13 (%+0,26), CFX -0,24 (%-0,48). V22 boşluksuz 10 işlemde %+0,05 ile tek pozitif varyant; 30 işlem eşiğinin çok altında, sonuç çıkarmak için erken.
+  30+ boşluksuz işlemi olan V05, V08 (rastgele kontrol), V11, V18, V19, V20'nin hepsi hâlâ negatif.
+- Basit aile (V27–V34, ayrı defter, yukarıdaki sayılara dahil değil): E1/E2 pozisyonları değişmedi (son_gun 20805). Yatırılan tutar üzerinden giriş fiyatından beri brüt (son fiyatla): E1 %+5,51, E1-R (rastgele eş) %+5,15, E2 ve E2-K %+6,18 (yalnız BTC/ETH lotları; 60,29 USDT nakit ayrı). KT1, KT1-R, KT1b nakitte. KT5 bugünün 2. anında (02:26 UTC) QNT aldı; açıkta RENDER ve QNT, kalan 2 an bekliyor.
