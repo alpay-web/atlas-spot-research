@@ -358,3 +358,45 @@
   Yeni 76 boşluksuz işlem 47 farklı işleme denk geliyor; V05/V11, V06/V12, V15/V16 ve V19/V20 boşluksuz toplamları birebir aynı.
 - Basit aile (V27–V34, ayrı defter, yukarıdaki sayılara dahil değil): 17 Aralık günlük kararı kesinti yüzünden 05:09 UTC'de (300 dk gecikmeli) verildi, pozisyon değişmedi. O andaki açılıştan beri getiri: E1 %+0,47, E1-R (rastgele eş) %+3,68, E2 ve E2-K %+2,13; KT1, KT1-R, KT1b nakitte.
   Karşılaştırma: ALTUT-SEPET %+4,09, ALTUT-BTCETH %+5,44.
+
+## 2026-12-18 03:35 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR; heartbeat 27 sn (00:35:13 UTC), 93 parite, döngü medyan 22 ms / max 34 ms, ağ 347 ms, devre dışı varyant ve bileşen hatası yok. V01–V24'te 21 açık pozisyon (17 farklı coin). Nöbet yeniden başlatma yapmadı; run.log'da 16 Aralık 21:28'den beri yeniden başlama yok.
+- Boşluk: önceki nöbetten beri YENİ BOŞLUK YOK. errors.jsonl'deki son hata 17 Aralık 22:06 UTC (ağ zaman aşımı, önceki nöbette kayıtlı). Veri 22:06 UTC'den beri kesintisiz (yaklaşık 2,5 saat).
+- Son nöbetten beri kapanan: 166 işlem, 9 kazanan, -29,02 USDT, ort. %-0,35. Boşluksuz 160 işlem, 3 kazanan, -48,42 USDT, ort. %-0,61; boşluktan etkilenen 6 işlem, 6 kazanan, +19,40 USDT, ort. %+6,47.
+- Toplam: 668 işlem, 122 kazanan, -33,90 USDT, ort. %-0,10. Boşluksuz 474 işlem, 33 kazanan, -108,01 USDT, ort. %-0,46. Boşluktan etkilenen 194 işlem, 89 kazanan, +74,11 USDT, ort. %+0,76.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 2 | 0 | -1,43 | -1,43 | 0 |
+| V02 | 1 | 0 | -1,57 | -3,14 | 0 |
+| V03 | 2 | 0 | -1,67 | -1,67 | 0 |
+| V04 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V05 | 33 | 4 | -7,09 | -0,43 | 7 |
+| V06 | 11 | 1 | -2,94 | -0,54 | 2 |
+| V07 | 13 | 1 | -3,70 | -0,57 | 4 |
+| V08 | 46 | 0 | -6,35 | -0,28 | 10 |
+| V09 | 9 | 1 | -4,57 | -1,02 | 4 |
+| V10 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V11 | 33 | 4 | -6,89 | -0,42 | 7 |
+| V12 | 11 | 1 | -2,94 | -0,54 | 2 |
+| V13 | 1 | 0 | -0,70 | -1,40 | 0 |
+| V15 | 26 | 3 | -8,02 | -0,62 | 7 |
+| V16 | 26 | 3 | -7,77 | -0,60 | 7 |
+| V17 | 7 | 3 | -1,43 | -0,41 | 2 |
+| V18 | 44 | 2 | -9,59 | -0,44 | 10 |
+| V19 | 82 | 2 | -13,87 | -0,34 | 40 |
+| V20 | 82 | 2 | -13,87 | -0,34 | 40 |
+| V21 | 2 | 1 | -1,18 | -1,18 | 1 |
+| V22 | 4 | 3 | -0,14 | -0,07 | 1 |
+| V23 | 17 | 1 | -7,56 | -0,89 | 9 |
+| V24 | 20 | 1 | -4,54 | -0,45 | 7 |
+
+- V14, V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken: Bu nöbetin kaybı -29,02 USDT (eşik -10 USDT aşıldı; kullanıcıya bildirildi). Kesintisiz veriyle açılıp kapanan 160 işlemden yalnız 3'ü kazandı.
+  Kapanış nedenleri: sinyal_bozuldu 97, ilerleme_yok 35, iz_suren_%1 10, sikilasan_iz 7, basabas 6, btc_sok_cikis 3, felaket_stop 2 (V21 ve V22 INJ, %-3,08).
+  V19/V20 bu nöbette 40'ar işlem yaptı (ortalama tutma yaklaşık 4 dk, çoğu sinyal_bozuldu); ikisinin sonucu birebir aynı (-6,91 USDT bu nöbette). 160 boşluksuz kayıt 98 farklı işleme denk geliyor (V05/V11, V15/V16/V24, V19/V20 aynı işlemleri paylaşıyor).
+- Kazançlı 6 işlemin hepsi 16,7 saatlik boşluğu açık pozisyonla geçirmiş eski pozisyonlar: V09 SKY +9,11 USDT (%+18,23), V17 ARB +3,66 (%+7,31), V17 GRT +3,04 (%+6,07), V01/V13 LINK +1,63/+1,62, V07 BTC +0,35. Strateji kanıtı değil.
+- 30+ boşluksuz işlemi olan varyantlar V05, V08 (rastgele kontrol), V11, V18, V19, V20; altısı da negatif. Boşluksuz ortalaması pozitif varyant kalmadı (V22 4 işlemde %-0,07'ye düştü).
+- Basit aile (V27–V34, ayrı defter, yukarıdaki sayılara dahil değil): 18 Aralık günlük kararı verildi (son_gun 20805); E1, E1-R, E2, E2-K pozisyonları 16 Aralık girişli, değişmedi. Giriş fiyatından beri brüt (ücretsiz, son fiyatla): E1 %+5,28, E1-R (rastgele eş) %+5,76, E2 ve E2-K %+7,83. KT1, KT1-R, KT1b nakitte. KT5 bugünün 1. anında RENDER aldı, diğer 3 an bekliyor.
+  Karşılaştırma (ilk görüntüden beri, ücret dahil): ALTUT-SEPET %+7,74, ALTUT-BTCETH %+7,92.

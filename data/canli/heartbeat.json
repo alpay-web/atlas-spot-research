@@ -1,93 +1,56 @@
 {
- "ts": 1797546930373,
- "time_utc": "2026-12-17 22:35:30",
+ "ts": 1797554143578,
+ "time_utc": "2026-12-18 00:35:43",
  "symbols": 93,
  "open": {
-  "V01": [
-   "BINANCE:LINKUSDT"
-  ],
   "V02": [
    "BINANCE:LINKUSDT"
   ],
-  "V05": [
-   "BINANCE:PUMPUSDT",
-   "BINANCE:POLUSDT",
-   "BINANCE:LUNCUSDT"
-  ],
-  "V06": [
-   "BINANCE:HBARUSDT",
-   "BINANCE:NIGHTUSDT"
-  ],
   "V07": [
    "BINANCE:TRXUSDT",
-   "BINANCE:BTCUSDT",
-   "BINANCE:NIGHTUSDT"
+   "BINANCE:AEROUSDT",
+   "BINANCE:SKYUSDT"
   ],
   "V09": [
    "BINANCE:JSTUSDT",
-   "BINANCE:SKYUSDT",
-   "BINANCE:ATOMUSDT"
-  ],
-  "V11": [
-   "BINANCE:PUMPUSDT",
-   "BINANCE:POLUSDT",
-   "BINANCE:LUNCUSDT"
-  ],
-  "V12": [
-   "BINANCE:HBARUSDT",
-   "BINANCE:NIGHTUSDT"
-  ],
-  "V13": [
-   "BINANCE:LINKUSDT"
-  ],
-  "V15": [
-   "BINANCE:PUMPUSDT",
-   "BINANCE:POLUSDT",
-   "BINANCE:LUNCUSDT"
-  ],
-  "V16": [
-   "BINANCE:PUMPUSDT",
-   "BINANCE:POLUSDT",
-   "BINANCE:LUNCUSDT"
+   "BINANCE:HYPEUSDT",
+   "BINANCE:MORPHOUSDT"
   ],
   "V17": [
-   "BINANCE:GRTUSDT",
+   "BINANCE:FFUSDT",
+   "BINANCE:ADAUSDT",
    "BINANCE:ARBUSDT"
   ],
-  "V18": [
-   "BINANCE:PUMPUSDT"
-  ],
   "V19": [
-   "BINANCE:ETHUSDT"
+   "BINANCE:NIGHTUSDT"
   ],
   "V20": [
-   "BINANCE:ETHUSDT"
+   "BINANCE:NIGHTUSDT"
   ],
   "V21": [
-   "BINANCE:INJUSDT"
+   "BINANCE:TRXUSDT",
+   "BINANCE:ONDOUSDT",
+   "BINANCE:BTCUSDT"
   ],
   "V22": [
-   "BINANCE:INJUSDT"
+   "BINANCE:TRXUSDT",
+   "BINANCE:CAKEUSDT",
+   "BINANCE:BTCUSDT"
   ],
   "V23": [
-   "BINANCE:INJUSDT",
-   "BINANCE:ONDOUSDT",
-   "BINANCE:BIANRENSHENGUSDT"
-  ],
-  "V24": [
-   "BINANCE:PUMPUSDT",
-   "BINANCE:POLUSDT",
-   "BINANCE:LUNCUSDT"
+   "BINANCE:HBARUSDT",
+   "BINANCE:WLDUSDT",
+   "BINANCE:FILUSDT"
   ]
  },
  "dongu": {
-  "son_ms": 20.2,
-  "medyan_ms": 20.4,
-  "p95_ms": 24.5,
-  "max_ms": 121.3,
+  "son_ms": 22.8,
+  "medyan_ms": 22.4,
+  "p95_ms": 26.0,
+  "max_ms": 33.5,
   "n": 360
  },
- "ag_ms": 526.4,
+ "ag_ms": 324.4,
  "varyant": 26,
  "devre_disi": {},
  "bilesen_hata": [],
