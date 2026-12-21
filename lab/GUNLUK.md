@@ -565,3 +565,44 @@
   Boşluğu açık geçirenlerden V09 SOL ve V17 PENDLE kapandı (boşluktan etkilenen sayıldı); V07 TRX hâlâ açık.
   30+ boşluksuz işlemi olan V05, V08, V11, V15, V16, V18, V19, V20'nin hepsi negatif; pozitif ortalama eşiğini geçen varyant yok (V22 +%0,05 ama 11 işlem).
 - Basit aile (V27–V34): basit_gunluk.jsonl 18:21 UTC'den beri değişmedi; yeni günlük karar yok.
+
+## 2026-12-22 01:35 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR. Heartbeat 23 sn (22:35:15 UTC), 93 parite, 26 varyant, döngü medyan 21,9 ms / p95 24,0 ms / max 26,6 ms, ağ süresi 0,42 sn (normal). Devre dışı varyant ve bileşen hatası yok. V01–V24'te 20 açık pozisyon (V05 1, V07 3, V09 3, V11 1, V15 1, V16 1, V17 3, V18 1, V21 3, V22 2, V24 1). Nöbet yeniden başlatma yapmadı; run.log'da 16 Aralık 21:28'den beri yeniden başlama yok.
+- Boşluk: YENİ BOŞLUK YOK (gaps.jsonl hâlâ 16 kayıt). errors.jsonl'e 21 Aralık 18:21 UTC'den beri yeni hata yazılmadı.
+- Son nöbetten beri kapanan (20:37–22:35 UTC): 46 işlem, 5 kazanan, -4,84 USDT, ort. %-0,21. Hepsi boşluksuz; boşluktan etkilenen yeni işlem yok.
+- Toplam: 824 işlem, 146 kazanan, -59,36 USDT, ort. %-0,14. Boşluksuz 621 işlem, 53 kazanan, -130,17 USDT, ort. %-0,42. Boşluktan etkilenen 203 işlem, 93 kazanan, +70,80 USDT, ort. %+0,70.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 2 | 0 | -1,43 | -1,43 | 0 |
+| V02 | 1 | 0 | -1,57 | -3,14 | 0 |
+| V03 | 2 | 0 | -1,67 | -1,67 | 0 |
+| V04 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V05 | 40 | 4 | -8,94 | -0,45 | 2 |
+| V06 | 12 | 1 | -3,11 | -0,52 | 1 |
+| V07 | 27 | 1 | -10,31 | -0,76 | 0 |
+| V08 | 74 | 0 | -9,81 | -0,27 | 10 |
+| V09 | 13 | 2 | -5,90 | -0,91 | 1 |
+| V10 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V11 | 40 | 4 | -8,75 | -0,44 | 2 |
+| V12 | 12 | 1 | -3,11 | -0,52 | 1 |
+| V13 | 1 | 0 | -0,70 | -1,40 | 0 |
+| V15 | 34 | 3 | -9,87 | -0,58 | 4 |
+| V16 | 34 | 3 | -9,69 | -0,57 | 3 |
+| V17 | 14 | 7 | -0,79 | -0,11 | 0 |
+| V18 | 69 | 3 | -12,70 | -0,37 | 13 |
+| V19 | 86 | 3 | -14,05 | -0,33 | 0 |
+| V20 | 86 | 3 | -14,05 | -0,33 | 0 |
+| V21 | 7 | 5 | +0,33 | +0,09 | 2 |
+| V22 | 15 | 8 | -0,81 | -0,11 | 4 |
+| V23 | 22 | 4 | -6,54 | -0,59 | 0 |
+| V24 | 28 | 1 | -6,51 | -0,46 | 3 |
+
+- V14, V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken: Önceki nöbete göre kayıp yavaşladı (-15,47 → -4,84 USDT); eşik aşılmadı, bildirim yok.
+  Kazanan 5 işlemin 4'ü V21/V22 "orta_bant" çıkışı (+1,91 USDT; DOGE, INJ, TAO). V22 aynı nöbette iki "zaman_siniri" kaybı verdi: BTTC -1,35 USDT (%-2,69), AERO -0,59 (%-1,17), ikisi de ~2 saat tutuldu; V22 bu nedenle %+0,05'ten %-0,11'e döndü. V21 7 işlemde %+0,09 (örneklem çok küçük).
+  V08 (rastgele kontrol) 10, V18 13 işlem; çoğu yine "sinyal_bozuldu"/"ilerleme_yok" ile kısa sürede kapandı. Çıkış nedenleri: sinyal_bozuldu 22 / -2,22; ilerleme_yok 15 / -1,41; zaman_siniri 2 / -1,93; orta_bant 4 / +1,91; basabas 2 / -0,33; iz_suren_%1 1 / -0,84 (V09 DCR).
+  En sık parite FIL (7), JST (6), BIANRENSHENG (5). V07 TRX (85 saatlik boşluğu açık geçiren son pozisyon) hâlâ açık.
+  30+ boşluksuz işlemi olan V05, V08, V11, V15, V16, V18, V19, V20'nin hepsi negatif; pozitif ortalama eşiğini geçen varyant yok.
+- Basit aile (V27–V34): basit_gunluk.jsonl 21 Aralık 18:21 UTC'den beri değişmedi; yeni günlük karar yok.

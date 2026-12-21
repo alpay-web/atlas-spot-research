@@ -1,43 +1,59 @@
 {
- "ts": 1797885342283,
- "time_utc": "2026-12-21 20:35:42",
+ "ts": 1797892515685,
+ "time_utc": "2026-12-21 22:35:15",
  "symbols": 93,
  "open": {
+  "V05": [
+   "BINANCE:BIANRENSHENGUSDT"
+  ],
   "V07": [
    "BINANCE:TRXUSDT",
-   "BINANCE:BIANRENSHENGUSDT"
+   "BINANCE:BIANRENSHENGUSDT",
+   "BINANCE:FILUSDT"
   ],
   "V09": [
    "BINANCE:POLUSDT",
-   "BINANCE:ICPUSDT"
+   "BINANCE:ICPUSDT",
+   "BINANCE:SKYUSDT"
+  ],
+  "V11": [
+   "BINANCE:BIANRENSHENGUSDT"
   ],
   "V15": [
    "BINANCE:BIANRENSHENGUSDT"
   ],
+  "V16": [
+   "BINANCE:BIANRENSHENGUSDT"
+  ],
   "V17": [
-   "BINANCE:JASMYUSDT"
+   "BINANCE:JASMYUSDT",
+   "BINANCE:INJUSDT",
+   "BINANCE:STXUSDT"
   ],
   "V18": [
    "BINANCE:FILUSDT"
   ],
   "V21": [
-   "BINANCE:INJUSDT",
-   "BINANCE:DOGEUSDT"
+   "BINANCE:AEROUSDT",
+   "BINANCE:TRXUSDT",
+   "BINANCE:SKYUSDT"
   ],
   "V22": [
-   "BINANCE:BTTCUSDT",
-   "BINANCE:AEROUSDT",
-   "BINANCE:DOGEUSDT"
+   "BINANCE:TRXUSDT",
+   "BINANCE:SKYUSDT"
+  ],
+  "V24": [
+   "BINANCE:BIANRENSHENGUSDT"
   ]
  },
  "dongu": {
-  "son_ms": 22.7,
-  "medyan_ms": 21.7,
-  "p95_ms": 24.4,
-  "max_ms": 47.1,
+  "son_ms": 23.9,
+  "medyan_ms": 21.9,
+  "p95_ms": 24.0,
+  "max_ms": 26.6,
   "n": 360
  },
- "ag_ms": 976.2,
+ "ag_ms": 420.1,
  "varyant": 26,
  "devre_disi": {},
  "bilesen_hata": [],
