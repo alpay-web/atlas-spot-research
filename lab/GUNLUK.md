@@ -479,3 +479,47 @@
   V22'nin 3 zaman_siniri çıkışı (≈2 saat): GRAM +0,37 (%+0,73), BTC +0,13 (%+0,26), CFX -0,24 (%-0,48). V22 boşluksuz 10 işlemde %+0,05 ile tek pozitif varyant; 30 işlem eşiğinin çok altında, sonuç çıkarmak için erken.
   30+ boşluksuz işlemi olan V05, V08 (rastgele kontrol), V11, V18, V19, V20'nin hepsi hâlâ negatif.
 - Basit aile (V27–V34, ayrı defter, yukarıdaki sayılara dahil değil): E1/E2 pozisyonları değişmedi (son_gun 20805). Yatırılan tutar üzerinden giriş fiyatından beri brüt (son fiyatla): E1 %+5,51, E1-R (rastgele eş) %+5,15, E2 ve E2-K %+6,18 (yalnız BTC/ETH lotları; 60,29 USDT nakit ayrı). KT1, KT1-R, KT1b nakitte. KT5 bugünün 2. anında (02:26 UTC) QNT aldı; açıkta RENDER ve QNT, kalan 2 an bekliyor.
+
+## 2026-12-21 21:35 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR, ama 85 saatlik ağ kesintisinden yeni çıktı (aşağıda). Heartbeat 20 sn (18:35:26 UTC), 93 parite, 26 varyant, döngü medyan 21,5 ms / max 566 ms, devre dışı varyant ve bileşen hatası yok. Ağ süresi ilk kontrolde 5,7 sn idi, 18:37 UTC'de 0,7 sn'ye indi (normal). V01–V24'te 12 açık pozisyon (V05 1, V07 2, V08 1, V09 3, V11 1, V17 3, V22 1). Nöbet yeniden başlatma yapmadı; run.log'da 16 Aralık 21:28'den beri yeniden başlama yok.
+- Boşluk: 2 YENİ BOŞLUK (gaps.jsonl 16 kayıt):
+  - 18 Aralık 04:59–05:10 UTC, 11 dk.
+  - 18 Aralık 05:12 – 21 Aralık 18:21 UTC, 85 saat 9 dk (İstanbul 18 Aralık 08:12 – 21 Aralık 21:21). Şimdiye kadarki en uzun boşluk.
+  Hatalar DNS/ağ kaynaklı ("nodename nor servname provided", 110 kayıt; 4 zaman aşımı). Kesinti boyunca hatalar çoğunlukla saatte bir, kısa kümeler hâlinde geldi; bu, Mac'in uykuda olup ara ara kısa süre uyanmasıyla uyumlu (çıkarım, doğrulanmadı). 18 Aralık 07:35 ile bu nöbet arasında günlükte nöbet kaydı da yok.
+- Son nöbetten beri kapanan: 12 işlem, 3 kazanan, -3,45 USDT, ort. %-0,57. Boşluksuz 5 işlem, 1 kazanan, +0,98 USDT, ort. %+0,39; boşluktan etkilenen 7 işlem, 2 kazanan, -4,44 USDT, ort. %-1,27.
+- Toplam: 712 işlem, 139 kazanan, -39,06 USDT, ort. %-0,11. Boşluksuz 511 işlem, 48 kazanan, -108,73 USDT, ort. %-0,43. Boşluktan etkilenen 201 işlem, 91 kazanan, +69,68 USDT, ort. %+0,69.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 2 | 0 | -1,43 | -1,43 | 0 |
+| V02 | 1 | 0 | -1,57 | -3,14 | 0 |
+| V03 | 2 | 0 | -1,67 | -1,67 | 0 |
+| V04 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V05 | 33 | 4 | -7,09 | -0,43 | 0 |
+| V06 | 11 | 1 | -2,94 | -0,54 | 0 |
+| V07 | 24 | 1 | -8,49 | -0,71 | 0 |
+| V08 | 47 | 0 | -6,45 | -0,27 | 1 |
+| V09 | 11 | 2 | -4,33 | -0,79 | 0 |
+| V10 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V11 | 33 | 4 | -6,89 | -0,42 | 0 |
+| V12 | 11 | 1 | -2,94 | -0,54 | 0 |
+| V13 | 1 | 0 | -0,70 | -1,40 | 0 |
+| V15 | 27 | 3 | -8,04 | -0,60 | 1 |
+| V16 | 27 | 3 | -7,79 | -0,58 | 1 |
+| V17 | 13 | 7 | -0,23 | -0,03 | 0 |
+| V18 | 44 | 2 | -9,59 | -0,44 | 0 |
+| V19 | 83 | 3 | -13,64 | -0,33 | 0 |
+| V20 | 83 | 3 | -13,64 | -0,33 | 0 |
+| V21 | 5 | 3 | -0,72 | -0,29 | 0 |
+| V22 | 10 | 6 | +0,27 | +0,05 | 0 |
+| V23 | 20 | 4 | -6,04 | -0,60 | 1 |
+| V24 | 21 | 1 | -4,61 | -0,44 | 1 |
+
+- V14, V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken: Üç pozisyon 85 saatlik boşluğu açık geçirdi ve veri dönünce zararla kapandı: V17 TIA -3,17 USDT (%-6,35), V09 GRAM -2,35 (%-4,71), V17 APT -0,20 (%-0,40). Stop ve süre sınırı bu sürede çalışamadı; strateji sonucu sayılmaz.
+  Boşluğu açık geçiren üç pozisyon daha hâlâ açık: V07 TRX, V09 SOL, V17 PENDLE. Kapandıklarında "boşluktan etkilenen" sayılacaklar.
+  Veri döndükten sonra açılıp kapanan 4 işlemin hiçbiri kazanmadı (-0,22 USDT); üçü aynı SKY girişi (V15, V16, V24).
+  Nöbet kaybı -10 USDT eşiğinin altında. 30+ boşluksuz işlemi olan V05, V08 (rastgele kontrol), V11, V18, V19, V20'nin hepsi hâlâ negatif. Kesinti nedeniyle kullanıcıya bildirim gönderildi.
+- Basit aile (V27–V34, ayrı defter, yukarıdaki sayılara dahil değil): Kesinti yüzünden 2 günlük karar kaçtı; 21 Aralık kararı 18:21 UTC'de, yaklaşık 18 saat gecikmeyle verildi (son_gun 20808). E1 ve E1-R pozisyonları değişmedi, E2 ve E2-K hedefleri güncellendi; KT1, KT1-R, KT1b nakitte. O kayıttaki, başlangıçtan beri getiri: E1 %+4,37, E1-R (rastgele eş) %+1,76, E2 ve E2-K %+3,24. Karşılaştırma: ALTUT-SEPET %+5,46, ALTUT-BTCETH %+8,27.
+  KT5: RENDER ve QNT'nin 24 saatlik, QNT'nin 4 saatlik ölçümü kesinti yüzünden geç kapandı ("gec" işaretli; net RENDER %-4,47, QNT %+0,08); süreleri tutmadığı için değerlendirmede ayrı tutulmalı.
