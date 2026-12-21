@@ -523,3 +523,45 @@
   Nöbet kaybı -10 USDT eşiğinin altında. 30+ boşluksuz işlemi olan V05, V08 (rastgele kontrol), V11, V18, V19, V20'nin hepsi hâlâ negatif. Kesinti nedeniyle kullanıcıya bildirim gönderildi.
 - Basit aile (V27–V34, ayrı defter, yukarıdaki sayılara dahil değil): Kesinti yüzünden 2 günlük karar kaçtı; 21 Aralık kararı 18:21 UTC'de, yaklaşık 18 saat gecikmeyle verildi (son_gun 20808). E1 ve E1-R pozisyonları değişmedi, E2 ve E2-K hedefleri güncellendi; KT1, KT1-R, KT1b nakitte. O kayıttaki, başlangıçtan beri getiri: E1 %+4,37, E1-R (rastgele eş) %+1,76, E2 ve E2-K %+3,24. Karşılaştırma: ALTUT-SEPET %+5,46, ALTUT-BTCETH %+8,27.
   KT5: RENDER ve QNT'nin 24 saatlik, QNT'nin 4 saatlik ölçümü kesinti yüzünden geç kapandı ("gec" işaretli; net RENDER %-4,47, QNT %+0,08); süreleri tutmadığı için değerlendirmede ayrı tutulmalı.
+
+## 2026-12-21 23:35 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR. Heartbeat 25 sn (20:35:12 UTC), 93 parite, 26 varyant, döngü medyan 21,7 ms / p95 24,4 ms / max 47,1 ms, ağ süresi 0,54 sn (normal). Devre dışı varyant ve bileşen hatası yok. V01–V24'te 11 açık pozisyon (V07 2, V09 1, V15 1, V17 1, V18 1, V21 2, V22 3). Nöbet yeniden başlatma yapmadı; run.log'da 16 Aralık 21:28'den beri yeniden başlama yok.
+- Boşluk: YENİ BOŞLUK YOK (gaps.jsonl hâlâ 16 kayıt). errors.jsonl'e 18:21 UTC'den (85 saatlik kesintinin sonu) beri yeni hata yazılmadı.
+- Son nöbetten beri kapanan: 66 işlem, 2 kazanan, -15,47 USDT, ort. %-0,47. Boşluksuz 64 işlem, 0 kazanan, -16,60 USDT, ort. %-0,52; boşluktan etkilenen 2 işlem, 2 kazanan, +1,12 USDT, ort. %+1,12 (V09 SOL +0,99 / %+1,99, V17 PENDLE +0,13 / %+0,26; ikisi de 85 saatlik boşluğu açık geçirmişti).
+- Toplam: 778 işlem, 141 kazanan, -54,53 USDT, ort. %-0,14. Boşluksuz 575 işlem, 48 kazanan, -125,33 USDT, ort. %-0,44. Boşluktan etkilenen 203 işlem, 93 kazanan, +70,80 USDT, ort. %+0,70.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 2 | 0 | -1,43 | -1,43 | 0 |
+| V02 | 1 | 0 | -1,57 | -3,14 | 0 |
+| V03 | 2 | 0 | -1,67 | -1,67 | 0 |
+| V04 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V05 | 38 | 4 | -8,73 | -0,46 | 5 |
+| V06 | 11 | 1 | -2,94 | -0,54 | 0 |
+| V07 | 27 | 1 | -10,31 | -0,76 | 3 |
+| V08 | 64 | 0 | -8,59 | -0,27 | 17 |
+| V09 | 12 | 2 | -5,06 | -0,84 | 1 |
+| V10 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V11 | 38 | 4 | -8,53 | -0,45 | 5 |
+| V12 | 11 | 1 | -2,94 | -0,54 | 0 |
+| V13 | 1 | 0 | -0,70 | -1,40 | 0 |
+| V15 | 30 | 3 | -9,48 | -0,63 | 3 |
+| V16 | 31 | 3 | -9,50 | -0,61 | 4 |
+| V17 | 14 | 7 | -0,79 | -0,11 | 1 |
+| V18 | 56 | 2 | -11,47 | -0,41 | 12 |
+| V19 | 86 | 3 | -14,05 | -0,33 | 3 |
+| V20 | 86 | 3 | -14,05 | -0,33 | 3 |
+| V21 | 5 | 3 | -0,72 | -0,29 | 0 |
+| V22 | 11 | 6 | +0,26 | +0,05 | 1 |
+| V23 | 22 | 4 | -6,54 | -0,59 | 2 |
+| V24 | 25 | 1 | -6,32 | -0,51 | 4 |
+
+- V14, V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken: **Nöbet kaybı -15,47 USDT, -10 USDT eşiğini aştı → kullanıcıya bildirim gönderildi.** Veri dönüşünden (18:21 UTC) sonraki 2 saatte 64 boşluksuz işlemin hiçbiri kazanmadı.
+  Kaybın yarısından fazlası tek paritede: SKY 14 işlem, -8,11 USDT. Aynı SKY girişleri V05, V07, V11, V15, V16, V24'te eşzamanlı açılıp kapandı (aileler arası yüksek korelasyon); son tur "sikilasan_iz" ile %-1,84 / %-2,20 kapandı. İkinci yoğunluk BIANRENSHENG: 10 işlem, -1,48 USDT.
+  V08 (rastgele kontrol) 17, V18 12 işlem açtı; çoğu "sinyal_bozuldu" ile 0–2 dk içinde kapandı (34 işlem, -4,42 USDT) — kısa ömürlü giriş-çıkış maliyeti.
+  Çıkış nedenlerine göre: sinyal_bozuldu 34 / -4,42; ilerleme_yok 15 / -3,53; sikilasan_iz 5 / -4,96; iz_suren_%1 7 / -1,99; btc_sok_cikis 2 / -0,55.
+  Boşluğu açık geçirenlerden V09 SOL ve V17 PENDLE kapandı (boşluktan etkilenen sayıldı); V07 TRX hâlâ açık.
+  30+ boşluksuz işlemi olan V05, V08, V11, V15, V16, V18, V19, V20'nin hepsi negatif; pozitif ortalama eşiğini geçen varyant yok (V22 +%0,05 ama 11 işlem).
+- Basit aile (V27–V34): basit_gunluk.jsonl 18:21 UTC'den beri değişmedi; yeni günlük karar yok.
