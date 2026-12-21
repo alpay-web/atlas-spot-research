@@ -22,3 +22,8 @@ Dayanak: docs/arastirma/canli_mikro_yapi.md, kirmizi_takim_2026-12-15.md, kripto
 - Binance erişimi yasal bir ülkede sunucu (kural 3 kapsamı).
 - Yeni başarı tanımı ve tek seferlik mühürlü geçmiş veri elemesi (kural 2).
 - Mac internet kesintileri (çalışma süresi ~%7).
+
+## 2026-12-21 — Vergi
+Sahip: "Türkiye'de kriptoda vergi yok; spot alıp satacağız." Kontrol (web, 12-21): kriptoya özel vergi yürürlükte değil.
+2 Mart 2026 teklifi (on binde 3 işlem vergisi + SPK'lı platformlarda %10 stopaj) bir kaynağa göre 27 Mart 2026'da geri çekildi.
+Karar: maliyet modelinde vergi yok. Düzenleme çıkarsa on binde 3 maliyete eklenir (komisyonun ~%30'u kadar). Gerçek paraya geçerken yeniden kontrol.
