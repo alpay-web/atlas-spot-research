@@ -735,3 +735,48 @@
   30+ boşluksuz işlemi olan V05, V07 (bu nöbette 30'a ulaştı, %-0,51), V08, V11, V15, V16, V18, V19, V20, V24'ün hepsi negatif; pozitif ortalama eşiğini geçen varyant yok.
   **Öneri (ana sohbet için):** Mac'in uykuya geçmesi lab'ın en büyük kesinti kaynağı olmaya devam ediyor (12–15 Ara 81 saat, 18–21 Ara 85 saat, 22 Ara 12 saat). `caffeinate -i` ya da Enerji ayarlarında "ekran kapalıyken uyumayı engelle" açılmalı. Nöbet bunu kendisi değiştirmedi.
 - Basit aile (V27–V34, ayrı defter): son karar 22 Aralık 00:10 UTC (gecikme 0,1 dk); sonraki 23 Aralık 00:10 UTC. basit_kesinti.jsonl yeni 4 boşluğu kaydetti, iptal alış yok.
+
+## 2026-12-23 02:32 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR. Heartbeat 33 sn (22 Ara 23:32:09 UTC), 93 parite, 26 varyant, döngü medyan 26,4 ms / p95 34,4 ms / max 112 ms, ağ süresi 1,73 sn. Devre dışı varyant ve bileşen hatası yok. V01–V24'te 47 açık pozisyon (QNT 7 varyantta, SENT 8 varyantta, ONDO/STRK V15/V16/V24'te). Nöbet yeniden başlatma yapmadı (heartbeat taze); run.log'da 16 Aralık 21:28'den beri yeniden başlama yok. 23:xx UTC'de 3 "Connection reset" ve 1 zaman aşımı hatası var, boşluk oluşturmadı.
+- Not: Bu nöbet 22:35 UTC yerine 23:32 UTC'de çalıştı; 17:56 UTC nöbetiyle arasındaki planlı nöbetler kayda geçmedi (kesinti canlıyken yakalanmadı).
+- Boşluk: **4 YENİ BOŞLUK** (gaps.jsonl 20 → 24 kayıt), hepsi DNS ("nodename nor servname") kaynaklı:
+  - 22 Ara 18:17–18:47 UTC (21:17–21:47 İst.), 30 dk; 18:48–18:50 (2 dk); 19:08–19:10 (2 dk).
+  - **22 Ara 19:19–22:55 UTC (22:19–01:55 İst.), 3 saat 36 dk.** Bu sefer uyku değil: errors.jsonl'de saatte 360 DNS hatası (her 10 sn'de bir) → Mac uyanık, süreç çalışıyor ama internet/DNS yoktu. İptal alış yok.
+- Son nöbetten beri kapanan (18:01–23:30 UTC): **76 işlem, 21 kazanan, +6,69 USDT, ort. %+0,18.** Bunun 28'i boşluktan etkilenen: 21 kazanan, +28,43 USDT, ort. %+2,03. Boşluksuz 48 işlem: 0 kazanan, -21,74 USDT, ort. %-0,91.
+- Toplam: 991 işlem, 188 kazanan, -50,55 USDT, ort. %-0,10. Boşluksuz 737 işlem, 71 kazanan, -133,93 USDT, ort. %-0,36. Boşluktan etkilenen 254 işlem, 117 kazanan, +83,38 USDT, ort. %+0,66.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 7 | 1 | -0,91 | -0,26 | 3 |
+| V02 | 3 | 0 | -2,91 | -1,94 | 2 |
+| V03 | 7 | 1 | -2,00 | -0,57 | 3 |
+| V04 | 4 | 0 | -2,61 | -1,31 | 3 |
+| V05 | 45 | 5 | -5,98 | -0,27 | 1 |
+| V06 | 17 | 1 | -6,07 | -0,71 | 3 |
+| V07 | 30 | 2 | -7,65 | -0,51 | 0 |
+| V08 | 93 | 1 | -9,08 | -0,20 | 8 |
+| V09 | 20 | 4 | -7,39 | -0,74 | 1 |
+| V10 | 4 | 0 | -2,61 | -1,31 | 3 |
+| V11 | 45 | 5 | -5,78 | -0,26 | 1 |
+| V12 | 17 | 1 | -6,07 | -0,71 | 3 |
+| V13 | 6 | 1 | -0,28 | -0,09 | 3 |
+| V14 | 3 | 0 | -2,62 | -1,74 | 3 |
+| V15 | 39 | 4 | -7,15 | -0,37 | 2 |
+| V16 | 39 | 4 | -6,97 | -0,36 | 2 |
+| V17 | 19 | 9 | -1,73 | -0,18 | 1 |
+| V18 | 80 | 5 | -13,62 | -0,34 | 3 |
+| V19 | 87 | 3 | -14,18 | -0,33 | 0 |
+| V20 | 87 | 3 | -14,18 | -0,33 | 0 |
+| V21 | 10 | 6 | +0,05 | +0,01 | 0 |
+| V22 | 19 | 9 | -3,62 | -0,38 | 0 |
+| V23 | 23 | 4 | -6,67 | -0,58 | 1 |
+| V24 | 33 | 2 | -3,89 | -0,24 | 2 |
+
+- V25 ve V26'da kapanmış işlem yok; V14 ilk işlemlerini kapattı (3, hepsi kayıp).
+- Dikkat çeken: **Veri dönüşündeki ilk döngü girişleri.** 22:55:48 UTC'de veri dönünce 10–180 sn içinde açılan 28 boşluksuz pozisyonun hepsi kaybetti: -14,28 USDT, ort. %-1,02 (G0/G1/G2 girişleri; XRP ve SOL 9 varyantta, DOGE, NIGHT, JST, STRK, PUMP). Çoğu "ilerleme_yok" (30 dk) ve "iz_suren_%1" ile 23:11–23:29'da kapandı. Bu girişler teknik olarak boşluğun dışında olduğu için boşluksuz sayıldı; ama 3,6 saatlik veri kesintisinin hemen ardından gelen tek bir sıçramaya verilen tepki. Boşluksuz nöbet kaybının (-21,74) üçte ikisi bu kümeden. Ayrıca V03/V04/V10/V14 ZEC 23:26'da açıp 4 dk'da kapattı: 4 × ~-1,17 USDT (%-2,35).
+  - Boşluğu açık geçiren pozisyonlar bu sefer kazandırdı: MON (V05/V11/V15/V16/V24, +1,72'şer, %+3,44), JST (aynı 5 varyant, 21 Ara'dan beri açık, +1,67–1,72, %+3,34–3,44), V09 TRUMP +2,69 (%+5,38), V07 ALGO +2,62 (%+5,24), V09 BCH +2,59, V09 ICP +2,48, V17 SHIB +1,81. Bunlar boşluktan etkilenen sayıldı; kanıt değeri yok.
+  - Çıkış nedenleri: ilerleme_yok 18 / -10,70; sikilasan_iz 14 / +12,34; iz_suren_%1 15 / +8,28; basabas 17 / -0,69; sinyal_bozuldu 11 / -1,19; zaman_siniri 1 / -1,35 (V22 BTTC, %-2,69, yine).
+  - 30+ boşluksuz işlemi olan V05, V07, V08, V11, V15, V16, V18, V19, V20, V24'ün hepsi negatif (en iyisi V08 %-0,20, V24 %-0,24); pozitif ortalama eşiği geçilmedi. Nöbet toplamı +6,69 USDT, kayıp eşiği aşılmadı; lab şu an veri alıyor → bildirim yok.
+  - **Öneri (ana sohbet için):** (1) Uzun boşluktan sonra ilk birkaç döngüde yeni girişi bekletmek (ısınma) bir sonraki varyant kuşağı için değerlendirilebilir — kayıtlı varyantlar değiştirilmeden, yeni varyant olarak. (2) Bu kesinti uyku değil ağ kaynaklıydı; Mac'in Wi-Fi/DNS bağlantısı da kontrol edilmeli. Nöbet bunları kendisi değiştirmedi.
+- Basit aile (V27–V34, ayrı defter): son karar 22 Aralık 00:10 UTC; sonraki 23 Aralık 00:10 UTC (henüz gelmedi). basit_kesinti.jsonl yeni boşlukları kaydetti, iptal alış yok.
