@@ -648,3 +648,43 @@
   En sık parite FIL (8), JST (5), SKY (4), TRX (3).
   30+ boşluksuz işlemi olan V05, V08, V11, V15, V16, V18, V19, V20, V24'ün hepsi negatif (V24 bu nöbette 30'a ulaştı, %-0,44); pozitif ortalama eşiğini geçen varyant yok. V21 10 işlemde %+0,01'e geriledi.
 - Basit aile (V27–V34, ayrı defter, yukarıdaki sayılara dahil değil): 22 Aralık günlük kararı zamanında verildi (00:10 UTC, gecikme 0,1 dk, son_gun 20809, kaçan gün yok). Giriş/çıkış yok; KT1 kapısı kapalı (14 aday), KT1, KT1-R, KT1b nakitte. Başlangıçtan beri getiri: E1 %+3,39, E1-R (rastgele eş) %+1,48, E2 ve E2-K %+3,42. Karşılaştırma: ALTUT-SEPET %+5,42, ALTUT-BTCETH %+8,73.
+
+## 2026-12-22 05:35 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR. Heartbeat 17 sn (02:35:22 UTC), 93 parite, 26 varyant, döngü medyan 22,9 ms / p95 25,5 ms / max 42,1 ms, ağ süresi 0,41 sn (normal). Devre dışı varyant ve bileşen hatası yok. V01–V24'te 21 açık pozisyon (V02 1, V05 1, V07 3, V09 3, V11 1, V15 2, V16 2, V17 3, V18 1, V22 2, V24 2); JST 6, FIL 4 varyantta açık. V02 BIANRENSHENG'i hâlâ tutuyor. Nöbet yeniden başlatma yapmadı; run.log'da 16 Aralık 21:28'den beri yeniden başlama yok.
+- Boşluk: YENİ BOŞLUK YOK (gaps.jsonl hâlâ 16 kayıt). errors.jsonl'e son nöbetten beri 1 hata yazıldı: 22 Aralık 01:48 UTC (04:48 İstanbul) tek seferlik "Connection reset by peer"; ardışık değil, boşluk oluşturmadı.
+- Son nöbetten beri kapanan (00:50–02:25 UTC): 19 işlem, 11 kazanan, +24,30 USDT, ort. %+2,56. Hepsi boşluksuz.
+- Toplam: 880 işlem, 164 kazanan, -38,90 USDT, ort. %-0,09. Boşluksuz 676 işlem, 71 kazanan, -109,33 USDT, ort. %-0,32. Boşluktan etkilenen 204 işlem, 93 kazanan, +70,43 USDT, ort. %+0,69 (değişmedi).
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 3 | 1 | +0,81 | +0,54 | 1 |
+| V02 | 1 | 0 | -1,57 | -3,14 | 0 |
+| V03 | 3 | 1 | +0,58 | +0,38 | 1 |
+| V04 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V05 | 44 | 5 | -5,92 | -0,27 | 1 |
+| V06 | 14 | 1 | -4,54 | -0,65 | 2 |
+| V07 | 29 | 2 | -7,34 | -0,51 | 2 |
+| V08 | 82 | 1 | -7,89 | -0,19 | 1 |
+| V09 | 19 | 4 | -6,78 | -0,71 | 2 |
+| V10 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V11 | 44 | 5 | -5,72 | -0,26 | 1 |
+| V12 | 14 | 1 | -4,54 | -0,65 | 2 |
+| V13 | 2 | 1 | +1,53 | +1,53 | 1 |
+| V15 | 37 | 4 | -6,75 | -0,36 | 1 |
+| V16 | 37 | 4 | -6,57 | -0,36 | 1 |
+| V17 | 18 | 9 | -1,22 | -0,14 | 1 |
+| V18 | 74 | 5 | -12,85 | -0,35 | 0 |
+| V19 | 86 | 3 | -14,05 | -0,33 | 0 |
+| V20 | 86 | 3 | -14,05 | -0,33 | 0 |
+| V21 | 10 | 6 | +0,05 | +0,01 | 0 |
+| V22 | 18 | 9 | -2,27 | -0,25 | 1 |
+| V23 | 22 | 4 | -6,54 | -0,59 | 0 |
+| V24 | 31 | 2 | -3,50 | -0,23 | 1 |
+
+- V14, V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken: **BIANRENSHENG kümesi.** 10 varyant (V01, V03, V05, V07, V08, V11, V13, V15, V16, V24) aynı pariteyi aynı yükselişte kapattı: toplam +28,69 USDT, işlem başı %+4,5 ile %+6,5, 2,2–6,6 saat tutuldu ("sikilasan_iz" 7, "iz_suren_%1" 3). Nöbetin tüm kârı bu tek olaydan; geri kalan 9 işlem -4,39 USDT. Bu tek bir parite hareketi olduğundan varyantlar arası bağımsız kanıt sayılmaz; V08 (rastgele kontrol) de aynı işlemden %+5,63 aldı.
+  Diğerleri: V09 ONDO +1,11 (%+2,23, 40 dk); kayıplar V22 BTTC -1,35 (%-2,69, "zaman_siniri", 2 saat), V06/V12 WLD -0,85'er (%-1,70), V09 DOT -0,64, V06/V12 FIL -0,58'er, V17 NEAR -0,54. "ilerleme_yok" ve "sinyal_bozuldu" çıkışı bu nöbette hiç yok.
+  Çıkış nedenleri: sikilasan_iz 11 / +18,28; iz_suren_%1 7 / +7,37; zaman_siniri 1 / -1,35.
+  30+ boşluksuz işlemi olan V05, V08, V11, V15, V16, V18, V19, V20, V24'ün hepsi hâlâ negatif (en iyisi V08 %-0,19, V24 %-0,23); pozitif ortalama eşiğini geçen varyant yok. Nöbet kârlı olduğu için kayıp eşiği de aşılmadı; bildirim yok.
+- Basit aile (V27–V34, ayrı defter): basit_gunluk.jsonl son kaydı 22 Aralık 00:10 UTC kararı (önceki nöbette yazıldı); yeni karar beklenmiyor, sonraki 23 Aralık 00:10 UTC.
