@@ -688,3 +688,50 @@
   Çıkış nedenleri: sikilasan_iz 11 / +18,28; iz_suren_%1 7 / +7,37; zaman_siniri 1 / -1,35.
   30+ boşluksuz işlemi olan V05, V08, V11, V15, V16, V18, V19, V20, V24'ün hepsi hâlâ negatif (en iyisi V08 %-0,19, V24 %-0,23); pozitif ortalama eşiğini geçen varyant yok. Nöbet kârlı olduğu için kayıp eşiği de aşılmadı; bildirim yok.
 - Basit aile (V27–V34, ayrı defter): basit_gunluk.jsonl son kaydı 22 Aralık 00:10 UTC kararı (önceki nöbette yazıldı); yeni karar beklenmiyor, sonraki 23 Aralık 00:10 UTC.
+
+## 2026-12-22 20:56 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR (toparlandı). Heartbeat 25 sn (17:56:19 UTC), 93 parite, 26 varyant, döngü medyan 24,3 ms / p95 44,3 ms / max 330 ms, ağ süresi 0,50 sn. Devre dışı varyant ve bileşen hatası yok. V01–V24'te 21 açık pozisyon (V02 1, V05 2, V07 3, V09 3, V11 2, V15 2, V16 2, V17 3, V23 1, V24 2); JST ve ALGO 6'şar varyantta açık, V02 BIANRENSHENG'i hâlâ tutuyor. Nöbet yeniden başlatma yapmadı (heartbeat taze); run.log'da 16 Aralık 21:28'den beri yeniden başlama yok.
+- Not: 05:35 nöbetinden sonraki planlı nöbetler kayda geçmedi; bu nöbet 16:35 UTC yerine 17:56 UTC'de çalıştı.
+- Boşluk: **4 YENİ BOŞLUK** (gaps.jsonl 16 → 20 kayıt), hepsi DNS/ağ kaynaklı:
+  - 22 Ara 03:55–04:39 UTC (06:55–07:39 İst.), 44 dk, 1 alış iptal; errors.jsonl'de ~260 ardışık "nodename nor servname" (DNS) hatası.
+  - **22 Ara 05:03–17:13 UTC (08:03–20:13 İst.), 12 saat 10 dk.** Bu arada saatte yalnızca 1–2 DNS hatası yazılmış; 10 sn'lik döngüde beklenen ~4.400 hata yok → Mac büyük olasılıkla uykudaydı (süreç askıda, ara ara uyanıp ağ bulamadı).
+  - 17:18–17:26 UTC (7 dk) ve 17:35–17:43 UTC (8 dk, 1 alış iptal): uyanmadan hemen sonra ağ dalgalandı (DNS, SSL el sıkışma zaman aşımı, "Connection refused"). 17:43:54 UTC'den beri hatasız.
+- Son nöbetten beri kapanan (02:28–17:53 UTC): **35 işlem, 3 kazanan, -18,34 USDT, ort. %-1,05.** Bunun 22'si boşluktan etkilenen: 3 kazanan, -15,48 USDT, ort. %-1,41. Boşluksuz 13 işlem: 0 kazanan, -2,86 USDT, ort. %-0,44.
+- Toplam: 915 işlem, 167 kazanan, -57,23 USDT, ort. %-0,13. Boşluksuz 689 işlem, 71 kazanan, -112,19 USDT, ort. %-0,33. Boşluktan etkilenen 226 işlem, 96 kazanan, +54,96 USDT, ort. %+0,49.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 4 | 1 | +0,75 | +0,38 | 1 |
+| V02 | 1 | 0 | -1,57 | -3,14 | 0 |
+| V03 | 4 | 1 | +0,51 | +0,26 | 1 |
+| V04 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V05 | 44 | 5 | -5,92 | -0,27 | 0 |
+| V06 | 14 | 1 | -4,54 | -0,65 | 0 |
+| V07 | 30 | 2 | -7,65 | -0,51 | 1 |
+| V08 | 85 | 1 | -8,24 | -0,19 | 3 |
+| V09 | 19 | 4 | -6,78 | -0,71 | 0 |
+| V10 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V11 | 44 | 5 | -5,72 | -0,26 | 0 |
+| V12 | 14 | 1 | -4,54 | -0,65 | 0 |
+| V13 | 3 | 1 | +1,50 | +1,00 | 1 |
+| V15 | 37 | 4 | -6,75 | -0,36 | 0 |
+| V16 | 37 | 4 | -6,57 | -0,36 | 0 |
+| V17 | 18 | 9 | -1,22 | -0,14 | 0 |
+| V18 | 77 | 5 | -13,27 | -0,34 | 3 |
+| V19 | 87 | 3 | -14,18 | -0,33 | 1 |
+| V20 | 87 | 3 | -14,18 | -0,33 | 1 |
+| V21 | 10 | 6 | +0,05 | +0,01 | 0 |
+| V22 | 19 | 9 | -3,62 | -0,38 | 1 |
+| V23 | 22 | 4 | -6,54 | -0,59 | 0 |
+| V24 | 31 | 2 | -3,50 | -0,23 | 0 |
+
+- V14, V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken: **Nöbet kaybı -18,34 USDT, -10 USDT eşiğini aştı → bildirim gönderildi.** Kaybın -15,48 USDT'si boşluklardan:
+  - 44 dk'lık sabah boşluğu: 03:28–03:40 UTC'de açılan BIANRENSHENG ve BCH pozisyonları (V01, V02, V03, V13) veri dönünce 04:39'da toplu kapandı: 7 işlem -7,00 USDT (%-1,56 ile %-2,86). FIL (V15, V16, V24) -0,55'er (%-1,09).
+  - 12 saatlik boşluğu açık geçiren 7 pozisyon veri dönünce 17:13'te kapandı: V09 PENGU -1,22 (%-2,44), V18 AAVE -1,22 (%-2,44), V07 FET -1,15 (%-2,29), V17 BTC -0,65, V09 XLM -0,64, V07 PENDLE -0,21; V22 BTTC 17:16'da "zaman_siniri" -1,35 (%-2,69). V09 NEXO 17:26'da +0,20 ile kapandı.
+  - Boşluksuz tarafta sorun yok: 13 işlemin 9'u uyanış sonrası 17:16–17:53'te V08/V18/V19/V20'nin 10 sn–3 dk'lık "sinyal_bozuldu" çıkışları (-0,11 ile -0,16 arası); en büyüğü V22 BTTC -1,35 (02:28–03:16, boşluktan önce).
+  Çıkış nedenleri: iz_suren_%1 15 / -8,54; sinyal_bozuldu 12 / -3,90; zaman_siniri 4 / -3,02; ilerleme_yok 2 / -1,71; basabas 2 / -1,16.
+  30+ boşluksuz işlemi olan V05, V07 (bu nöbette 30'a ulaştı, %-0,51), V08, V11, V15, V16, V18, V19, V20, V24'ün hepsi negatif; pozitif ortalama eşiğini geçen varyant yok.
+  **Öneri (ana sohbet için):** Mac'in uykuya geçmesi lab'ın en büyük kesinti kaynağı olmaya devam ediyor (12–15 Ara 81 saat, 18–21 Ara 85 saat, 22 Ara 12 saat). `caffeinate -i` ya da Enerji ayarlarında "ekran kapalıyken uyumayı engelle" açılmalı. Nöbet bunu kendisi değiştirmedi.
+- Basit aile (V27–V34, ayrı defter): son karar 22 Aralık 00:10 UTC (gecikme 0,1 dk); sonraki 23 Aralık 00:10 UTC. basit_kesinti.jsonl yeni 4 boşluğu kaydetti, iptal alış yok.

@@ -1,60 +1,58 @@
 {
- "ts": 1797906922419,
- "time_utc": "2026-12-22 02:35:22",
+ "ts": 1797962209575,
+ "time_utc": "2026-12-22 17:56:49",
  "symbols": 93,
  "open": {
   "V02": [
    "BINANCE:BIANRENSHENGUSDT"
   ],
   "V05": [
-   "BINANCE:JSTUSDT"
+   "BINANCE:JSTUSDT",
+   "BINANCE:ALGOUSDT"
   ],
   "V07": [
    "BINANCE:JSTUSDT",
-   "BINANCE:FILUSDT",
-   "BINANCE:PENDLEUSDT"
+   "BINANCE:ATOMUSDT",
+   "BINANCE:ALGOUSDT"
   ],
   "V09": [
-   "BINANCE:XLMUSDT",
-   "BINANCE:NEXOUSDT",
-   "BINANCE:PENGUUSDT"
+   "BINANCE:TRUMPUSDT",
+   "BINANCE:ICPUSDT",
+   "BINANCE:BCHUSDT"
   ],
   "V11": [
-   "BINANCE:JSTUSDT"
+   "BINANCE:JSTUSDT",
+   "BINANCE:ALGOUSDT"
   ],
   "V15": [
-   "BINANCE:FILUSDT",
-   "BINANCE:JSTUSDT"
+   "BINANCE:JSTUSDT",
+   "BINANCE:ALGOUSDT"
   ],
   "V16": [
-   "BINANCE:FILUSDT",
-   "BINANCE:JSTUSDT"
+   "BINANCE:JSTUSDT",
+   "BINANCE:ALGOUSDT"
   ],
   "V17": [
    "BINANCE:BTTCUSDT",
    "BINANCE:OPUSDT",
-   "BINANCE:CAKEUSDT"
+   "BINANCE:SKYUSDT"
   ],
-  "V18": [
-   "BINANCE:AAVEUSDT"
-  ],
-  "V22": [
-   "BINANCE:BTTCUSDT",
-   "BINANCE:VETUSDT"
+  "V23": [
+   "BINANCE:TRXUSDT"
   ],
   "V24": [
-   "BINANCE:FILUSDT",
-   "BINANCE:JSTUSDT"
+   "BINANCE:JSTUSDT",
+   "BINANCE:ALGOUSDT"
   ]
  },
  "dongu": {
-  "son_ms": 23.1,
-  "medyan_ms": 22.9,
-  "p95_ms": 25.5,
-  "max_ms": 42.1,
+  "son_ms": 26.4,
+  "medyan_ms": 24.4,
+  "p95_ms": 44.3,
+  "max_ms": 330.2,
   "n": 360
  },
- "ag_ms": 408.6,
+ "ag_ms": 414.9,
  "varyant": 26,
  "devre_disi": {},
  "bilesen_hata": [],
