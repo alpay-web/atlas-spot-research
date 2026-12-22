@@ -1,59 +1,84 @@
 {
- "ts": 1797892515685,
- "time_utc": "2026-12-21 22:35:15",
+ "ts": 1797899738913,
+ "time_utc": "2026-12-22 00:35:38",
  "symbols": 93,
  "open": {
-  "V05": [
+  "V01": [
    "BINANCE:BIANRENSHENGUSDT"
   ],
-  "V07": [
-   "BINANCE:TRXUSDT",
+  "V02": [
+   "BINANCE:BIANRENSHENGUSDT"
+  ],
+  "V03": [
+   "BINANCE:BIANRENSHENGUSDT"
+  ],
+  "V05": [
    "BINANCE:BIANRENSHENGUSDT",
-   "BINANCE:FILUSDT"
+   "BINANCE:JSTUSDT"
+  ],
+  "V06": [
+   "BINANCE:FILUSDT",
+   "BINANCE:WLDUSDT"
+  ],
+  "V07": [
+   "BINANCE:BIANRENSHENGUSDT",
+   "BINANCE:FILUSDT",
+   "BINANCE:JSTUSDT"
+  ],
+  "V08": [
+   "BINANCE:BIANRENSHENGUSDT"
   ],
   "V09": [
-   "BINANCE:POLUSDT",
-   "BINANCE:ICPUSDT",
-   "BINANCE:SKYUSDT"
+   "BINANCE:XLMUSDT",
+   "BINANCE:DOTUSDT",
+   "BINANCE:NEXOUSDT"
   ],
   "V11": [
+   "BINANCE:BIANRENSHENGUSDT",
+   "BINANCE:JSTUSDT"
+  ],
+  "V12": [
+   "BINANCE:FILUSDT",
+   "BINANCE:WLDUSDT"
+  ],
+  "V13": [
    "BINANCE:BIANRENSHENGUSDT"
   ],
   "V15": [
-   "BINANCE:BIANRENSHENGUSDT"
+   "BINANCE:BIANRENSHENGUSDT",
+   "BINANCE:FILUSDT",
+   "BINANCE:JSTUSDT"
   ],
   "V16": [
-   "BINANCE:BIANRENSHENGUSDT"
+   "BINANCE:BIANRENSHENGUSDT",
+   "BINANCE:FILUSDT",
+   "BINANCE:JSTUSDT"
   ],
   "V17": [
-   "BINANCE:JASMYUSDT",
-   "BINANCE:INJUSDT",
-   "BINANCE:STXUSDT"
+   "BINANCE:BTTCUSDT",
+   "BINANCE:NEARUSDT",
+   "BINANCE:OPUSDT"
   ],
   "V18": [
-   "BINANCE:FILUSDT"
-  ],
-  "V21": [
-   "BINANCE:AEROUSDT",
-   "BINANCE:TRXUSDT",
-   "BINANCE:SKYUSDT"
+   "BINANCE:AAVEUSDT"
   ],
   "V22": [
-   "BINANCE:TRXUSDT",
-   "BINANCE:SKYUSDT"
+   "BINANCE:BTTCUSDT"
   ],
   "V24": [
-   "BINANCE:BIANRENSHENGUSDT"
+   "BINANCE:BIANRENSHENGUSDT",
+   "BINANCE:FILUSDT",
+   "BINANCE:JSTUSDT"
   ]
  },
  "dongu": {
-  "son_ms": 23.9,
-  "medyan_ms": 21.9,
-  "p95_ms": 24.0,
-  "max_ms": 26.6,
+  "son_ms": 22.4,
+  "medyan_ms": 22.0,
+  "p95_ms": 24.2,
+  "max_ms": 30.9,
   "n": 360
  },
- "ag_ms": 420.1,
+ "ag_ms": 475.8,
  "varyant": 26,
  "devre_disi": {},
  "bilesen_hata": [],

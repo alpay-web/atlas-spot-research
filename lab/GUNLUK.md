@@ -606,3 +606,45 @@
   En sık parite FIL (7), JST (6), BIANRENSHENG (5). V07 TRX (85 saatlik boşluğu açık geçiren son pozisyon) hâlâ açık.
   30+ boşluksuz işlemi olan V05, V08, V11, V15, V16, V18, V19, V20'nin hepsi negatif; pozitif ortalama eşiğini geçen varyant yok.
 - Basit aile (V27–V34): basit_gunluk.jsonl 21 Aralık 18:21 UTC'den beri değişmedi; yeni günlük karar yok.
+
+## 2026-12-22 03:35 (İstanbul) nöbet
+- Lab durumu: ÇALIŞIYOR. Heartbeat 25 sn (00:35:08 UTC), 93 parite, 26 varyant, döngü medyan 22,0 ms / p95 24,2 ms / max 30,9 ms, ağ süresi 0,57 sn (normal). Devre dışı varyant ve bileşen hatası yok. V01–V24'te 33 açık pozisyon (V01 1, V02 1, V03 1, V05 2, V06 2, V07 3, V08 1, V09 3, V11 2, V12 2, V13 1, V15 3, V16 3, V17 3, V18 1, V22 1, V24 3); BIANRENSHENG 11 varyantta aynı anda açık (seyrek işlem yapan V01, V02, V03, V13 dahil), FIL ve JST 6’şar varyantta. Nöbet yeniden başlatma yapmadı; run.log'da 16 Aralık 21:28'den beri yeniden başlama yok.
+- Boşluk: YENİ BOŞLUK YOK (gaps.jsonl hâlâ 16 kayıt). errors.jsonl'e 21 Aralık 18:21 UTC'den beri yeni hata yazılmadı.
+- Son nöbetten beri kapanan (22:35–00:27 UTC): 37 işlem, 7 kazanan, -3,83 USDT, ort. %-0,21. 36'sı boşluksuz; 1'i boşluktan etkilenen (V07 TRX, aşağıda).
+- Toplam: 861 işlem, 153 kazanan, -63,20 USDT, ort. %-0,15. Boşluksuz 657 işlem, 60 kazanan, -133,63 USDT, ort. %-0,41. Boşluktan etkilenen 204 işlem, 93 kazanan, +70,43 USDT, ort. %+0,69.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 2 | 0 | -1,43 | -1,43 | 0 |
+| V02 | 1 | 0 | -1,57 | -3,14 | 0 |
+| V03 | 2 | 0 | -1,67 | -1,67 | 0 |
+| V04 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V05 | 43 | 4 | -9,12 | -0,42 | 3 |
+| V06 | 12 | 1 | -3,11 | -0,52 | 0 |
+| V07 | 27 | 1 | -10,31 | -0,76 | 0 |
+| V08 | 81 | 0 | -10,70 | -0,26 | 7 |
+| V09 | 17 | 3 | -7,25 | -0,85 | 4 |
+| V10 | 1 | 0 | -0,10 | -0,20 | 0 |
+| V11 | 43 | 4 | -8,93 | -0,42 | 3 |
+| V12 | 12 | 1 | -3,11 | -0,52 | 0 |
+| V13 | 1 | 0 | -0,70 | -1,40 | 0 |
+| V15 | 36 | 3 | -10,01 | -0,56 | 2 |
+| V16 | 36 | 3 | -9,83 | -0,55 | 2 |
+| V17 | 17 | 9 | -0,69 | -0,08 | 3 |
+| V18 | 74 | 5 | -12,85 | -0,35 | 5 |
+| V19 | 86 | 3 | -14,05 | -0,33 | 0 |
+| V20 | 86 | 3 | -14,05 | -0,33 | 0 |
+| V21 | 10 | 6 | +0,05 | +0,01 | 3 |
+| V22 | 17 | 9 | -0,92 | -0,11 | 2 |
+| V23 | 22 | 4 | -6,54 | -0,59 | 0 |
+| V24 | 30 | 1 | -6,65 | -0,44 | 2 |
+
+- V14, V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken: Kayıp yavaşlamaya devam etti (-15,47 → -4,84 → -3,83 USDT); eşik aşılmadı, bildirim yok.
+  **V07 TRX kapandı:** 85 saatlik boşluğu açık geçiren son pozisyon ~150 saat tutulduktan sonra "iz_suren_%1" ile -0,37 USDT (%-0,74) kapandı; boşluktan etkilenen sayıldı. Artık boşluğu açık geçiren pozisyon kalmadı.
+  En büyük kayıplar: V17 JASMY -0,86 (%-1,71, 5,5 saat), V09 KITE -0,77 (%-1,54), V09 SKY -0,46. En büyük kazanç V17 INJ +0,68 (%+1,36); V17 bu nöbette 3 işlemde 2 kazançla %-0,11'den %-0,08'e çıktı.
+  Çıkış nedenleri: ilerleme_yok 15 / -1,40 (hiç kazanan yok); iz_suren_%1 8 / -1,61; sinyal_bozuldu 5 / -0,69; zaman_siniri 5 / -0,39; basabas 3 / 0,00; sikilasan_iz 1 / +0,26 (V18 FIL).
+  En sık parite FIL (8), JST (5), SKY (4), TRX (3).
+  30+ boşluksuz işlemi olan V05, V08, V11, V15, V16, V18, V19, V20, V24'ün hepsi negatif (V24 bu nöbette 30'a ulaştı, %-0,44); pozitif ortalama eşiğini geçen varyant yok. V21 10 işlemde %+0,01'e geriledi.
+- Basit aile (V27–V34, ayrı defter, yukarıdaki sayılara dahil değil): 22 Aralık günlük kararı zamanında verildi (00:10 UTC, gecikme 0,1 dk, son_gun 20809, kaçan gün yok). Giriş/çıkış yok; KT1 kapısı kapalı (14 aday), KT1, KT1-R, KT1b nakitte. Başlangıçtan beri getiri: E1 %+3,39, E1-R (rastgele eş) %+1,48, E2 ve E2-K %+3,42. Karşılaştırma: ALTUT-SEPET %+5,42, ALTUT-BTCETH %+8,73.
