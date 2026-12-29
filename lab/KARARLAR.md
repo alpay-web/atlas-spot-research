@@ -39,3 +39,11 @@ Sahip izin verdi: Oracle sunucusu (İsveç, Stockholm) Binance'in herkese açık
 Sınırlar: vekil sunucu, VPN, ayna yok; API anahtarı yok; emir yok; erişim reddedilirse (451/403) zorlanmaz, yalnız kaydedilir.
 Hukuk notu: Binance global Türkiye'de SPK listesinde değil; gerçek paraya geçiş ayrı bir karar.
 Amaç: (1) milisaniye–saniye ölçeğinde kâğıt deney ve gecikme/kotasyon ömrü ölçümü (rastgele kontrollü), (2) TradingView'ın 30–120 sn bayat verisi yerine gerçek zamanlı fiyat.
+
+## 2026-12-29 23:55 — Baştan sona yeniden değerlendirme (docs/denetim/2026-12-29_yeniden_degerlendirme.md)
+1. V01–V24 sunucuda EMEKLİ (12-16 madde 2'nin yerine geçer): yeni işlem açmazlar, raporlarda tek satır "emekli" yazılır. Kod değişmedi.
+2. Paralellik = parite sayısı, varyant sayısı değil. Ana araç P1 (lab/paralel.py). Popülasyon motoru `taslak/yarim-isler` dalında arşivlendi.
+3. M1 milisaniye ölçümü sunucuda; karar kuralı DENEMELER.md'de.
+4. Sunucu verisi depo dışında (/var/lib/atlas/canli). Depodaki data/canli/ Mac laboratuvarının geçmişidir; sunucu sonuçlarıyla toplanmaz.
+5. Dağıtım: ana sohbet `uretim` dalını ilerletir; sunucu 10 dk'da bir çeker, sağlıksızsa geri döner. Koordinatör `uretim`e yazmaz.
+6. Teori + ampirik: her deneyin teorik beklentisi ve karar kuralı veri gelmeden DENEMELER.md'ye yazılır.

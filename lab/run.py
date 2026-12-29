@@ -17,6 +17,7 @@ import os
 import sys
 import time
 
+from lab import paralel
 from lab import tv_recorder as tv
 from lab.altyapi.mum import yaz_saatlik
 from lab.basit.basit import BasitAile
@@ -81,6 +82,8 @@ def kur(out=OUT, tohum=None):
     agir = _oku_json(os.path.join(out, "state_ek.json"))
     lab.yukle(st, agir)
     lab.bosluklar = bosluklari_oku(out)
+    for v in filter(None, os.environ.get("ATLAS_EMEKLI", "").split(",")):      # KARARLAR 2026-12-29: yeni işlem açmaz
+        lab.devre_disi.setdefault(v, {"ts": int(time.time() * 1000), "neden": "emekli"})
     if not (agir and agir.get("sadik_depo")) and lab.sadik:
         # İlk başlatma: Sadık ATLAS barlarını lab'ın kendi canlı kayıtlarıyla ısıt (yalnız bar; karar yok).
         n = lab.isit_sadik(snap_kayitlari(glob.glob(os.path.join(out, "snap_*.jsonl.gz")), int(time.time() * 1000)))
@@ -121,6 +124,18 @@ def basit_isle(aile, ts, snaps, out=OUT):
         append("errors.jsonl", [{"ts": ts, "err": f"basit: {type(e).__name__}: {e}"[:300]}], out)
 
 
+def paralel_isle(kay, ts, tickers, out=OUT):
+    """P1 paralel ölçüm kaydı: 4 saatte bir ayrı istek. Hatası ana lab'ı etkilemez."""
+    def cek():
+        data = tv.post(tv.SCAN_CRYPTO, {"symbols": {"tickers": tickers}, "columns": paralel.ALANLAR})["data"]
+        return {r["s"]: dict(zip(paralel.ALANLAR, r["d"], strict=True)) for r in data}
+    try:
+        satir = kay.gozle(ts, cek)
+        append("kesit.jsonl", [satir] if satir else [], out)
+    except Exception as e:  # noqa: BLE001
+        append("errors.jsonl", [{"ts": ts, "err": f"paralel: {type(e).__name__}: {e}"[:300]}], out)
+
+
 def isle(lab, ts, t0, snaps, out=OUT):
     """Bir görüntüyü işler ve çıktıları dosyalara yazar."""
     r = lab.adim_isle(ts, snaps, time.gmtime(t0).tm_hour)
@@ -152,6 +167,8 @@ def main(every=10.0, hours=0.0):
         tickers, _ = tv.universe()
     tickers = [t for t in tickers if t not in EXCLUDE]
     aile = basit_kur(tickers)
+    onceki = paralel.oku(os.path.join(OUT, "kesit.jsonl"))
+    kay = paralel.Kaydedici(onceki[-1]["dilim"] if onceki else None)
     end = time.time() + hours * 3600 if hours else float("inf")
     last_save = last_agir = time.time()
     while time.time() < end:
@@ -168,6 +185,7 @@ def main(every=10.0, hours=0.0):
         try:
             isle(lab, ts, t0, snaps)
             basit_isle(aile, ts, snaps)
+            paralel_isle(kay, ts, tickers)
             with gzip.open(os.path.join(OUT, time.strftime("snap_%Y%m%d_%H.jsonl.gz", time.gmtime(t0))), "at") as f:
                 f.write(json.dumps({"ts": ts, "d": snaps}) + "\n")
             if t0 - last_save > 30:

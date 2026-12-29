@@ -23,6 +23,7 @@ Wants=network-online.target
 User=atlas
 WorkingDirectory=$DIR
 Environment=ATLAS_VERI=$VERI
+Environment=ATLAS_EMEKLI=$(printf 'V%02d,' $(seq 1 24))
 ExecStart=/usr/bin/python3 -m lab.run
 Restart=always
 RestartSec=10
@@ -64,7 +65,26 @@ OnUnitActiveSec=10min
 [Install]
 WantedBy=timers.target
 EOF
+birim atlas-ms.service <<EOF
+[Unit]
+Description=ATLAS M1 milisaniye olcumu (Binance acik akis, anahtarsiz, emir yok)
+[Service]
+Type=oneshot
+User=atlas
+WorkingDirectory=$DIR
+Nice=15
+ExecStart=/usr/bin/python3 -m lab.ms_deney $VERI/ms_deney.jsonl 600
+TimeoutStartSec=900
+EOF
+birim atlas-ms.timer <<EOF
+[Unit]
+Description=ATLAS M1 milisaniye olcumu, saatte 10 dakika
+[Timer]
+OnCalendar=*:25
+[Install]
+WantedBy=timers.target
+EOF
 systemctl daemon-reload
-systemctl enable --now atlas-lab.service atlas-esitle.timer atlas-guncelle.timer
+systemctl enable --now atlas-lab.service atlas-esitle.timer atlas-guncelle.timer atlas-ms.timer
 YENI=$(cat /etc/systemd/system/atlas-*.{service,timer} | sha256sum)
 if [ "$ESKI" != "$YENI" ]; then systemctl restart atlas-lab.service; fi

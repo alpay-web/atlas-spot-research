@@ -5,7 +5,7 @@ set -euo pipefail
 DIR=/opt/atlas
 SRC="${ATLAS_VERI:-/var/lib/atlas/canli}"
 WT=/home/atlas/canli-veri
-DOSYALAR="trades.jsonl gaps.jsonl state.json heartbeat.json basit_trades.jsonl basit_gunluk.jsonl basit_kt5.jsonl basit_kesinti.jsonl probe_binance.json guncelle.log"
+DOSYALAR="trades.jsonl gaps.jsonl state.json heartbeat.json basit_trades.jsonl basit_gunluk.jsonl basit_kt5.jsonl basit_kesinti.jsonl kesit.jsonl ms_deney.jsonl probe_binance.json guncelle.log"
 
 if [ ! -e "$WT/.git" ]; then   # worktree'de .git bir DOSYADIR (-d ile sınanırsa ikinci çalıştırma düşer)
   git -C "$DIR" fetch -q origin canli-veri 2>/dev/null || true

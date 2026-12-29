@@ -135,3 +135,25 @@ Alanlar: `Perf.1M` (30 g getiri vekili), `ATR` (günlük). Kod: lab/basit/basit.
 Deneme sayısı +8 (ALTUT gölgeleri seçime konu olmadığından sayılmaz).
 
 Rastgele tohum: 20261216 (lab/run.py BASIT_TOHUM). Defterler V01–V26'dan ayrı (basit_trades.jsonl, basit_kt5.jsonl, basit_gunluk.jsonl). Toplam kayıtlı deneme: 34.
+
+## 2026-12-29 20:55 UTC — P1 paralel kesitsel ölçüm (sahip isteği: "paralel çalışan bir yapı")
+**Teorik gerekçe.** Tek varyantta net %0,5'lik avantajı (işlem başı oynaklık ~%4) görmek ~396 bağımsız işlem ister. Aynı gün 93 parite birden
+sıralanınca günlük IC'nin sapması ~0,15; IC 0,05'i görmek ~56 gün, 0,10'u görmek ~14 gün. Paralellik parite sayısında işe yarar; VARYANT sayısında
+yaramaz (aynı piyasayı paylaşırlar, gereken |t| 34 denemede 3,0'dan 10^9 denemede 6,5'e çıkar).
+**Kod:** lab/paralel.py. 4 saatte bir ayrı görüntü (kesit.jsonl); emir ve pozisyon yok. Sınama yalnız günlük 00:10 UTC dilimleriyle.
+**Önceden ilan edilen sinyaller (yüksek puan = al):** mom_7g (Perf.W), mom_1a (Perf.1M), mom_3a (Perf.3M), ters_1g (-change), trend_20g ve
+trend_50g (close/SMA-1), dusuk_oynaklik (-ATR/close), hacim_artisi (hacim/10g ort.), likidite (10g ort. hacim x fiyat), rsi_ters (-RSI),
+bilesik (mom_1a, trend_50g, dusuk_oynaklik sıralarının ortalaması). Ufuklar: 1, 3, 7 gün. Sepet: en yüksek puanlı 10 parite, B2 dolum, %0,1/taraf.
+**Karar kuralı:** 33 sınama; |t| (Newey-West) >= 3,2 VE sepetin evrene net farkı > 0 VE rastgele yüzdelik >= 0,99 -> gerçek varyant adayı (KT biçiminde
+yeni deneme, canlıda yeniden kanıtlanır). İlk bakış 28 günlük kesitte; ara bakışlar karar değil, yalnız veri kalitesi kontrolüdür.
+Yön tersine dönerse (|t| büyük ama negatif) yeni kayıt gerekir. Toplam sınama: 34 + 33 = 67.
+**Keşif (bir kerelik, 11-29 Aralık kayıtları, 23 örtüşmeyen 1 saatlik pencere):** 11 sinyalin hiçbiri rastgeleden ayrılmadı (en büyük |t| 2,1; en iyi
+sepet farkı +%0,09, gidiş-dönüş maliyeti ~%0,28). P1 ufukları bu bakıştan önce, KARARLAR 2026-12-16'daki gün-hafta kararından alındı.
+
+## 2026-12-29 21:00 UTC — M1 milisaniye ölçümü (sahip isteği ve izni; ölçüm, varyant değil)
+**Teorik beklenti (önceden yazıldı):** 100 ms'de tipik BTC hareketi ~0,3 bp, gidiş-dönüş maliyet >= 20 bp. Beklenen sonuç: yön hep bilinse bile (kahin)
+1 sn altında maliyet neredeyse hiç aşılmaz; defter dengesi gibi sinyaller gerçek ama maliyetin çok altında; 250 ms gecikme bunların çoğunu yer.
+**Ölçüm:** lab/ms_deney.py, sunucuda saatte 10 dk, 5 büyük parite, bookTicker + aggTrade (anahtarsız). Sinyaller: defter dengesi |0,8|, 1 sn işlem akışı
+|0,8|, BTC 1 sn > 2 bp öncülüğü, rastgele. Ufuk: 0,1 / 1 / 10 / 60 sn. Gecikme: 0 / 10 / 100 / 250 / 1000 ms.
+**Karar kuralı (7 gün sonra):** Bir ufukta kahin için maliyeti aşan oran < %5 ise o ufuk kalıcı olarak kapanır. Bir sinyalin 250 ms gecikmeli brüt kazancı
+20 bp + spread'i aşarsa (günler arası t >= 3) ayrı varyant olarak kaydedilir. Aşmazsa milisaniye konusu kapanır.

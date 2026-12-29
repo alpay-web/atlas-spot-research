@@ -832,7 +832,56 @@
 ## 2026-12-29 23:20 (İstanbul) — Oracle Cloud'a taşıma
 - Oracle Always Free hesabı (alpayatlas, ana bölge Stockholm). Sunucu atlas-lab: VM.Standard.E2.1.Micro (Always Free), Ubuntu 24.04, ephemeral genel IP.
   cloud-init sunucu/kur.sh'yi çalıştırır: lab systemd hizmeti (Restart=always), saatlik `canli-veri` dalı eşitlemesi (deploy key, yalnız bu depo).
-- Hesap hep ücretsiz: yükseltme yok, yalnız Always Free kaynak, 1 USD bütçe uyarısı (alpay796@gmail.com).
+- Hesap hep ücretsiz: yükseltme yok, yalnız Always Free kaynak, 1 USD bütçe uyarısı.
 - Sunucuda lab TAZE başlıyor (Mac'teki açık kağıt pozisyonları taşınmadı; V25 Sadık ATLAS ~8 gün yeniden ısınır). Mac lab'ı doğrulamaya kadar yedek.
 - Zamanlanmış görevler: "ATLAS bulut nöbeti" (2 saatte bir, :27 UTC, Mac gerektirmez), "ATLAS geliştirme koordinatörü" (01:17/09:17/23:17 İstanbul, sahip onayıyla).
 - Açık: ilk eşitleme 21:07 UTC'de doğrulanacak; TradingView'ın veri merkezi IP'sine yanıtı görülecek.
+
+## 2026-12-29 23:27 (İstanbul) bulut nöbeti
+- İlk bulut nöbeti. `canli-veri` dalı **henüz yok** (uzak dallar: main, uretim). Sunucudan hiç eşitleme gelmedi; heartbeat, işlem ve hata dosyaları okunamadı → bu nöbette özet yok.
+- Beklenen durum: kur.sh son değişikliği 20:26 UTC'de main'e girdi; sunucu kurulumu sürüyor, ilk eşitleme en erken 21:07 UTC (sonra saat başı :07). Alarm sayılmadı, bildirim yok.
+- Sonraki nöbet (22:27 UTC) dalı yine bulamazsa: kurulum/eşitleme (deploy key, esitle.sh, systemd zamanlayıcı) kontrol edilmeli; 3 saat dolunca bildirim.
+- Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-29 23:35 (İstanbul) nöbet
+- Lab durumu (Mac): ÇALIŞIYOR. Heartbeat 6 sn (20:35:24 UTC), 93 parite, 26 varyant, döngü medyan 25,1 ms / p95 42,2 ms / max 680 ms, ağ süresi 0,60 sn. Devre dışı varyant ve bileşen hatası yok. run.log'da 16 Ara 21:28'den beri yeniden başlama yok; nöbet yeniden başlatma yapmadı. errors.jsonl'deki son kayıt hâlâ 19:38:53 UTC DNS hatası, o zamandan beri yeni hata yok.
+- 32 açık kağıt pozisyon (14 varyantta): V01 TRX; V05/V11 ALGO, LUNC, JST; V07 JST, TRX, SUN; V09 SUN, LTC, AVAX; V13 TRX; V15/V16/V24 ALGO, TRX, LUNC; V17 BTTC, DASH, ETHFI; V18 STRK; V19/V20 JST; V23 JST, NIGHT, DASH.
+- Boşluk: yeni yok (gaps.jsonl 26 kayıt, son boşluk 29 Ara 19:39 UTC'de kapandı). İptal edilen alış yok.
+- Son nöbetten beri kapanan (19:45–20:35 UTC): **31 işlem, 1 kazanan, +1,67 USDT, ort. %+0,11.** Boşluksuz 30 işlem: 0 kazanan, -4,26 USDT, ort. %-0,28. Boşluktan etkilenen 1 işlem: V07 MON +5,93 USDT (%+11,87, iz_suren_%1). Bu işlem 23 Ara 00:24'te açılmıştı ve 6,8 günlük boşluğu açık pozisyonla geçirdi; kanıt değeri yok.
+- Toplam: 1.101 işlem, 202 kazanan, -78,14 USDT, ort. %-0,14. Boşluksuz 823 işlem, 72 kazanan, -168,05 USDT, ort. %-0,41. Boşluktan etkilenen 278 işlem, 130 kazanan, +89,91 USDT, ort. %+0,65.
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %; son sütun bu nöbette kapanan tüm işlemler):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 12 | 1 | -3,17 | -0,53 | 0 |
+| V02 | 5 | 0 | -4,61 | -1,84 | 0 |
+| V03 | 12 | 2 | -4,76 | -0,79 | 0 |
+| V04 | 7 | 0 | -3,87 | -1,10 | 0 |
+| V05 | 49 | 5 | -7,91 | -0,32 | 2 |
+| V06 | 18 | 1 | -6,53 | -0,73 | 0 |
+| V07 | 33 | 2 | -8,98 | -0,54 | 2 (1'i boşluklu) |
+| V08 | 102 | 1 | -11,35 | -0,22 | 5 |
+| V09 | 23 | 4 | -8,90 | -0,77 | 0 |
+| V10 | 7 | 0 | -3,87 | -1,10 | 0 |
+| V11 | 50 | 5 | -7,96 | -0,32 | 2 |
+| V12 | 18 | 1 | -6,53 | -0,73 | 0 |
+| V13 | 11 | 1 | -2,67 | -0,49 | 0 |
+| V14 | 6 | 0 | -3,95 | -1,32 | 0 |
+| V15 | 43 | 4 | -9,02 | -0,42 | 2 |
+| V16 | 44 | 4 | -9,10 | -0,41 | 2 |
+| V17 | 21 | 9 | -2,61 | -0,25 | 0 |
+| V18 | 88 | 5 | -15,99 | -0,36 | 4 |
+| V19 | 92 | 3 | -15,00 | -0,33 | 5 |
+| V20 | 92 | 3 | -15,00 | -0,33 | 5 |
+| V21 | 10 | 6 | +0,05 | +0,01 | 0 |
+| V22 | 19 | 9 | -3,62 | -0,38 | 0 |
+| V23 | 23 | 4 | -6,67 | -0,58 | 0 |
+| V24 | 38 | 2 | -6,03 | -0,32 | 2 |
+
+- V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken:
+  - Boşluksuz 30 yeni işlemin 19'u `sinyal_bozuldu` çıkışı: 10–60 sn içinde kapandı, tanesi -0,11 ile -0,21 USDT arası (%-0,22 ile %-0,41), toplam -2,88 USDT. Bunlar V08, V18, V19 ve V20'de; bir çıkış bir giriş maliyetini tam olarak kaybettiriyor. V19 ile V20 bu nöbette de birebir aynı işlemleri yaptı (DASH, FIL, NIGHT).
+  - Diğer çıkışlar: ilerleme_yok 5 / -0,66 (TRX, V05/V11/V15/V16/V24); basabas 5 / -0,19 (WIF); iz_suren_%1 1 / -0,54 (V07 ALGO %-1,08).
+  - 30+ boşluksuz işlemi olan V05, V07, V08, V11, V15, V16, V18, V19, V20 ve V24'ün hepsi negatif (en iyisi V08 %-0,22). Pozitif ortalama eşiği geçilmedi.
+  - Bildirim eşiklerinin hiçbiri tetiklenmedi: veri akıyor, nöbet sonucu +1,67 USDT, pozitif varyant yok.
+- Nöbet hiçbir şeyi değiştirmedi; data/canli/ altına trades, gaps, state ve heartbeat dosyaları kopyalandı.
