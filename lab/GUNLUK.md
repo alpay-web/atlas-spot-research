@@ -828,3 +828,11 @@
   - 30+ boşluksuz işlemi olan V05, V07, V08, V11, V15, V16, V18, V19, V20, V24'ün hepsi negatif (en iyisi V08 %-0,22); pozitif ortalama eşiği geçilmedi.
   - **Öneri (ana sohbet için):** (1) Mac uykusu + ağ kesintisi lab'ı bu hafta neredeyse tamamen durdurdu (7 günde ~1,5 saat veri); sunucuya taşıma ya da `caffeinate -i` öncelikli. (2) Uzun boşluk sonrası ilk girişler iki nöbettir sistematik kaybettiriyor (boşluksuz 82 işlemde -43,5 USDT civarı); ısınma kuralı yeni varyant olarak değerlendirilebilir. Nöbet hiçbir şeyi değiştirmedi.
 - Basit aile (V27–V34, ayrı defter): son karar 29 Ara 19:39 UTC, 1.169 dk gecikmeli (veri dönünce); kaçan gün 0. basit_kesinti.jsonl iki uzun boşluğu kaydetti, 1 alış iptal.
+
+## 2026-12-29 23:20 (İstanbul) — Oracle Cloud'a taşıma
+- Oracle Always Free hesabı (alpayatlas, ana bölge Stockholm). Sunucu atlas-lab: VM.Standard.E2.1.Micro (Always Free), Ubuntu 24.04, ephemeral genel IP.
+  cloud-init sunucu/kur.sh'yi çalıştırır: lab systemd hizmeti (Restart=always), saatlik `canli-veri` dalı eşitlemesi (deploy key, yalnız bu depo).
+- Hesap hep ücretsiz: yükseltme yok, yalnız Always Free kaynak, 1 USD bütçe uyarısı (alpay796@gmail.com).
+- Sunucuda lab TAZE başlıyor (Mac'teki açık kağıt pozisyonları taşınmadı; V25 Sadık ATLAS ~8 gün yeniden ısınır). Mac lab'ı doğrulamaya kadar yedek.
+- Zamanlanmış görevler: "ATLAS bulut nöbeti" (2 saatte bir, :27 UTC, Mac gerektirmez), "ATLAS geliştirme koordinatörü" (01:17/09:17/23:17 İstanbul, sahip onayıyla).
+- Açık: ilk eşitleme 21:07 UTC'de doğrulanacak; TradingView'ın veri merkezi IP'sine yanıtı görülecek.

@@ -19,7 +19,7 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 - [ ] K6 Alternatif veri vetoları (T1 takvim, K1 genişlik — anahtarsız, yeni host gerektirmeyenler önce).
 - [ ] K7 Haftalık: tüm varyantlar için kabul ölçütü raporu (USDT ve %), rastgele kontrol yüzdeliği.
 
-## Dağıtım (Mac)
+## Dağıtım (Oracle sunucusu atlas-lab; eskiden Mac)
 Yalnız ana sohbetin `dağıtıma hazır` diye işaretlediği sürüm dağıtılır. Dağıtımdan önce Mac'teki `lab/`
 `lab_yedek_<tarih>/` olarak kopyalanır; dağıtımdan sonra 3 dk heartbeat ve errors.jsonl kontrolü,
 sorun varsa yedeğe dönülür.
