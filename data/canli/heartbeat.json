@@ -1,0 +1,76 @@
+{
+ "ts": 1798578429939,
+ "time_utc": "2026-12-29 21:07:09",
+ "symbols": 93,
+ "open": {
+  "V05": [
+   "BINANCE:TRXUSDT",
+   "BINANCE:NIGHTUSDT",
+   "BINANCE:NEARUSDT"
+  ],
+  "V07": [
+   "BINANCE:TRXUSDT",
+   "BINANCE:ZECUSDT",
+   "BINANCE:WIFUSDT"
+  ],
+  "V09": [
+   "BINANCE:PREDICTUSDT"
+  ],
+  "V11": [
+   "BINANCE:TRXUSDT",
+   "BINANCE:NIGHTUSDT",
+   "BINANCE:NEARUSDT"
+  ],
+  "V15": [
+   "BINANCE:TRXUSDT",
+   "BINANCE:NIGHTUSDT",
+   "BINANCE:NEARUSDT"
+  ],
+  "V16": [
+   "BINANCE:TRXUSDT",
+   "BINANCE:NIGHTUSDT",
+   "BINANCE:NEARUSDT"
+  ],
+  "V17": [
+   "BINANCE:AEROUSDT",
+   "BINANCE:ZECUSDT",
+   "BINANCE:SUNUSDT"
+  ],
+  "V18": [
+   "BINANCE:ZECUSDT"
+  ],
+  "V23": [
+   "BINANCE:STRKUSDT"
+  ],
+  "V24": [
+   "BINANCE:TRXUSDT",
+   "BINANCE:NIGHTUSDT",
+   "BINANCE:NEARUSDT"
+  ]
+ },
+ "dongu": {
+  "son_ms": 14.1,
+  "medyan_ms": 13.4,
+  "p95_ms": 16.6,
+  "max_ms": 19.2,
+  "n": 82
+ },
+ "ag_ms": 126.5,
+ "varyant": 26,
+ "devre_disi": {},
+ "bilesen_hata": [],
+ "x1": {
+  "ogrenilen": 0,
+  "sayac": {
+   "kabul": 0,
+   "ret": 0,
+   "isinma": 0
+  }
+ },
+ "x6": {
+  "n": 0,
+  "isabet": 0,
+  "oran": null,
+  "alfa_t": 0.1
+ }
+}
