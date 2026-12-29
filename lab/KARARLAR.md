@@ -1,5 +1,11 @@
 # KARARLAR
 
+## ANA HEDEF (sahip, 2026-12-29) — her ajan önce bunu okur
+Binance spot kriptoda **gerçek, tekrarlanabilir ve yüksek kâr** getiren bir uygulama. Her çalışma şu soruya hizmet eder:
+"Bu, maliyetler ve kayma sonrası kâra bizi yaklaştırıyor mu?" Kademeler (madde 6) kâra giden yoldur, hedefin yerine geçmez.
+Şans eseri kâr kanıt sayılmaz (rastgele kontrol, deneme sayısı düzeltmesi, ≥3 dönem); ama kanıtlanmış bir avantaj bulunduğunda
+hedef onu büyütmektir (sermaye, pozisyon boyutu, daha çok parite/rejim).
+
 ## 2026-12-16 — Kırmızı takım + kripto konseyi sonrası yön
 Dayanak: docs/arastirma/canli_mikro_yapi.md, kirmizi_takim_2026-12-15.md, kripto_konseyi_2026-12-16.md.
 
