@@ -1,34 +1,77 @@
 {
- "ts": 1798573383959,
- "time_utc": "2026-12-29 19:43:03",
+ "ts": 1798576524923,
+ "time_utc": "2026-12-29 20:35:24",
  "symbols": 93,
  "open": {
   "V01": [
    "BINANCE:TRXUSDT"
   ],
+  "V05": [
+   "BINANCE:ALGOUSDT",
+   "BINANCE:LUNCUSDT",
+   "BINANCE:JSTUSDT"
+  ],
   "V07": [
    "BINANCE:JSTUSDT",
-   "BINANCE:MONUSDT",
-   "BINANCE:ALGOUSDT"
+   "BINANCE:TRXUSDT",
+   "BINANCE:SUNUSDT"
   ],
   "V09": [
-   "BINANCE:SUNUSDT"
+   "BINANCE:SUNUSDT",
+   "BINANCE:LTCUSDT",
+   "BINANCE:AVAXUSDT"
+  ],
+  "V11": [
+   "BINANCE:ALGOUSDT",
+   "BINANCE:LUNCUSDT",
+   "BINANCE:JSTUSDT"
   ],
   "V13": [
    "BINANCE:TRXUSDT"
   ],
+  "V15": [
+   "BINANCE:ALGOUSDT",
+   "BINANCE:TRXUSDT",
+   "BINANCE:LUNCUSDT"
+  ],
+  "V16": [
+   "BINANCE:ALGOUSDT",
+   "BINANCE:TRXUSDT",
+   "BINANCE:LUNCUSDT"
+  ],
   "V17": [
-   "BINANCE:BTTCUSDT"
+   "BINANCE:BTTCUSDT",
+   "BINANCE:DASHUSDT",
+   "BINANCE:ETHFIUSDT"
+  ],
+  "V18": [
+   "BINANCE:STRKUSDT"
+  ],
+  "V19": [
+   "BINANCE:JSTUSDT"
+  ],
+  "V20": [
+   "BINANCE:JSTUSDT"
+  ],
+  "V23": [
+   "BINANCE:JSTUSDT",
+   "BINANCE:NIGHTUSDT",
+   "BINANCE:DASHUSDT"
+  ],
+  "V24": [
+   "BINANCE:ALGOUSDT",
+   "BINANCE:TRXUSDT",
+   "BINANCE:LUNCUSDT"
   ]
  },
  "dongu": {
-  "son_ms": 31.4,
-  "medyan_ms": 26.2,
-  "p95_ms": 33.2,
-  "max_ms": 356.6,
+  "son_ms": 32.1,
+  "medyan_ms": 25.1,
+  "p95_ms": 42.2,
+  "max_ms": 680.5,
   "n": 360
  },
- "ag_ms": 371.0,
+ "ag_ms": 600.9,
  "varyant": 26,
  "devre_disi": {},
  "bilesen_hata": [],
