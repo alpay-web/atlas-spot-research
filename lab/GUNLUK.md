@@ -890,3 +890,10 @@
 - docs/arastirma/p1_teori.md: 11 sinyalin mekanizması, literatür (Liu-Tsyvinski-Wu 2022, Fieberg ve diğ. CTREND, Bianchi ve diğ. 2022, Zaremba ve diğ. 2021, oynaklık üzerine çelişkili 3 çalışma) ve önceden mühürlenmiş işaret tablosu. kesit.jsonl okunmadı (canli-veri dalı hâlâ yok).
 - Güç hesabı: 28 günde eşiği geçmek için ortalama IC 1g ≥ 0,09, 3g ≥ 0,16, 7g ≥ 0,24 gerekiyor; literatürdeki IC'ler ~0,03–0,08. Önceden tahmin: 28 günde hiçbir sınama geçmez; 7g'de geçen tek sonuç küçük örneklemli Newey-West yüzünden önce yanlış pozitif sayılmalı.
 - Alan riski [doğrulanmadı]: 00:10 UTC'de TV `change` ve `volume` gün açılışından ölçülüyorsa ters_1g ≈ son 10 dk, hacim_artisi ≈ ilk 10 dk hacmi ölçer. Kayıt değişmedi; doğrulama PLAN K10'a eklendi. Sıradaki: K9.
+
+## 2026-12-30 01:27 (İstanbul) bulut nöbeti
+- `canli-veri` dalı **hâlâ yok** (uzak dallar: main, uretim, taslak/yarim-isler). Sunucudan eşitleme gelmedi; heartbeat, işlem, boşluk, hata ve basit aile dosyaları okunamadı → bu nöbette de özet yok, yeni kapanan işlem sayılamadı.
+- Süre: ilk beklenen eşitleme 21:07 UTC idi, şimdi 22:27 UTC (~1 sa 20 dk gecikme). 3 saat eşiği dolmadı; bildirim yok. `uretim` dalı 21:17 UTC'de ilerledi (teşhis + güncelleme sonrası hemen eşitleme), yani sunucu tarafı hâlâ kuruluyor/düzeltiliyor olabilir.
+- Olası neden [doğrulanmadı]: deploy key GitHub'a eklenmemiş ya da yazma izni verilmemiş olabilir (sunucu/README.md adım 6). Bulut ortamından depo anahtar listesi okunamıyor (vekil 403), sunucuya erişim yok.
+- Sonraki nöbet (00:27 UTC) dalı yine bulamazsa 3 saat aşılmış sayılır → bildirim gönderilir.
+- Nöbet hiçbir şeyi değiştirmedi.
