@@ -11,19 +11,19 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 - Her çalıştırma sonunda `lab/GUNLUK.md`'ye 3-5 satır.
 
 ## Kuyruk (öncelik sırasıyla)
-- [ ] K0 (2026-12-29 öz denetim) Yarım kalan iki ajan işi: (a) 12-15 canlı fırsat analizi hiç teslim edilmedi — lab/analiz/cok_gun.py (commit edilmemiş, 711 satır) incele, test et, tamamla, docs/arastirma/firsat_analizi_<tarih>.md yaz (yeni sunucu verisiyle); (b) lab/populasyon/ commit edilmemiş taslak — KARARLAR madde 4 gereği beklemede: kodu docs/taslak/ altına "beklemede" notuyla taşı ya da sil kararını gerekçelendir.
+- [ ] K8 Teori + ampirik: P1'in her sinyali için 1 paragraf mekanizma, literatür kanıtı ve beklenen işaret (docs/arastirma/p1_teori.md); veri gelmeden, sonuca bakmadan yazılır.
+- [ ] K9 KT1'in BTC kapısı dipten dönüşü tanımı gereği kaçırıyor: kapının teorik bedelini yaz; gerekirse kapısız eş varyantı DENEMELER.md'ye ÖNERİ olarak ekle (canlıya ana sohbet alır).
+- [x] K0 (2026-12-29) Yarım işler: popülasyon motoru ve cok_gun.py `taslak/yarim-isler` dalında arşiv; 12-15 analizi yerine docs/denetim/2026-12-29_yeniden_degerlendirme.md.
 - [x] K1 (2026-12-16, 12d87ad) Entegrasyon ajanının çıktısını incele (regresyon testi: V01–V24 aynı işlemler), `pytest`/`ruff` temiz → commit. Durum `dağıtıma hazır` olursa aşağıya yaz.
 - [x] K2 (2026-12-16) Kırmızı takım + kripto konseyi → lab/KARARLAR.md. Eski: Kırmızı takım raporu (`docs/arastirma/kirmizi_takim_2026-12-15.md`) → savunucu ajan karşı görüş yazsın (`docs/arastirma/savunma_2026-12-15.md`) → ana kararlar `lab/KARARLAR.md`'ye.
 - [x] K3 (2026-12-16, c27a2c1) KARARLAR.md madde 3: KT1, KT1-R, KT1b, KT5 + basit kurallar ailesi (`lab/basit/`) incele, entegrasyona ekle (yeni varyant = DENEMELER.md kaydı).
-- [ ] K4 (BEKLEMEDE — KARARLAR madde 4) Popülasyon motoru (`lab/populasyon/`) incele; kırmızı takımın çoklu test eleştirisine göre kapsamı daralt/onayla.
-- [ ] K5 Canlı fırsat analizi 12-15 raporu → bulguları GUNLUK'a; yeni hipotezler yalnız yeni varyant olarak.
+- [x] K4 (2026-12-29 arşivlendi, yerine P1) Popülasyon motoru (`lab/populasyon/`) incele; kırmızı takımın çoklu test eleştirisine göre kapsamı daralt/onayla.
+- [x] K5 (2026-12-29 yeniden değerlendirme raporunda) Canlı fırsat analizi 12-15 raporu → bulguları GUNLUK'a; yeni hipotezler yalnız yeni varyant olarak.
 - [ ] K6 Alternatif veri vetoları (T1 takvim, K1 genişlik — anahtarsız, yeni host gerektirmeyenler önce).
-- [ ] K7 Haftalık: tüm varyantlar için kabul ölçütü raporu (USDT ve %), rastgele kontrol yüzdeliği.
+- [ ] K7 Haftalık (pazartesi): `python -m lab.paralel kesit.jsonl` (canli-veri dalı) + basit aile + V25/V26 raporu; 28 günden önce yalnız veri kalitesi.
 
 ## Dağıtım (Oracle sunucusu atlas-lab; eskiden Mac)
-Yalnız ana sohbetin `dağıtıma hazır` diye işaretlediği sürüm dağıtılır. Dağıtımdan önce Mac'teki `lab/`
-`lab_yedek_<tarih>/` olarak kopyalanır; dağıtımdan sonra 3 dk heartbeat ve errors.jsonl kontrolü,
-sorun varsa yedeğe dönülür.
+Ana sohbet `uretim` dalını ilerletir; sunucu 10 dk içinde çeker, heartbeat gelmezse eski sürüme döner. Koordinatör `uretim`e yazmaz.
 - dağıtıldı: 12d87ad 2026-12-16 21:20 (yedek lab_yedek_20261216)
 
 ## Sahip kararı bekleyen

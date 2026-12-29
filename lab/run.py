@@ -82,6 +82,8 @@ def kur(out=OUT, tohum=None):
     agir = _oku_json(os.path.join(out, "state_ek.json"))
     lab.yukle(st, agir)
     lab.bosluklar = bosluklari_oku(out)
+    for v in filter(None, os.environ.get("ATLAS_EMEKLI", "").split(",")):      # KARARLAR 2026-12-29: yeni işlem açmaz
+        lab.devre_disi.setdefault(v, {"ts": int(time.time() * 1000), "neden": "emekli"})
     if not (agir and agir.get("sadik_depo")) and lab.sadik:
         # İlk başlatma: Sadık ATLAS barlarını lab'ın kendi canlı kayıtlarıyla ısıt (yalnız bar; karar yok).
         n = lab.isit_sadik(snap_kayitlari(glob.glob(os.path.join(out, "snap_*.jsonl.gz")), int(time.time() * 1000)))

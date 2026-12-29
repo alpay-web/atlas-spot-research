@@ -21,3 +21,13 @@ def test_basit_hata_lab_i_dusurmez(tmp_path):
             raise ValueError("x")
     run.basit_isle(Bozuk(), 1, {}, out=str(tmp_path))
     assert "basit: ValueError" in (tmp_path / "errors.jsonl").read_text()
+
+
+def test_emekli_varyant_islem_acmaz(tmp_path, monkeypatch):
+    monkeypatch.setenv("ATLAS_EMEKLI", "V01,V08,")
+    lab, _ = run.kur(out=str(tmp_path), tohum=1)
+    assert set(lab.devre_disi) == {"V01", "V08"}
+    snaps = {f"BINANCE:S{i}USDT": {"close": 100.0, "bid": 99.99, "ask": 100.01} for i in range(400)}
+    for i in range(30):
+        run.isle(lab, 1_797_000_000_000 + i * 10_000, 1_797_000_000 + i * 10, snaps, out=str(tmp_path))
+    assert not lab.books["V08"].positions and not lab.books["V08"].pending
