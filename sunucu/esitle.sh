@@ -3,11 +3,11 @@
 # Büyük dosyalar (snap_*.gz, mum1m_*.gz, signals.jsonl) gönderilmez; sunucuda kalır.
 set -euo pipefail
 DIR=/opt/atlas
-SRC="$DIR/data/canli"
+SRC="${ATLAS_VERI:-/var/lib/atlas/canli}"
 WT=/home/atlas/canli-veri
 DOSYALAR="trades.jsonl gaps.jsonl state.json heartbeat.json basit_trades.jsonl basit_gunluk.jsonl basit_kt5.jsonl basit_kesinti.jsonl probe_binance.json guncelle.log"
 
-if [ ! -d "$WT/.git" ]; then
+if [ ! -e "$WT/.git" ]; then   # worktree'de .git bir DOSYADIR (-d ile sınanırsa ikinci çalıştırma düşer)
   git -C "$DIR" fetch -q origin canli-veri 2>/dev/null || true
   if git -C "$DIR" rev-parse -q --verify origin/canli-veri >/dev/null; then
     git -C "$DIR" worktree add -q "$WT" -B canli-veri origin/canli-veri
@@ -17,7 +17,7 @@ if [ ! -d "$WT/.git" ]; then
   fi
 fi
 mkdir -p "$WT/data/canli"
-for f in $DOSYALAR; do [ -f "$SRC/$f" ] && cp "$SRC/$f" "$WT/data/canli/$f"; done
+for f in $DOSYALAR; do if [ -f "$SRC/$f" ]; then cp "$SRC/$f" "$WT/data/canli/$f"; fi; done
 tail -n 200 "$SRC/errors.jsonl" > "$WT/data/canli/errors_son200.jsonl" 2>/dev/null || true
 
 # Sır taraması (kural 6): bilinen anahtar/token desenleri varsa gönderme
