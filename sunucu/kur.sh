@@ -17,7 +17,7 @@ REPO_SSH="git@github.com:alpay-web/atlas-spot-research.git"
 DIR=/opt/atlas
 
 if command -v apt-get >/dev/null; then
-  apt-get update -qq && apt-get install -y -qq python3 git >/dev/null
+  apt-get update -qq && apt-get install -y -qq python3 git python3-websocket curl >/dev/null
 elif command -v dnf >/dev/null; then
   dnf install -y -q python3 git >/dev/null
 fi
@@ -26,6 +26,10 @@ python3 -c 'import sys; assert sys.version_info >= (3, 10), "Python 3.10+ gerekl
 id atlas >/dev/null 2>&1 || useradd --system --create-home --shell /bin/bash atlas
 if [ ! -d "$DIR/.git" ]; then
   git clone -q "$REPO_HTTPS" "$DIR"
+fi
+# Lab "uretim" dalından çalışır (varsa); ana sohbet dağıtımı bu dalı ileri alarak yapar.
+if git -C "$DIR" ls-remote --exit-code --heads origin uretim >/dev/null 2>&1; then
+  git -C "$DIR" fetch -q origin uretim && git -C "$DIR" checkout -q -B uretim origin/uretim
 fi
 chown -R atlas:atlas "$DIR"
 mkdir -p "$DIR/data/canli" && chown -R atlas:atlas "$DIR/data"
@@ -62,6 +66,24 @@ Nice=5
 WantedBy=multi-user.target
 EOF
 
+cat > /etc/systemd/system/atlas-guncelle.service <<EOF
+[Unit]
+Description=ATLAS kod guncelleme (uretim dali)
+[Service]
+Type=oneshot
+ExecStart=/bin/bash $DIR/sunucu/guncelle.sh
+EOF
+
+cat > /etc/systemd/system/atlas-guncelle.timer <<EOF
+[Unit]
+Description=ATLAS kod guncelleme, 10 dakikada bir
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+[Install]
+WantedBy=timers.target
+EOF
+
 cat > /etc/systemd/system/atlas-esitle.service <<EOF
 [Unit]
 Description=ATLAS veri esitleme (canli-veri dali)
@@ -85,7 +107,9 @@ EOF
 timedatectl set-ntp true 2>/dev/null || true
 
 systemctl daemon-reload
-systemctl enable --now atlas-lab.service atlas-esitle.timer
+systemctl enable --now atlas-lab.service atlas-esitle.timer atlas-guncelle.timer
+# Ölçüm: Binance açık piyasa verisine erişim (sahip kararı 2026-12-29; anahtarsız, yalnız okuma)
+bash "$DIR/sunucu/binance_yoklama.sh" || true
 
 sleep 30
 echo "---- lab durumu ----"
