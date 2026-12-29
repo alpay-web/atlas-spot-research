@@ -116,5 +116,9 @@ echo "---- lab durumu ----"
 systemctl --no-pager --lines=5 status atlas-lab.service || true
 [ -f "$DIR/data/canli/heartbeat.json" ] && head -c 200 "$DIR/data/canli/heartbeat.json" && echo
 echo
+# Açık anahtarı seri konsola da yaz (Oracle konsolu > Console history'den okunur; özel anahtar sunucudan çıkmaz)
+for t in /dev/ttyS0 /dev/console; do
+  [ -w "$t" ] && { echo "ATLAS_DEPLOY_PUB $(cat /home/atlas/.ssh/atlas_deploy.pub)"; echo "ATLAS_KUR_BITTI $(date -u '+%FT%TZ')"; } > "$t" 2>/dev/null || true
+done
 echo "==== GitHub'a eklenecek açık anahtar (Settings > Deploy keys > Add, 'Allow write access' işaretli) ===="
 cat /home/atlas/.ssh/atlas_deploy.pub
