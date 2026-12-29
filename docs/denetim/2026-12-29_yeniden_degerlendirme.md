@@ -3,7 +3,7 @@
 Ana hedef: spot kriptoda gerçek, tekrarlanabilir, yüksek kâr. Soru: bugüne kadar yapılanlar bizi oraya götürüyor mu?
 
 ## 1. Hüküm
-1. **Kısa vadeli 24 varyant bitti.** Boşluksuz 823 işlem, 72 kazanan, -168,05 USDT, ort. %-0,41. 10'dan fazla farklı kuralın hiçbiri artıda değil.
+1. **Kısa vadeli 24 varyant bitti.** Boşluksuz 823 işlem, 72 kazanan, -168,05 USDT, ort. %-0,41. En iyisi V21 başabaş (10 işlem, %+0,01); 30+ işlemi olan 10 varyantın hepsi zararda.
 2. **Kesintide açık kalan işlemlerin kârı beceri değil.** 243 eşleşen işlem (135 benzersiz olay): bizim seçtiklerimiz net %+0,43, aynı sürelerde
    ortalama coin brüt %+0,54. Fark %-0,10 (± %0,30). +89,91 USDT'nin tamamından fazlası tek bir 16,7 saatlik yükselişten (+109,19 USDT).
 3. **1 saatlik sinyaller maliyeti taşımıyor.** 11 sinyal, 23 örtüşmeyen pencere, 93 parite: en iyi sepet farkı %+0,09, gidiş-dönüş maliyet ~%0,28.
