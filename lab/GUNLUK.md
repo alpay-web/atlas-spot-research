@@ -836,3 +836,9 @@
 - Sunucuda lab TAZE başlıyor (Mac'teki açık kağıt pozisyonları taşınmadı; V25 Sadık ATLAS ~8 gün yeniden ısınır). Mac lab'ı doğrulamaya kadar yedek.
 - Zamanlanmış görevler: "ATLAS bulut nöbeti" (2 saatte bir, :27 UTC, Mac gerektirmez), "ATLAS geliştirme koordinatörü" (01:17/09:17/23:17 İstanbul, sahip onayıyla).
 - Açık: ilk eşitleme 21:07 UTC'de doğrulanacak; TradingView'ın veri merkezi IP'sine yanıtı görülecek.
+
+## 2026-12-29 23:27 (İstanbul) bulut nöbeti
+- İlk bulut nöbeti. `canli-veri` dalı **henüz yok** (uzak dallar: main, uretim). Sunucudan hiç eşitleme gelmedi; heartbeat, işlem ve hata dosyaları okunamadı → bu nöbette özet yok.
+- Beklenen durum: kur.sh son değişikliği 20:26 UTC'de main'e girdi; sunucu kurulumu sürüyor, ilk eşitleme en erken 21:07 UTC (sonra saat başı :07). Alarm sayılmadı, bildirim yok.
+- Sonraki nöbet (22:27 UTC) dalı yine bulamazsa: kurulum/eşitleme (deploy key, esitle.sh, systemd zamanlayıcı) kontrol edilmeli; 3 saat dolunca bildirim.
+- Nöbet hiçbir şeyi değiştirmedi.
