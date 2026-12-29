@@ -897,3 +897,47 @@
 - Olası neden [doğrulanmadı]: deploy key GitHub'a eklenmemiş ya da yazma izni verilmemiş olabilir (sunucu/README.md adım 6). Bulut ortamından depo anahtar listesi okunamıyor (vekil 403), sunucuya erişim yok.
 - Sonraki nöbet (00:27 UTC) dalı yine bulamazsa 3 saat aşılmış sayılır → bildirim gönderilir.
 - Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-30 01:35 (İstanbul) nöbet
+- Lab durumu (Mac): ÇALIŞIYOR. Heartbeat 13 sn (22:35:28 UTC), 93 parite, 26 varyant, döngü medyan 25,8 ms / p95 30,2 ms / max 99 ms, ağ süresi 0,73 sn. Devre dışı varyant ve bileşen hatası yok. run.log'da 16 Ara 21:28'den beri yeniden başlama yok; nöbet yeniden başlatma yapmadı. errors.jsonl'deki son kayıt hâlâ 29 Ara 19:38:53 UTC DNS hatası.
+- 42 açık kağıt pozisyon (21 varyantta). WIF 9 varyantta açık (V01, V02, V04, V06, V10, V12, V13, V14, V24); NEAR 7 varyantta (V05, V08, V11, V15, V16, V18, V24).
+- Boşluk: yeni yok (gaps.jsonl 26 kayıt, son boşluk 29 Ara 19:39 UTC'de kapandı). İptal edilen alış yok.
+- Son nöbetten beri kapanan (20:37–22:35 UTC): **73 işlem, 12 kazanan, -8,73 USDT, ort. %-0,24.** Hepsi boşluksuz.
+- Toplam: 1.174 işlem, 214 kazanan, -86,87 USDT, ort. %-0,15. Boşluksuz 895 işlem, 84 kazanan, -176,22 USDT, ort. %-0,39. Boşluktan etkilenen 279 işlem, 130 kazanan, +89,35 USDT, ort. %+0,64 (sınır dahil kesişim; önceki nöbette 278 görünen sayı sınır yorumundan, yeni işlemlerden değil).
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %; son sütun bu nöbette kapanan):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 13 | 1 | -3,40 | -0,52 | 1 |
+| V02 | 5 | 0 | -4,61 | -1,84 | 0 |
+| V03 | 13 | 2 | -4,82 | -0,74 | 1 |
+| V04 | 7 | 0 | -3,87 | -1,10 | 0 |
+| V05 | 52 | 7 | -7,98 | -0,31 | 3 |
+| V06 | 20 | 1 | -6,64 | -0,66 | 2 |
+| V07 | 33 | 2 | -8,98 | -0,54 | 0 |
+| V08 | 116 | 1 | -13,20 | -0,23 | 14 |
+| V09 | 23 | 4 | -8,90 | -0,77 | 0 |
+| V10 | 7 | 0 | -3,87 | -1,10 | 0 |
+| V11 | 53 | 7 | -8,03 | -0,30 | 3 |
+| V12 | 20 | 1 | -6,64 | -0,66 | 2 |
+| V13 | 11 | 1 | -2,67 | -0,49 | 0 |
+| V14 | 6 | 0 | -3,95 | -1,32 | 0 |
+| V15 | 47 | 6 | -9,12 | -0,39 | 4 |
+| V16 | 48 | 6 | -9,21 | -0,38 | 4 |
+| V17 | 23 | 10 | -2,67 | -0,23 | 2 |
+| V18 | 99 | 5 | -17,81 | -0,36 | 12 |
+| V19 | 102 | 3 | -16,43 | -0,32 | 10 |
+| V20 | 102 | 3 | -16,43 | -0,32 | 10 |
+| V21 | 10 | 6 | +0,05 | +0,01 | 0 |
+| V22 | 19 | 9 | -3,62 | -0,38 | 0 |
+| V23 | 24 | 5 | -6,63 | -0,55 | 1 |
+| V24 | 42 | 4 | -6,79 | -0,32 | 4 |
+
+- V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken:
+  - `sinyal_bozuldu` yine baskın: 73 yeni işlemin 42'si, toplam -5,88 USDT (nöbet kaybının %67'si). Tümü V08 (13), V18 (11), V19 (9), V20 (9); dakikalar içinde kapanıp giriş/çıkış maliyetini kaybettiriyor. V08 artık 116 işlemde yalnızca 1 kazanan.
+  - V19 ile V20 bu nöbette de birebir aynı 10 işlemi yaptı; iki varyant pratikte tek deneme. Deflated Sharpe'ta deneme sayısı yorumlanırken dikkate alınmalı.
+  - Diğer çıkışlar: basabas 25 / -0,56; iz_suren_%1 3 / -0,28; sikilasan_iz 2 / -1,73 (V18 STRK %-1,84, V24 ALGO %-1,61, nöbetin en büyük iki kaybı); ilerleme_yok 1 / -0,28.
+  - 30+ boşluksuz işlemi olan 10 varyantın (V05, V07, V08, V11, V15, V16, V18, V19, V20, V24) hepsi negatif; en iyisi V08 %-0,23. Pozitif ortalama eşiği geçilmedi.
+  - Bildirim eşiklerinin hiçbiri tetiklenmedi: veri akıyor, nöbet sonucu -8,73 USDT (-10 USDT kayıp eşiğine ulaşmadı), pozitif varyant yok.
+- Nöbet hiçbir şeyi değiştirmedi; data/canli/ altına trades, gaps, state ve heartbeat dosyaları kopyalandı.
