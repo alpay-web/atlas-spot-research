@@ -32,7 +32,6 @@ if git -C "$DIR" ls-remote --exit-code --heads origin uretim >/dev/null 2>&1; th
   git -C "$DIR" fetch -q origin uretim && git -C "$DIR" checkout -q -B uretim origin/uretim
 fi
 chown -R atlas:atlas "$DIR"
-mkdir -p "$DIR/data/canli" && chown -R atlas:atlas "$DIR/data"
 
 # Eşitleme anahtarı (yalnız bu sunucuda kalır; depoya girmez — kural 6)
 [ -f /etc/atlas/deploy_key ] && chmod 644 /etc/atlas/deploy_key
@@ -48,73 +47,16 @@ sudo -u atlas bash -c '
 sudo -u atlas git -C "$DIR" remote set-url --push origin "$REPO_SSH"
 rm -f /etc/atlas/deploy_key   # kopyalandı; açıkta kalmasın
 
-cat > /etc/systemd/system/atlas-lab.service <<EOF
-[Unit]
-Description=ATLAS canli laboratuvar (kagit uzerinde islem; gercek emir yok)
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-User=atlas
-WorkingDirectory=$DIR
-ExecStart=/usr/bin/python3 -m lab.run
-Restart=always
-RestartSec=10
-Nice=5
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-cat > /etc/systemd/system/atlas-guncelle.service <<EOF
-[Unit]
-Description=ATLAS kod guncelleme (uretim dali)
-[Service]
-Type=oneshot
-ExecStart=/bin/bash $DIR/sunucu/guncelle.sh
-EOF
-
-cat > /etc/systemd/system/atlas-guncelle.timer <<EOF
-[Unit]
-Description=ATLAS kod guncelleme, 10 dakikada bir
-[Timer]
-OnBootSec=3min
-OnUnitActiveSec=10min
-[Install]
-WantedBy=timers.target
-EOF
-
-cat > /etc/systemd/system/atlas-esitle.service <<EOF
-[Unit]
-Description=ATLAS veri esitleme (canli-veri dali)
-[Service]
-Type=oneshot
-User=atlas
-ExecStart=/bin/bash $DIR/sunucu/esitle.sh
-EOF
-
-cat > /etc/systemd/system/atlas-esitle.timer <<EOF
-[Unit]
-Description=ATLAS veri esitleme, saatte bir
-[Timer]
-OnCalendar=*:07
-Persistent=true
-[Install]
-WantedBy=timers.target
-EOF
-
 # Sunucu saati (günlük karar 00:10 UTC'ye bağlı)
 timedatectl set-ntp true 2>/dev/null || true
 
-systemctl daemon-reload
-systemctl enable --now atlas-lab.service atlas-esitle.timer atlas-guncelle.timer
-# Ölçüm: Binance açık piyasa verisine erişim (sahip kararı 2026-12-29; anahtarsız, yalnız okuma)
+bash "$DIR/sunucu/birimler.sh"
 bash "$DIR/sunucu/binance_yoklama.sh" || true
 
 sleep 30
 echo "---- lab durumu ----"
 systemctl --no-pager --lines=5 status atlas-lab.service || true
-[ -f "$DIR/data/canli/heartbeat.json" ] && head -c 200 "$DIR/data/canli/heartbeat.json" && echo
+[ -f /var/lib/atlas/canli/heartbeat.json ] && head -c 200 /var/lib/atlas/canli/heartbeat.json && echo
 echo
 # Açık anahtarı seri konsola da yaz (Oracle konsolu > Console history'den okunur; özel anahtar sunucudan çıkmaz)
 for t in /dev/ttyS0 /dev/console; do

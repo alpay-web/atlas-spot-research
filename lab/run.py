@@ -24,7 +24,7 @@ from lab.motor import Laboratuvar
 from lab.strategies import FIELDS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "canli")
+OUT = os.environ.get("ATLAS_VERI") or os.path.join(ROOT, "data", "canli")   # sunucuda depo dışı: /var/lib/atlas/canli
 GAP_MS = 60_000
 AGIR_KAYIT_S = 300
 BASIT_TOHUM = 20261216          # DENEMELER 2026-12-16 basit aile kaydı; değişmez
