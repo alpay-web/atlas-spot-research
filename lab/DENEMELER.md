@@ -149,3 +149,11 @@ yeni deneme, canlıda yeniden kanıtlanır). İlk bakış 28 günlük kesitte; a
 Yön tersine dönerse (|t| büyük ama negatif) yeni kayıt gerekir. Toplam sınama: 34 + 33 = 67.
 **Keşif (bir kerelik, 11-29 Aralık kayıtları, 23 örtüşmeyen 1 saatlik pencere):** 11 sinyalin hiçbiri rastgeleden ayrılmadı (en büyük |t| 2,1; en iyi
 sepet farkı +%0,09, gidiş-dönüş maliyeti ~%0,28). P1 ufukları bu bakıştan önce, KARARLAR 2026-12-16'daki gün-hafta kararından alındı.
+
+## 2026-12-29 21:00 UTC — M1 milisaniye ölçümü (sahip isteği ve izni; ölçüm, varyant değil)
+**Teorik beklenti (önceden yazıldı):** 100 ms'de tipik BTC hareketi ~0,3 bp, gidiş-dönüş maliyet >= 20 bp. Beklenen sonuç: yön hep bilinse bile (kahin)
+1 sn altında maliyet neredeyse hiç aşılmaz; defter dengesi gibi sinyaller gerçek ama maliyetin çok altında; 250 ms gecikme bunların çoğunu yer.
+**Ölçüm:** lab/ms_deney.py, sunucuda saatte 10 dk, 5 büyük parite, bookTicker + aggTrade (anahtarsız). Sinyaller: defter dengesi |0,8|, 1 sn işlem akışı
+|0,8|, BTC 1 sn > 2 bp öncülüğü, rastgele. Ufuk: 0,1 / 1 / 10 / 60 sn. Gecikme: 0 / 10 / 100 / 250 / 1000 ms.
+**Karar kuralı (7 gün sonra):** Bir ufukta kahin için maliyeti aşan oran < %5 ise o ufuk kalıcı olarak kapanır. Bir sinyalin 250 ms gecikmeli brüt kazancı
+20 bp + spread'i aşarsa (günler arası t >= 3) ayrı varyant olarak kaydedilir. Aşmazsa milisaniye konusu kapanır.
