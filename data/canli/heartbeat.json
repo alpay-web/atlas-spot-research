@@ -1,6 +1,6 @@
 {
- "ts": 1798578429939,
- "time_utc": "2026-12-29 21:07:09",
+ "ts": 1798579472405,
+ "time_utc": "2026-12-29 21:24:32",
  "symbols": 93,
  "open": {
   "V05": [
@@ -32,15 +32,11 @@
    "BINANCE:NEARUSDT"
   ],
   "V17": [
-   "BINANCE:AEROUSDT",
    "BINANCE:ZECUSDT",
    "BINANCE:SUNUSDT"
   ],
   "V18": [
    "BINANCE:ZECUSDT"
-  ],
-  "V23": [
-   "BINANCE:STRKUSDT"
   ],
   "V24": [
    "BINANCE:TRXUSDT",
@@ -49,15 +45,112 @@
   ]
  },
  "dongu": {
-  "son_ms": 14.1,
-  "medyan_ms": 13.4,
-  "p95_ms": 16.6,
-  "max_ms": 19.2,
-  "n": 82
+  "son_ms": 11.4,
+  "medyan_ms": 13.2,
+  "p95_ms": 15.1,
+  "max_ms": 15.1,
+  "n": 7
  },
- "ag_ms": 126.5,
+ "ag_ms": 173.1,
  "varyant": 26,
- "devre_disi": {},
+ "devre_disi": {
+  "V01": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V02": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V03": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V04": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V05": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V06": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V07": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V08": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V09": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V10": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V11": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V12": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V13": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V14": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V15": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V16": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V17": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V18": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V19": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V20": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V21": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V22": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V23": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  },
+  "V24": {
+   "ts": 1798579412403,
+   "neden": "emekli"
+  }
+ },
  "bilesen_hata": [],
  "x1": {
   "ogrenilen": 0,
