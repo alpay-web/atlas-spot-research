@@ -31,13 +31,18 @@ chown -R atlas:atlas "$DIR"
 mkdir -p "$DIR/data/canli" && chown -R atlas:atlas "$DIR/data"
 
 # Eşitleme anahtarı (yalnız bu sunucuda kalır; depoya girmez — kural 6)
+[ -f /etc/atlas/deploy_key ] && chmod 644 /etc/atlas/deploy_key
 sudo -u atlas bash -c '
   mkdir -p ~/.ssh && chmod 700 ~/.ssh
+  if [ -f /etc/atlas/deploy_key ]; then
+    install -m 600 /etc/atlas/deploy_key ~/.ssh/atlas_deploy
+  fi
   [ -f ~/.ssh/atlas_deploy ] || ssh-keygen -q -t ed25519 -N "" -C "atlas-sunucu" -f ~/.ssh/atlas_deploy
   ssh-keyscan -q github.com >> ~/.ssh/known_hosts 2>/dev/null
   printf "Host github.com\n  IdentityFile ~/.ssh/atlas_deploy\n  IdentitiesOnly yes\n" > ~/.ssh/config
 '
 sudo -u atlas git -C "$DIR" remote set-url --push origin "$REPO_SSH"
+rm -f /etc/atlas/deploy_key   # kopyalandı; açıkta kalmasın
 
 cat > /etc/systemd/system/atlas-lab.service <<EOF
 [Unit]
