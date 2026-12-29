@@ -33,3 +33,9 @@ Dayanak: docs/arastirma/canli_mikro_yapi.md, kirmizi_takim_2026-12-15.md, kripto
 Sahip: "Türkiye'de kriptoda vergi yok; spot alıp satacağız." Kontrol (web, 12-21): kriptoya özel vergi yürürlükte değil.
 2 Mart 2026 teklifi (on binde 3 işlem vergisi + SPK'lı platformlarda %10 stopaj) bir kaynağa göre 27 Mart 2026'da geri çekildi.
 Karar: maliyet modelinde vergi yok. Düzenleme çıkarsa on binde 3 maliyete eklenir (komisyonun ~%30'u kadar). Gerçek paraya geçerken yeniden kontrol.
+
+## 2026-12-29 23:21 — Kural 3 yorumu: sunucudan Binance açık piyasa verisi (sahip izni)
+Sahip izin verdi: Oracle sunucusu (İsveç, Stockholm) Binance'in herkese açık, anahtarsız piyasa verisini (WebSocket bookTicker/aggTrade/depth, REST market uçları) OKUYABİLİR.
+Sınırlar: vekil sunucu, VPN, ayna yok; API anahtarı yok; emir yok; erişim reddedilirse (451/403) zorlanmaz, yalnız kaydedilir.
+Hukuk notu: Binance global Türkiye'de SPK listesinde değil; gerçek paraya geçiş ayrı bir karar.
+Amaç: (1) milisaniye–saniye ölçeğinde kâğıt deney ve gecikme/kotasyon ömrü ölçümü (rastgele kontrollü), (2) TradingView'ın 30–120 sn bayat verisi yerine gerçek zamanlı fiyat.

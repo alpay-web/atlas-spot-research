@@ -9,6 +9,7 @@ Sahibi: alpay-web. Dil: Türkçe.
    Geçmiş veri yalnızca bir kerelik keşif analizi için kullanılabilir; hiçbir parametre geçmiş veriye göre ayarlanmaz.
 3. **Bölge kısıtlaması aşılmaz.** Bulut ortamından api.binance.com 451 döndürür; vekil sunucu, ayna veya başka yollarla aşılmaz.
    Canlı veri kaynağı: TradingView tarayıcısı (scanner.tradingview.com, Binance spot pariteleri, "streaming").
+   Sahip kararı 2026-12-29 (lab/KARARLAR.md): Oracle sunucusu (İsveç) Binance açık piyasa verisini anahtarsız okuyabilir; vekil/VPN/ayna yine yasak.
 4. **Her deneme kayda geçer.** `lab/DENEMELER.md` içine her yeni varyant, eklendiği tarih ve gerekçesiyle yazılır;
    sonuçlar deneme sayısına göre düzeltilir (Deflated Sharpe). Bir varyant eklendikten sonra parametresi değiştirilmez;
    değişiklik = yeni varyant.
