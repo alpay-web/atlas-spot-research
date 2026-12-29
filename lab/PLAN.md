@@ -11,7 +11,7 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 - Her çalıştırma sonunda `lab/GUNLUK.md`'ye 3-5 satır.
 
 ## Kuyruk (öncelik sırasıyla)
-- [x] K8 (2026-12-30, p1_teori) Teori + ampirik: P1'in her sinyali için 1 paragraf mekanizma, literatür kanıtı ve beklenen işaret (docs/arastirma/p1_teori.md); veri gelmeden, sonuca bakmadan yazılır.
+- [x] K8 (2026-12-30, 770a85c) Teori + ampirik: P1'in her sinyali için 1 paragraf mekanizma, literatür kanıtı ve beklenen işaret (docs/arastirma/p1_teori.md); veri gelmeden, sonuca bakmadan yazılır.
 - [ ] K9 KT1'in BTC kapısı dipten dönüşü tanımı gereği kaçırıyor: kapının teorik bedelini yaz; gerekirse kapısız eş varyantı DENEMELER.md'ye ÖNERİ olarak ekle (canlıya ana sohbet alır).
 - [x] K0 (2026-12-29) Yarım işler: popülasyon motoru ve cok_gun.py `taslak/yarim-isler` dalında arşiv; 12-15 analizi yerine docs/denetim/2026-12-29_yeniden_degerlendirme.md.
 - [x] K1 (2026-12-16, 12d87ad) Entegrasyon ajanının çıktısını incele (regresyon testi: V01–V24 aynı işlemler), `pytest`/`ruff` temiz → commit. Durum `dağıtıma hazır` olursa aşağıya yaz.
