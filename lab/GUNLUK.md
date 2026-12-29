@@ -885,3 +885,8 @@
   - 30+ boşluksuz işlemi olan V05, V07, V08, V11, V15, V16, V18, V19, V20 ve V24'ün hepsi negatif (en iyisi V08 %-0,22). Pozitif ortalama eşiği geçilmedi.
   - Bildirim eşiklerinin hiçbiri tetiklenmedi: veri akıyor, nöbet sonucu +1,67 USDT, pozitif varyant yok.
 - Nöbet hiçbir şeyi değiştirmedi; data/canli/ altına trades, gaps, state ve heartbeat dosyaları kopyalandı.
+
+## 2026-12-30 01:35 (İstanbul) — koordinatör: K8 P1 teori notu
+- docs/arastirma/p1_teori.md: 11 sinyalin mekanizması, literatür (Liu-Tsyvinski-Wu 2022, Fieberg ve diğ. CTREND, Bianchi ve diğ. 2022, Zaremba ve diğ. 2021, oynaklık üzerine çelişkili 3 çalışma) ve önceden mühürlenmiş işaret tablosu. kesit.jsonl okunmadı (canli-veri dalı hâlâ yok).
+- Güç hesabı: 28 günde eşiği geçmek için ortalama IC 1g ≥ 0,09, 3g ≥ 0,16, 7g ≥ 0,24 gerekiyor; literatürdeki IC'ler ~0,03–0,08. Önceden tahmin: 28 günde hiçbir sınama geçmez; 7g'de geçen tek sonuç küçük örneklemli Newey-West yüzünden önce yanlış pozitif sayılmalı.
+- Alan riski [doğrulanmadı]: 00:10 UTC'de TV `change` ve `volume` gün açılışından ölçülüyorsa ters_1g ≈ son 10 dk, hacim_artisi ≈ ilk 10 dk hacmi ölçer. Kayıt değişmedi; doğrulama PLAN K10'a eklendi. Sıradaki: K9.
