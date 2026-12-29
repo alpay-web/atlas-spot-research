@@ -11,6 +11,7 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 - Her çalıştırma sonunda `lab/GUNLUK.md`'ye 3-5 satır.
 
 ## Kuyruk (öncelik sırasıyla)
+- [ ] K0 (2026-12-29 öz denetim) Yarım kalan iki ajan işi: (a) 12-15 canlı fırsat analizi hiç teslim edilmedi — lab/analiz/cok_gun.py (commit edilmemiş, 711 satır) incele, test et, tamamla, docs/arastirma/firsat_analizi_<tarih>.md yaz (yeni sunucu verisiyle); (b) lab/populasyon/ commit edilmemiş taslak — KARARLAR madde 4 gereği beklemede: kodu docs/taslak/ altına "beklemede" notuyla taşı ya da sil kararını gerekçelendir.
 - [x] K1 (2026-12-16, 12d87ad) Entegrasyon ajanının çıktısını incele (regresyon testi: V01–V24 aynı işlemler), `pytest`/`ruff` temiz → commit. Durum `dağıtıma hazır` olursa aşağıya yaz.
 - [x] K2 (2026-12-16) Kırmızı takım + kripto konseyi → lab/KARARLAR.md. Eski: Kırmızı takım raporu (`docs/arastirma/kirmizi_takim_2026-12-15.md`) → savunucu ajan karşı görüş yazsın (`docs/arastirma/savunma_2026-12-15.md`) → ana kararlar `lab/KARARLAR.md`'ye.
 - [x] K3 (2026-12-16, c27a2c1) KARARLAR.md madde 3: KT1, KT1-R, KT1b, KT5 + basit kurallar ailesi (`lab/basit/`) incele, entegrasyona ekle (yeni varyant = DENEMELER.md kaydı).
