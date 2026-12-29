@@ -832,7 +832,7 @@
 ## 2026-12-29 23:20 (İstanbul) — Oracle Cloud'a taşıma
 - Oracle Always Free hesabı (alpayatlas, ana bölge Stockholm). Sunucu atlas-lab: VM.Standard.E2.1.Micro (Always Free), Ubuntu 24.04, ephemeral genel IP.
   cloud-init sunucu/kur.sh'yi çalıştırır: lab systemd hizmeti (Restart=always), saatlik `canli-veri` dalı eşitlemesi (deploy key, yalnız bu depo).
-- Hesap hep ücretsiz: yükseltme yok, yalnız Always Free kaynak, 1 USD bütçe uyarısı (alpay796@gmail.com).
+- Hesap hep ücretsiz: yükseltme yok, yalnız Always Free kaynak, 1 USD bütçe uyarısı.
 - Sunucuda lab TAZE başlıyor (Mac'teki açık kağıt pozisyonları taşınmadı; V25 Sadık ATLAS ~8 gün yeniden ısınır). Mac lab'ı doğrulamaya kadar yedek.
 - Zamanlanmış görevler: "ATLAS bulut nöbeti" (2 saatte bir, :27 UTC, Mac gerektirmez), "ATLAS geliştirme koordinatörü" (01:17/09:17/23:17 İstanbul, sahip onayıyla).
 - Açık: ilk eşitleme 21:07 UTC'de doğrulanacak; TradingView'ın veri merkezi IP'sine yanıtı görülecek.
