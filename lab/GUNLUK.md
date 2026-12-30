@@ -1034,3 +1034,11 @@
 - Tanım gereği: kapı açıldığında BTC dipten tam P(t−30)/P(dip) kadar yükselmiş olur. ≥ 14 gün süren kapanışlardan sonra bu medyan ~%15. Sert V'de 30 günlük düşüşün neredeyse tamamı kaçırılır.
 - En büyük bedel bilgi kaybı: kapı günlerin ~%50'sinde kapalı. O günlerde KT1 ve KT1-R ikisi de boş kalıyor; 28 günlük pencere %14–20 olasılıkla hiç giriş görmüyor. Kapının değeri hiçbir yerde ölçülmüyor. Ölçüt (2), "düşüş ≤ ALTUT'un yarısı", becerisiz de %27–35 olasılıkla geçiliyor (okuma notu eklendi; ölçüt değişmedi).
 - ÖNERİ: V35 KT1-A (kapısız) + V36 KT1-A-R, DENEMELER.md'de (canlı değil; deneme sayısı canlıya alınınca 67 → 69). Ana sohbet uygularsa uygulama notu orada. Bu çalıştırmada canlıya giden kod yok.
+
+## 2026-12-30 11:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 08:07 UTC (~20 dk önce), heartbeat 08:06:49 UTC; 93 parite, döngü medyan 16,3 ms / p95 19,6 ms, ağ 0,17 sn. Eşitleme 07:07 ve 08:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: 1 yeni hata — 06:31:17 UTC `URLError: Temporary failure in name resolution` (DNS, tek seferlik; sonrasında heartbeat ve kayıtlar normal). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI (15 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 250,89 USDT (%+0,36), E1-R 251,27 (%+0,51), E2/E2-K 100,19 (%+0,19).
+- basit_kt5.jsonl 2. kayıt: ARB 4 saat ufuk, brüt %+0,85, net %+0,54 (tek giriş; yorum yok). M1 sürüm 2 sürüyor (son 07:25 UTC, veri gecikmesi ortanca ~140 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
