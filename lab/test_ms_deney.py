@@ -40,3 +40,15 @@ def test_erisim_reddi_yalniz_kaydedilir(tmp_path, monkeypatch):
         raise OSError("451")
     monkeypatch.setitem(sys.modules, "websocket", types.SimpleNamespace(create_connection=red))
     assert "451" in m.calistir(str(tmp_path / "x.jsonl"), 1)["hata"]
+
+
+def test_fiyat_orneklenmeden_izlenir():
+    """Sürüm 1 hatası: fiyat da 100 ms'de bir örneklenince 100 ms ufku ve kısa gecikmeler hep sıfır çıkıyordu."""
+    k, f, t = m.Toplayici(), 100.0, 1_000_000.0
+    for i in range(20_000):                                            # her 7 ms'de bir küçük, tek yönlü hareket
+        f *= 1 + 0.01 / 1e4
+        k.ekle(t, {"data": {"s": "ETHUSDT", "b": f * 0.99999, "a": f * 1.00001, "B": 99, "A": 1}})
+        t += 7
+    r = m.analiz(k)
+    assert 0.13 < r["kahin"]["100"]["ort_hareket_bp"] < 0.15           # 100/7 adım x 0,01 bp
+    assert r["sinyal"]["100"]["denge@10ms"]["ort_bp"] > 0.13

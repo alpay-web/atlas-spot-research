@@ -32,6 +32,7 @@ class Toplayici:
     def __init__(self):
         self.t, self.orta, self.spread = defaultdict(list), defaultdict(list), defaultdict(list)
         self.denge, self.akis = defaultdict(list), defaultdict(list)     # örnek anındaki sinyal değerleri
+        self.ft, self.fo = defaultdict(list), defaultdict(list)          # her orta fiyat değişimi (örneklenmeden)
         self._islem = defaultdict(list)                                  # son 1 sn'nin işaretli hacmi
         self.gecikme, self.mesaj = [], 0
 
@@ -46,16 +47,22 @@ class Toplayici:
                 self.gecikme.append(yerel_ms - d["E"])
             self._islem[s].append((yerel_ms, float(d["q"]) * (-1 if d["m"] else 1)))
             return
-        if "b" not in d or (self.t[s] and yerel_ms - self.t[s][-1] < ORNEK_MS):
+        if "b" not in d:
             return
         b, a, bq, aq = float(d["b"]), float(d["a"]), float(d["B"]), float(d["A"])
         if b <= 0 or a <= 0 or bq + aq <= 0:
             return
+        orta = (a + b) / 2
+        if not self.fo[s] or self.fo[s][-1] != orta:
+            self.ft[s].append(yerel_ms)
+            self.fo[s].append(orta)
+        if self.t[s] and yerel_ms - self.t[s][-1] < ORNEK_MS:
+            return
         q = self._islem[s] = [x for x in self._islem[s] if yerel_ms - x[0] <= 1_000]
         top = sum(abs(v) for _, v in q)
         self.t[s].append(yerel_ms)
-        self.orta[s].append((a + b) / 2)
-        self.spread[s].append((a - b) / ((a + b) / 2) * 1e4)
+        self.orta[s].append(orta)
+        self.spread[s].append((a - b) / orta * 1e4)
         self.denge[s].append((bq - aq) / (bq + aq))
         self.akis[s].append(sum(v for _, v in q) / top if top else 0.0)
 
@@ -75,17 +82,17 @@ def _ozet(x):
 
 def analiz(k, tohum=1):
     rng = random.Random(tohum)
-    out = {"mesaj": k.mesaj, "ornek": {s: len(v) for s, v in k.t.items()}}
+    out = {"surum": 2, "mesaj": k.mesaj, "ornek": {s: len(v) for s, v in k.t.items()}}
     if k.gecikme:
         g = sorted(k.gecikme)
         out["veri_gecikmesi_ms"] = {"p50": round(g[len(g) // 2], 1), "p95": round(g[int(len(g) * .95)], 1)}
     out["spread_bp"] = {s: round(st.median(v), 3) for s, v in k.spread.items() if v}
-    btc_t, btc_o = k.t.get("btcusdt", []), k.orta.get("btcusdt", [])
+    btc_t, btc_o = k.ft.get("btcusdt", []), k.fo.get("btcusdt", [])
     kahin, sinyal = {}, {}
     for h in UFUKLAR_MS:
         mutlak, asan, sonuc = [], 0, defaultdict(list)
         for s, t in k.t.items():
-            o, son = k.orta[s], defaultdict(lambda: -1e18)
+            o, ft, fo, son = k.orta[s], k.ft[s], k.fo[s], defaultdict(lambda: -1e18)
             for i, an in enumerate(t):
                 if an + max(GECIKMELER_MS) + h > t[-1]:
                     break
@@ -97,15 +104,15 @@ def analiz(k, tohum=1):
                     yon["btc_oncu"] = (r > BTC_ESIK_BP) - (r < -BTC_ESIK_BP)
                 if an - son["kahin"] >= h:                          # örtüşmeyen pencereler
                     son["kahin"] = an
-                    m = abs(_fiyat(t, o, an + h) / o[i] - 1) * 1e4
+                    m = abs(_fiyat(ft, fo, an + h) / o[i] - 1) * 1e4
                     mutlak.append(m)
                     asan += m > KOMISYON_BP + k.spread[s][i]
                 for ad, y in yon.items():
                     if y and an - son[ad] >= h:
                         son[ad] = an
                         for gec in GECIKMELER_MS:
-                            giris = _fiyat(t, o, an + gec)
-                            sonuc[ad, gec].append(y * (_fiyat(t, o, an + gec + h) / giris - 1) * 1e4)
+                            giris = _fiyat(ft, fo, an + gec)
+                            sonuc[ad, gec].append(y * (_fiyat(ft, fo, an + gec + h) / giris - 1) * 1e4)
         if mutlak:
             kahin[str(h)] = {"n": len(mutlak), "ort_hareket_bp": round(st.mean(mutlak), 3),
                              "maliyeti_asan_oran": round(asan / len(mutlak), 5)}
