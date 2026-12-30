@@ -164,7 +164,8 @@ Sürüm 1 fiyatı da 100 ms'de bir örnekliyordu; 100 ms ufku ve 10/100 ms gecik
 Sürüm 1'in geçerli kısmı (5 x 10 dk): defter dengesi brüt 1 sn'de %0,004, 10 sn'de %0,011, 60 sn'de %0,012; maliyet en az %0,20.
 Yön hep bilinse bile 60 sn'de 225 pencerenin hiçbiri maliyeti aşmadı.
 
-## 2026-12-30 06:35 UTC — ÖNERİ (henüz canlı DEĞİL): V35 KT1-A kapısız eş, V36 KT1-A-R (PLAN K9)
+## 2026-12-30 06:35 UTC — V35 KT1-A kapısız eş, V36 KT1-A-R (PLAN K9)
+**CANLI: 2026-12-30, sahip onayıyla; ilk karar 31 Aralık 00:10 UTC. Toplam sınama 67 → 69.** Aşağıdaki metin canlıdan önce yazıldı ve değişmedi.
 Durum: **ÖNERİ.** Canlıya ana sohbet alır. Canlıya alındığı an bu başlığa "canlı: <commit>, <tarih>" yazılır; deneme sayısı o an artar.
 Gerekçe: docs/arastirma/kt1_kapi_teori.md. Mevcut tasarımda KT1-R de kapılı; bu yüzden kapının değeri hiç ölçülmüyor.
 Kapı kapalıyken (rastgele yürüyüşte günlerin ~%50'si) KT1 ve KT1-R ikisi de boş ve veri üretmiyor. Ölçüt (2) kapı sayesinde

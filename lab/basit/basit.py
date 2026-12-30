@@ -416,7 +416,8 @@ class UfukMerdiveni:
 
 
 # ---------------- orkestra ----------------
-DEFTERLER = {"KT1": 5, "KT1-R": 5, "KT1b": 2, "E1": 5, "E1-R": 5, "E2": 2, "E2-K": 2}
+DEFTERLER = {"KT1": 5, "KT1-R": 5, "KT1b": 2, "E1": 5, "E1-R": 5, "E2": 2, "E2-K": 2,
+             "KT1-A": 5, "KT1-A-R": 5}          # V35/V36 (2026-12-30): KT1'in BTC kapısız eşi ve rastgele kontrolü
 
 
 class BasitAile:
@@ -497,6 +498,7 @@ class BasitAile:
         rapor = {"gun": g, "ts": ts, "gecikme_dk": round(gecikme / 60_000, 1), "kacan_gun": kacan}
         rapor["KT1"] = self._kt_cifti("KT1", ts, g, snaps, ters=False, kapi=BTC)
         rapor["E1"] = self._kt_cifti("E1", ts, g, snaps, ters=True, kapi=None)
+        rapor["KT1-A"] = self._kt_cifti("KT1-A", ts, g, snaps, ters=False, kapi=None)
         d = self.defter["KT1b"]
         k = kt1_karar(snaps, d.tutulan(), g, [BTC, ETH], kapi=BTC)
         self._uygula(d, k["cik"], k["gir"], ts, g, snaps, "KT1b")
