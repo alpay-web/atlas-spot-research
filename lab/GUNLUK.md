@@ -1019,3 +1019,12 @@
 - Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI (15 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 250,89 USDT (%+0,36), E1-R 251,27 (%+0,51), E2/E2-K 100,19 (%+0,19). Bir sonraki günlük kayıt 31 Ara 00:10 UTC.
 - M1 (ms_deney): sürüm 2 kayıtları geldi (02:25 ve 03:25 UTC); veri gecikmesi ortanca ~141 ms.
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-30 09:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 06:07 UTC (~20 dk önce), heartbeat 06:06:49 UTC; 93 parite, döngü medyan 16,5 ms / p95 20,8 ms, ağ 0,27 sn. Eşitleme 05:07 ve 06:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: errors_son200.jsonl'de yeni hata yok (tek satır bilgi: `sadik_isinma 139 goruntu`). TradingView engeli belirtisi yok. probe_binance (01:57 UTC): ping ve bookTicker HTTP 200.
+- Boşluk: gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik (21:23 UTC) öncesi. **Bu nöbette yeni kapanan işlem: 0.** V25-V26'da hâlâ kapanmış işlem yok.
+- Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI (15 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 250,89 USDT (%+0,36), E1-R 251,27 (%+0,51), E2/E2-K 100,19 (%+0,19).
+- basit_kt5.jsonl ilk kaydı geldi: ARB, 1 saat ufuk, brüt %-0,32, net %-0,73 (tek kayıt; yorum yok). kesit.jsonl 3 kayıt, M1 sürüm 2 kayıtları sürüyor (son 05:25 UTC, veri gecikmesi ortanca ~144 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
