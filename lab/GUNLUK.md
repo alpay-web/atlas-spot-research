@@ -1000,3 +1000,13 @@
 - Mac lab'ı control/STOP ile durdu (01:49 UTC). Mac'teki eski nöbet görevi artık gereksiz; heartbeat eskimesi NORMAL, lab'ı yeniden başlatma.
 - V01-V24 sunucuda 21:23 UTC'den beri emekli; önceki yarım saatten kalan açık kağıt pozisyonlar donuk, rapora alınmaz.
 - P1 ilk günlük kesit 00:10 UTC'de zamanında alındı (93 parite). M1 sürüm 2 dağıtıldı; ilk sürüm 2 verisi bir sonraki :25'te.
+
+## 2026-12-30 05:28 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 02:07 UTC (~23 dk önce), heartbeat 02:06:49 UTC; 93 parite, döngü medyan 15,2 ms / p95 19,4 ms, ağ 0,35 sn. Eşitleme 00:07, 01:07, 01:47, 01:58, 02:07'de geldi; düzenli.
+- Hatalar: errors_son200.jsonl'de hata yok (tek satır bilgi: `sadik_isinma 139 goruntu`). TradingView engeli belirtisi yok. probe_binance: ping ve bookTicker HTTP 200.
+- Boşluk: gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler (sunucu): 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz, tümü 20:53–21:20 UTC arasında (V01-V24 21:23 UTC'de emekli edilmeden önce). Bu nöbette (00:35 UTC'den beri) **yeni kapanan işlem: 0.** Çıkışlar: sinyal_bozuldu 10 / -1,77; iz_suren_%1 1 / -0,45 (V17 AERO); basabas 5 / -0,05.
+- Varyant başına (işlem / USDT / ort. %): V18 4 / -0,72 / -0,36; V19 2 / -0,28 / -0,28; V20 2 / -0,28 / -0,28 (V19 ile yine birebir aynı); V08 1 / -0,49 / -0,99; V17 1 / -0,45 / -0,91; V05, V11, V15, V16, V24 aynı ZEC işlemi, her biri -0,01 / -0,01; V23 1 / -0,01 / -0,03. V25-V26'da kapanmış işlem yok. Emekli varyantlardaki 22 donuk açık pozisyon rapora alınmadı.
+- Basit aile (00:10 UTC günlük kaydı): KT1 kapısı KAPALI (15 aday, hedef 0) → KT1, KT1-R, KT1b pozisyonsuz, getiri %0. E1 kapısı açık: E1 250,89 USDT (+0,89 USDT, %+0,36), E1-R 251,27 (+1,27, %+0,51), E2 ve E2-K (BTC+ETH) 100,19 (+0,19, %+0,19). Karşılaştırma: ALTUT-SEPET %+0,59, ALTUT-BTCETH %+0,23 (tek gün; yorum yok).
+- M1 (ms_deney): son kayıt 01:25 UTC (sürüm 1); sürüm 2'nin ilk kaydı 02:25 UTC'de alınacak, 03:07 eşitlemesiyle gelmeli.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
