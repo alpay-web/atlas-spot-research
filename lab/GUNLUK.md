@@ -885,3 +885,111 @@
   - 30+ boşluksuz işlemi olan V05, V07, V08, V11, V15, V16, V18, V19, V20 ve V24'ün hepsi negatif (en iyisi V08 %-0,22). Pozitif ortalama eşiği geçilmedi.
   - Bildirim eşiklerinin hiçbiri tetiklenmedi: veri akıyor, nöbet sonucu +1,67 USDT, pozitif varyant yok.
 - Nöbet hiçbir şeyi değiştirmedi; data/canli/ altına trades, gaps, state ve heartbeat dosyaları kopyalandı.
+
+## 2026-12-30 01:35 (İstanbul) — koordinatör: K8 P1 teori notu
+- docs/arastirma/p1_teori.md: 11 sinyalin mekanizması, literatür (Liu-Tsyvinski-Wu 2022, Fieberg ve diğ. CTREND, Bianchi ve diğ. 2022, Zaremba ve diğ. 2021, oynaklık üzerine çelişkili 3 çalışma) ve önceden mühürlenmiş işaret tablosu. kesit.jsonl okunmadı (canli-veri dalı hâlâ yok).
+- Güç hesabı: 28 günde eşiği geçmek için ortalama IC 1g ≥ 0,09, 3g ≥ 0,16, 7g ≥ 0,24 gerekiyor; literatürdeki IC'ler ~0,03–0,08. Önceden tahmin: 28 günde hiçbir sınama geçmez; 7g'de geçen tek sonuç küçük örneklemli Newey-West yüzünden önce yanlış pozitif sayılmalı.
+- Alan riski [doğrulanmadı]: 00:10 UTC'de TV `change` ve `volume` gün açılışından ölçülüyorsa ters_1g ≈ son 10 dk, hacim_artisi ≈ ilk 10 dk hacmi ölçer. Kayıt değişmedi; doğrulama PLAN K10'a eklendi. Sıradaki: K9.
+
+## 2026-12-30 01:27 (İstanbul) bulut nöbeti
+- `canli-veri` dalı **hâlâ yok** (uzak dallar: main, uretim, taslak/yarim-isler). Sunucudan eşitleme gelmedi; heartbeat, işlem, boşluk, hata ve basit aile dosyaları okunamadı → bu nöbette de özet yok, yeni kapanan işlem sayılamadı.
+- Süre: ilk beklenen eşitleme 21:07 UTC idi, şimdi 22:27 UTC (~1 sa 20 dk gecikme). 3 saat eşiği dolmadı; bildirim yok. `uretim` dalı 21:17 UTC'de ilerledi (teşhis + güncelleme sonrası hemen eşitleme), yani sunucu tarafı hâlâ kuruluyor/düzeltiliyor olabilir.
+- Olası neden [doğrulanmadı]: deploy key GitHub'a eklenmemiş ya da yazma izni verilmemiş olabilir (sunucu/README.md adım 6). Bulut ortamından depo anahtar listesi okunamıyor (vekil 403), sunucuya erişim yok.
+- Sonraki nöbet (00:27 UTC) dalı yine bulamazsa 3 saat aşılmış sayılır → bildirim gönderilir.
+- Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-30 01:35 (İstanbul) nöbet
+- Lab durumu (Mac): ÇALIŞIYOR. Heartbeat 13 sn (22:35:28 UTC), 93 parite, 26 varyant, döngü medyan 25,8 ms / p95 30,2 ms / max 99 ms, ağ süresi 0,73 sn. Devre dışı varyant ve bileşen hatası yok. run.log'da 16 Ara 21:28'den beri yeniden başlama yok; nöbet yeniden başlatma yapmadı. errors.jsonl'deki son kayıt hâlâ 29 Ara 19:38:53 UTC DNS hatası.
+- 42 açık kağıt pozisyon (21 varyantta). WIF 9 varyantta açık (V01, V02, V04, V06, V10, V12, V13, V14, V24); NEAR 7 varyantta (V05, V08, V11, V15, V16, V18, V24).
+- Boşluk: yeni yok (gaps.jsonl 26 kayıt, son boşluk 29 Ara 19:39 UTC'de kapandı). İptal edilen alış yok.
+- Son nöbetten beri kapanan (20:37–22:35 UTC): **73 işlem, 12 kazanan, -8,73 USDT, ort. %-0,24.** Hepsi boşluksuz.
+- Toplam: 1.174 işlem, 214 kazanan, -86,87 USDT, ort. %-0,15. Boşluksuz 895 işlem, 84 kazanan, -176,22 USDT, ort. %-0,39. Boşluktan etkilenen 279 işlem, 130 kazanan, +89,35 USDT, ort. %+0,64 (sınır dahil kesişim; önceki nöbette 278 görünen sayı sınır yorumundan, yeni işlemlerden değil).
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %; son sütun bu nöbette kapanan):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 13 | 1 | -3,40 | -0,52 | 1 |
+| V02 | 5 | 0 | -4,61 | -1,84 | 0 |
+| V03 | 13 | 2 | -4,82 | -0,74 | 1 |
+| V04 | 7 | 0 | -3,87 | -1,10 | 0 |
+| V05 | 52 | 7 | -7,98 | -0,31 | 3 |
+| V06 | 20 | 1 | -6,64 | -0,66 | 2 |
+| V07 | 33 | 2 | -8,98 | -0,54 | 0 |
+| V08 | 116 | 1 | -13,20 | -0,23 | 14 |
+| V09 | 23 | 4 | -8,90 | -0,77 | 0 |
+| V10 | 7 | 0 | -3,87 | -1,10 | 0 |
+| V11 | 53 | 7 | -8,03 | -0,30 | 3 |
+| V12 | 20 | 1 | -6,64 | -0,66 | 2 |
+| V13 | 11 | 1 | -2,67 | -0,49 | 0 |
+| V14 | 6 | 0 | -3,95 | -1,32 | 0 |
+| V15 | 47 | 6 | -9,12 | -0,39 | 4 |
+| V16 | 48 | 6 | -9,21 | -0,38 | 4 |
+| V17 | 23 | 10 | -2,67 | -0,23 | 2 |
+| V18 | 99 | 5 | -17,81 | -0,36 | 12 |
+| V19 | 102 | 3 | -16,43 | -0,32 | 10 |
+| V20 | 102 | 3 | -16,43 | -0,32 | 10 |
+| V21 | 10 | 6 | +0,05 | +0,01 | 0 |
+| V22 | 19 | 9 | -3,62 | -0,38 | 0 |
+| V23 | 24 | 5 | -6,63 | -0,55 | 1 |
+| V24 | 42 | 4 | -6,79 | -0,32 | 4 |
+
+- V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken:
+  - `sinyal_bozuldu` yine baskın: 73 yeni işlemin 42'si, toplam -5,88 USDT (nöbet kaybının %67'si). Tümü V08 (13), V18 (11), V19 (9), V20 (9); dakikalar içinde kapanıp giriş/çıkış maliyetini kaybettiriyor. V08 artık 116 işlemde yalnızca 1 kazanan.
+  - V19 ile V20 bu nöbette de birebir aynı 10 işlemi yaptı; iki varyant pratikte tek deneme. Deflated Sharpe'ta deneme sayısı yorumlanırken dikkate alınmalı.
+  - Diğer çıkışlar: basabas 25 / -0,56; iz_suren_%1 3 / -0,28; sikilasan_iz 2 / -1,73 (V18 STRK %-1,84, V24 ALGO %-1,61, nöbetin en büyük iki kaybı); ilerleme_yok 1 / -0,28.
+  - 30+ boşluksuz işlemi olan 10 varyantın (V05, V07, V08, V11, V15, V16, V18, V19, V20, V24) hepsi negatif; en iyisi V08 %-0,23. Pozitif ortalama eşiği geçilmedi.
+  - Bildirim eşiklerinin hiçbiri tetiklenmedi: veri akıyor, nöbet sonucu -8,73 USDT (-10 USDT kayıp eşiğine ulaşmadı), pozitif varyant yok.
+- Nöbet hiçbir şeyi değiştirmedi; data/canli/ altına trades, gaps, state ve heartbeat dosyaları kopyalandı.
+
+## 2026-12-30 03:27 (İstanbul) bulut nöbeti
+- `canli-veri` dalı **hâlâ yok** (git ls-remote ve GitHub API: yalnız main, uretim, taslak/yarim-isler). İlk beklenen eşitleme 21:07 UTC idi, şimdi 00:27 UTC → **~3 sa 20 dk gecikme, 3 saat eşiği aşıldı → sahibe bildirim gönderildi.**
+- Heartbeat, işlem, boşluk, hata ve basit aile dosyaları sunucudan okunamadı → sunucu lab'ı için özet ve yeni işlem sayısı yok. Mac lab'ının son özeti 01:35 nöbetinde (22:35 UTC; 1.174 işlem, -86,87 USDT).
+- `uretim` dalının son commit'i 21:17 UTC (00:17 İstanbul); o zamandan beri sunucu tarafında görünür ilerleme yok. esitle.sh doğru dala (`canli-veri`, orphan) push etmeye çalışıyor; dal oluşmadığına göre push başarısız ya da esitle birimi hiç çalışmıyor.
+- Olası neden [doğrulanmadı]: deploy key eklenmemiş/yazma izni yok (sunucu/README.md adım 6) ya da atlas-esitle zamanlayıcısı etkin değil. Teşhis: Oracle konsolu → Console history'de `ATLAS_TESHIS` satırları (`BIRIM esitle`, `LOG esitle`). Bulut ortamından deploy key listesi okunamıyor (vekil 403).
+- Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-30 03:35 (İstanbul) nöbet
+- Lab durumu (Mac): ÇALIŞIYOR. Heartbeat 21 sn (00:35:11 UTC), 93 parite, 26 varyant, döngü medyan 25,9 ms / p95 28,9 ms / max 37 ms, ağ süresi 0,48 sn. Devre dışı varyant ve bileşen hatası yok. run.log'da 16 Ara 21:28'den beri yeniden başlama yok; nöbet yeniden başlatma yapmadı. errors.jsonl'deki son kayıt hâlâ 29 Ara 19:38:53 UTC DNS hatası.
+- 35 açık kağıt pozisyon (20 varyantta). NEAR 6 varyantta (V01, V02, V03, V08, V13, V18), NIGHT 5'te (V05, V11, V15, V16, V24), TRX 4'te (V01, V07, V13, V22). Önceki nöbetteki WIF yığılması çözüldü (yalnız V02'de açık).
+- Boşluk: yeni yok (gaps.jsonl 26 kayıt, son boşluk 29 Ara 19:39 UTC'de kapandı). İptal edilen alış yok.
+- Son nöbetten beri kapanan (22:35–00:31 UTC): **52 işlem, 16 kazanan, -0,67 USDT, ort. %-0,03.** Bunlardan 1'i boşluktan etkilenen (V07 JST, giriş 23 Ara, +4,28 USDT); boşluksuz 51 işlem, 15 kazanan, -4,95 USDT.
+- Toplam: 1.226 işlem, 230 kazanan, -87,54 USDT, ort. %-0,14. Boşluksuz 946 işlem, 99 kazanan, -181,18 USDT, ort. %-0,38. Boşluktan etkilenen 280 işlem, 131 kazanan, +93,63 USDT, ort. %+0,67 (sınır dahil kesişim).
+- Varyant başına boşluksuz (işlem / kazanan / USDT / ort. %; son sütun bu nöbette kapanan, boşluklu dahil):
+
+| Varyant | İşlem | Kazanan | USDT | Ort. % | Bu nöbette yeni |
+|---|---|---|---|---|---|
+| V01 | 14 | 2 | -3,33 | -0,48 | 1 |
+| V02 | 5 | 0 | -4,61 | -1,84 | 0 |
+| V03 | 14 | 3 | -4,80 | -0,69 | 1 |
+| V04 | 8 | 0 | -4,01 | -1,00 | 1 |
+| V05 | 55 | 9 | -8,74 | -0,32 | 3 |
+| V06 | 21 | 1 | -6,78 | -0,65 | 1 |
+| V07 | 33 | 2 | -8,98 | -0,54 | 1 |
+| V08 | 121 | 1 | -13,95 | -0,23 | 5 |
+| V09 | 24 | 4 | -9,05 | -0,75 | 1 |
+| V10 | 8 | 0 | -4,01 | -1,00 | 1 |
+| V11 | 56 | 9 | -8,79 | -0,31 | 3 |
+| V12 | 21 | 1 | -6,78 | -0,65 | 1 |
+| V13 | 13 | 2 | -2,75 | -0,42 | 2 |
+| V14 | 7 | 0 | -4,09 | -1,17 | 1 |
+| V15 | 52 | 7 | -10,42 | -0,40 | 5 |
+| V16 | 53 | 7 | -10,50 | -0,40 | 5 |
+| V17 | 24 | 11 | -1,87 | -0,16 | 1 |
+| V18 | 102 | 5 | -19,06 | -0,37 | 3 |
+| V19 | 105 | 3 | -16,76 | -0,32 | 3 |
+| V20 | 105 | 3 | -16,76 | -0,32 | 3 |
+| V21 | 10 | 6 | +0,05 | +0,01 | 0 |
+| V22 | 19 | 9 | -3,62 | -0,38 | 0 |
+| V23 | 28 | 7 | -5,94 | -0,42 | 4 |
+| V24 | 48 | 7 | -5,62 | -0,23 | 6 |
+
+- V25 ve V26'da kapanmış işlem yok.
+- Dikkat çeken:
+  - Sakin nöbet: kayıp önceki nöbetin (-8,73) çok altında. `sinyal_bozuldu` geriledi: 10 işlem / -1,36 USDT (önceki nöbette 42 / -5,88).
+  - Çıkışlar: basabas 17 / -0,60; ilerleme_yok 12 / -2,74 (nöbetin en büyük kayıp kalemi); sikilasan_iz 7 / -0,89; iz_suren_%1 6 / +4,92 (bunun +4,28'i boşluktan etkilenen V07 JST, %+8,57).
+  - En büyük kayıplar: MON `sikilasan_iz` V05, V11, V15, V16'da aynı işlem, her biri -0,77 USDT (%-1,54). En iyi boşluksuzlar: V24 WIF +1,82 (%+3,64), V23 STRK +1,15 (%+2,30).
+  - V19 ile V20 yine birebir aynı 3 işlemi yaptı (pratikte tek deneme; Deflated Sharpe'ta dikkate alınmalı). V05/V11/V15/V16 de MON'da aynı işlemi paylaştı.
+  - 30+ boşluksuz işlemi olan 10 varyantın (V05, V07, V08, V11, V15, V16, V18, V19, V20, V24) hepsi negatif; en iyileri V08 ve V24 %-0,23. Pozitif ortalama eşiği geçilmedi.
+  - Bildirim eşiklerinin hiçbiri tetiklenmedi: veri akıyor, nöbet sonucu -0,67 USDT, pozitif varyant yok.
+- Nöbet hiçbir şeyi değiştirmedi; data/canli/ altına trades, gaps, state ve heartbeat dosyaları kopyalandı.

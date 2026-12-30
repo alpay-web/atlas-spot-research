@@ -11,7 +11,7 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 - Her çalıştırma sonunda `lab/GUNLUK.md`'ye 3-5 satır.
 
 ## Kuyruk (öncelik sırasıyla)
-- [ ] K8 Teori + ampirik: P1'in her sinyali için 1 paragraf mekanizma, literatür kanıtı ve beklenen işaret (docs/arastirma/p1_teori.md); veri gelmeden, sonuca bakmadan yazılır.
+- [x] K8 (2026-12-30, 770a85c) Teori + ampirik: P1'in her sinyali için 1 paragraf mekanizma, literatür kanıtı ve beklenen işaret (docs/arastirma/p1_teori.md); veri gelmeden, sonuca bakmadan yazılır.
 - [ ] K9 KT1'in BTC kapısı dipten dönüşü tanımı gereği kaçırıyor: kapının teorik bedelini yaz; gerekirse kapısız eş varyantı DENEMELER.md'ye ÖNERİ olarak ekle (canlıya ana sohbet alır).
 - [x] K0 (2026-12-29) Yarım işler: popülasyon motoru ve cok_gun.py `taslak/yarim-isler` dalında arşiv; 12-15 analizi yerine docs/denetim/2026-12-29_yeniden_degerlendirme.md.
 - [x] K1 (2026-12-16, 12d87ad) Entegrasyon ajanının çıktısını incele (regresyon testi: V01–V24 aynı işlemler), `pytest`/`ruff` temiz → commit. Durum `dağıtıma hazır` olursa aşağıya yaz.
@@ -21,6 +21,7 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 - [x] K5 (2026-12-29 yeniden değerlendirme raporunda) Canlı fırsat analizi 12-15 raporu → bulguları GUNLUK'a; yeni hipotezler yalnız yeni varyant olarak.
 - [ ] K6 Alternatif veri vetoları (T1 takvim, K1 genişlik — anahtarsız, yeni host gerektirmeyenler önce).
 - [ ] K7 Haftalık (pazartesi): `python -m lab.paralel kesit.jsonl` (canli-veri dalı) + basit aile + V25/V26 raporu; 28 günden önce yalnız veri kalitesi.
+- [ ] K10 Veri kalitesi (K8'den): `canli-veri` gelince ilk kesit.jsonl görüntülerinde 00:10 UTC'deki `change`/`volume` gün açılışından mı 24 saatten mi, `Perf.W` penceresi ne, evrende WBTC/WBETH/BNSOL gibi kopyalar var mı — yalnız alan değerlerine bakılır, IC'ye/sonuca bakılmaz. Bulgu docs/arastirma/p1_teori.md'nin altına eklenir.
 
 ## Dağıtım (Oracle sunucusu atlas-lab; eskiden Mac)
 Ana sohbet `uretim` dalını ilerletir; sunucu 10 dk içinde çeker, heartbeat gelmezse eski sürüme döner. Koordinatör `uretim`e yazmaz.

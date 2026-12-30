@@ -157,3 +157,9 @@ sepet farkı +%0,09, gidiş-dönüş maliyeti ~%0,28). P1 ufukları bu bakışta
 |0,8|, BTC 1 sn > 2 bp öncülüğü, rastgele. Ufuk: 0,1 / 1 / 10 / 60 sn. Gecikme: 0 / 10 / 100 / 250 / 1000 ms.
 **Karar kuralı (7 gün sonra):** Bir ufukta kahin için maliyeti aşan oran < %5 ise o ufuk kalıcı olarak kapanır. Bir sinyalin 250 ms gecikmeli brüt kazancı
 20 bp + spread'i aşarsa (günler arası t >= 3) ayrı varyant olarak kaydedilir. Aşmazsa milisaniye konusu kapanır.
+
+## 2026-12-30 01:55 UTC — M1 sürüm 2 (ölçüm hatası düzeltmesi)
+Sürüm 1 fiyatı da 100 ms'de bir örnekliyordu; 100 ms ufku ve 10/100 ms gecikme sonuçları bu yüzden yapay olarak sıfırdı ve GEÇERSİZ sayılır.
+1 sn ve üstü ufuklar etkilenmedi. Sürüm 2 her fiyat değişimini saklar ("surum": 2). Karar kuralı aynı; 7 gün sürüm 2'den başlar.
+Sürüm 1'in geçerli kısmı (5 x 10 dk): defter dengesi brüt 1 sn'de %0,004, 10 sn'de %0,011, 60 sn'de %0,012; maliyet en az %0,20.
+Yön hep bilinse bile 60 sn'de 225 pencerenin hiçbiri maliyeti aşmadı.
