@@ -5,3 +5,4 @@
 {"sembol": "BINANCE:BNBUSDT", "ufuk": "4s", "giris_ts": 1798618169430, "cikis_ts": 1798632599654, "brut": 0.003260869565217428, "net": 0.0012553510869566242, "gec": false}
 {"sembol": "BINANCE:ZECUSDT", "ufuk": "4s", "giris_ts": 1798618989438, "cikis_ts": 1798633399662, "brut": -0.007773925832545436, "net": -0.009967071856287424, "gec": false}
 {"sembol": "BINANCE:VIRTUALUSDT", "ufuk": "1s", "giris_ts": 1798644729807, "cikis_ts": 1798648339843, "brut": -0.009064422143088446, "net": -0.012976688126819624, "gec": false}
+{"sembol": "BINANCE:VIRTUALUSDT", "ufuk": "4s", "giris_ts": 1798644729807, "cikis_ts": 1798659139948, "brut": -0.04435092262868234, "net": -0.04687837204788081, "gec": false}
