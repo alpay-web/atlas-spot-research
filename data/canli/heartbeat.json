@@ -1,101 +1,92 @@
 {
- "ts": 1798583728397,
- "time_utc": "2026-12-29 22:35:28",
+ "ts": 1798590941774,
+ "time_utc": "2026-12-30 00:35:41",
  "symbols": 93,
  "open": {
   "V01": [
    "BINANCE:TRXUSDT",
-   "BINANCE:WIFUSDT"
+   "BINANCE:NEARUSDT"
   ],
   "V02": [
-   "BINANCE:WIFUSDT"
+   "BINANCE:WIFUSDT",
+   "BINANCE:NEARUSDT"
   ],
-  "V04": [
-   "BINANCE:WIFUSDT"
+  "V03": [
+   "BINANCE:NEARUSDT"
   ],
   "V05": [
-   "BINANCE:LUNCUSDT",
-   "BINANCE:NEARUSDT",
-   "BINANCE:MONUSDT"
+   "BINANCE:ZECUSDT",
+   "BINANCE:NIGHTUSDT"
   ],
   "V06": [
-   "BINANCE:WIFUSDT"
+   "BINANCE:TAOUSDT"
   ],
   "V07": [
-   "BINANCE:JSTUSDT",
    "BINANCE:TRXUSDT",
-   "BINANCE:SUNUSDT"
+   "BINANCE:SUNUSDT",
+   "BINANCE:ZECUSDT"
   ],
   "V08": [
    "BINANCE:NEARUSDT",
-   "BINANCE:ETHUSDT"
+   "BINANCE:HBARUSDT"
   ],
   "V09": [
    "BINANCE:SUNUSDT",
-   "BINANCE:LTCUSDT",
-   "BINANCE:AVAXUSDT"
-  ],
-  "V10": [
-   "BINANCE:WIFUSDT"
+   "BINANCE:AVAXUSDT",
+   "BINANCE:KITEUSDT"
   ],
   "V11": [
-   "BINANCE:LUNCUSDT",
-   "BINANCE:NEARUSDT",
-   "BINANCE:MONUSDT"
+   "BINANCE:ZECUSDT",
+   "BINANCE:NIGHTUSDT"
   ],
   "V12": [
-   "BINANCE:WIFUSDT"
+   "BINANCE:TAOUSDT"
   ],
   "V13": [
    "BINANCE:TRXUSDT",
-   "BINANCE:WIFUSDT"
-  ],
-  "V14": [
-   "BINANCE:WIFUSDT"
+   "BINANCE:NEARUSDT"
   ],
   "V15": [
-   "BINANCE:NEARUSDT",
-   "BINANCE:MONUSDT",
-   "BINANCE:ZECUSDT"
+   "BINANCE:NIGHTUSDT"
   ],
   "V16": [
-   "BINANCE:NEARUSDT",
-   "BINANCE:MONUSDT",
-   "BINANCE:ZECUSDT"
+   "BINANCE:NIGHTUSDT"
   ],
   "V17": [
    "BINANCE:BTTCUSDT",
-   "BINANCE:PENDLEUSDT",
-   "BINANCE:SHIBUSDT"
+   "BINANCE:SHIBUSDT",
+   "BINANCE:HBARUSDT"
   ],
   "V18": [
-   "BINANCE:NEARUSDT"
+   "BINANCE:NEARUSDT",
+   "BINANCE:HBARUSDT"
   ],
   "V19": [
-   "BINANCE:JSTUSDT"
+   "BINANCE:JSTUSDT",
+   "BINANCE:BIANRENSHENGUSDT"
   ],
   "V20": [
-   "BINANCE:JSTUSDT"
+   "BINANCE:JSTUSDT",
+   "BINANCE:BIANRENSHENGUSDT"
+  ],
+  "V22": [
+   "BINANCE:TRXUSDT"
   ],
   "V23": [
-   "BINANCE:JSTUSDT",
-   "BINANCE:DASHUSDT",
-   "BINANCE:STRKUSDT"
+   "BINANCE:JSTUSDT"
   ],
   "V24": [
-   "BINANCE:WIFUSDT",
-   "BINANCE:NEARUSDT",
-   "BINANCE:ZECUSDT"
+   "BINANCE:NIGHTUSDT"
   ]
  },
  "dongu": {
-  "son_ms": 24.6,
+  "son_ms": 26.3,
   "medyan_ms": 25.8,
-  "p95_ms": 30.2,
-  "max_ms": 99.2,
+  "p95_ms": 28.8,
+  "max_ms": 37.0,
   "n": 360
  },
- "ag_ms": 730.9,
+ "ag_ms": 541.1,
  "varyant": 26,
  "devre_disi": {},
  "bilesen_hata": [],
