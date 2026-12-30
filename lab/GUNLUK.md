@@ -993,3 +993,10 @@
   - 30+ boşluksuz işlemi olan 10 varyantın (V05, V07, V08, V11, V15, V16, V18, V19, V20, V24) hepsi negatif; en iyileri V08 ve V24 %-0,23. Pozitif ortalama eşiği geçilmedi.
   - Bildirim eşiklerinin hiçbiri tetiklenmedi: veri akıyor, nöbet sonucu -0,67 USDT, pozitif varyant yok.
 - Nöbet hiçbir şeyi değiştirmedi; data/canli/ altına trades, gaps, state ve heartbeat dosyaları kopyalandı.
+
+## 2026-12-30 04:55 (İstanbul) — sunucu doğrulandı, Mac laboratuvarı durduruldu
+- atlas-lab: 4,5 saattir hatasız; TradingView ve Binance açık verisi (HTTP 200) erişilebilir; veri akış gecikmesi ortanca ~137 ms; döngü 17 ms; bellek 263/952 MB.
+- canli-veri dalı geliyor. Eşitleme 21:07-01:07 arası SSH ayarı yüzünden gidememişti (çalıştırmalar yerelde kayıtlıydı, kayıp yok).
+- Mac lab'ı control/STOP ile durdu (01:49 UTC). Mac'teki eski nöbet görevi artık gereksiz; heartbeat eskimesi NORMAL, lab'ı yeniden başlatma.
+- V01-V24 sunucuda 21:23 UTC'den beri emekli; önceki yarım saatten kalan açık kağıt pozisyonlar donuk, rapora alınmaz.
+- P1 ilk günlük kesit 00:10 UTC'de zamanında alındı (93 parite). M1 sürüm 2 dağıtıldı; ilk sürüm 2 verisi bir sonraki :25'te.
