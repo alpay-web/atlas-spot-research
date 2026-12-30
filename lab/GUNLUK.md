@@ -941,3 +941,10 @@
   - 30+ boşluksuz işlemi olan 10 varyantın (V05, V07, V08, V11, V15, V16, V18, V19, V20, V24) hepsi negatif; en iyisi V08 %-0,23. Pozitif ortalama eşiği geçilmedi.
   - Bildirim eşiklerinin hiçbiri tetiklenmedi: veri akıyor, nöbet sonucu -8,73 USDT (-10 USDT kayıp eşiğine ulaşmadı), pozitif varyant yok.
 - Nöbet hiçbir şeyi değiştirmedi; data/canli/ altına trades, gaps, state ve heartbeat dosyaları kopyalandı.
+
+## 2026-12-30 03:27 (İstanbul) bulut nöbeti
+- `canli-veri` dalı **hâlâ yok** (git ls-remote ve GitHub API: yalnız main, uretim, taslak/yarim-isler). İlk beklenen eşitleme 21:07 UTC idi, şimdi 00:27 UTC → **~3 sa 20 dk gecikme, 3 saat eşiği aşıldı → sahibe bildirim gönderildi.**
+- Heartbeat, işlem, boşluk, hata ve basit aile dosyaları sunucudan okunamadı → sunucu lab'ı için özet ve yeni işlem sayısı yok. Mac lab'ının son özeti 01:35 nöbetinde (22:35 UTC; 1.174 işlem, -86,87 USDT).
+- `uretim` dalının son commit'i 21:17 UTC (00:17 İstanbul); o zamandan beri sunucu tarafında görünür ilerleme yok. esitle.sh doğru dala (`canli-veri`, orphan) push etmeye çalışıyor; dal oluşmadığına göre push başarısız ya da esitle birimi hiç çalışmıyor.
+- Olası neden [doğrulanmadı]: deploy key eklenmemiş/yazma izni yok (sunucu/README.md adım 6) ya da atlas-esitle zamanlayıcısı etkin değil. Teşhis: Oracle konsolu → Console history'de `ATLAS_TESHIS` satırları (`BIRIM esitle`, `LOG esitle`). Bulut ortamından deploy key listesi okunamıyor (vekil 403).
+- Nöbet hiçbir şeyi değiştirmedi.
