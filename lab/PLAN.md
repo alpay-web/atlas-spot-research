@@ -12,7 +12,7 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 
 ## Kuyruk (öncelik sırasıyla)
 - [x] K8 (2026-12-30, 770a85c) Teori + ampirik: P1'in her sinyali için 1 paragraf mekanizma, literatür kanıtı ve beklenen işaret (docs/arastirma/p1_teori.md); veri gelmeden, sonuca bakmadan yazılır.
-- [x] K9 (2026-12-30, KOMIT) KT1'in BTC kapısı dipten dönüşü tanımı gereği kaçırıyor: kapının teorik bedelini yaz; gerekirse kapısız eş varyantı DENEMELER.md'ye ÖNERİ olarak ekle (canlıya ana sohbet alır). → docs/arastirma/kt1_kapi_teori.md; ÖNERİ V35 KT1-A + V36 KT1-A-R DENEMELER.md'de, canlıya alınmayı bekliyor.
+- [x] K9 (2026-12-30, 65faa03) KT1'in BTC kapısı dipten dönüşü tanımı gereği kaçırıyor: kapının teorik bedelini yaz; gerekirse kapısız eş varyantı DENEMELER.md'ye ÖNERİ olarak ekle (canlıya ana sohbet alır). → docs/arastirma/kt1_kapi_teori.md; ÖNERİ V35 KT1-A + V36 KT1-A-R DENEMELER.md'de, canlıya alınmayı bekliyor.
 - [x] K0 (2026-12-29) Yarım işler: popülasyon motoru ve cok_gun.py `taslak/yarim-isler` dalında arşiv; 12-15 analizi yerine docs/denetim/2026-12-29_yeniden_degerlendirme.md.
 - [x] K1 (2026-12-16, 12d87ad) Entegrasyon ajanının çıktısını incele (regresyon testi: V01–V24 aynı işlemler), `pytest`/`ruff` temiz → commit. Durum `dağıtıma hazır` olursa aşağıya yaz.
 - [x] K2 (2026-12-16) Kırmızı takım + kripto konseyi → lab/KARARLAR.md. Eski: Kırmızı takım raporu (`docs/arastirma/kirmizi_takim_2026-12-15.md`) → savunucu ajan karşı görüş yazsın (`docs/arastirma/savunma_2026-12-15.md`) → ana kararlar `lab/KARARLAR.md`'ye.

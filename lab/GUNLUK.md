@@ -1028,6 +1028,7 @@
 - Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI (15 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 250,89 USDT (%+0,36), E1-R 251,27 (%+0,51), E2/E2-K 100,19 (%+0,19).
 - basit_kt5.jsonl ilk kaydı geldi: ARB, 1 saat ufuk, brüt %-0,32, net %-0,73 (tek kayıt; yorum yok). kesit.jsonl 3 kayıt, M1 sürüm 2 kayıtları sürüyor (son 05:25 UTC, veri gecikmesi ortanca ~144 ms).
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
 ## 2026-12-30 09:35 (İstanbul) koordinatör — K9 KT1 kapısının teorik bedeli
 - docs/arastirma/kt1_kapi_teori.md yazıldı. Hesaplar yalnız sentetik rastgele yürüyüşten (lab/analiz/kapi_teori.py + test); geçmiş veriye ve sonuçlara bakılmadı.
 - Tanım gereği: kapı açıldığında BTC dipten tam P(t−30)/P(dip) kadar yükselmiş olur. ≥ 14 gün süren kapanışlardan sonra bu medyan ~%15. Sert V'de 30 günlük düşüşün neredeyse tamamı kaçırılır.
