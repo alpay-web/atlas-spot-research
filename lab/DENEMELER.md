@@ -163,3 +163,25 @@ Sürüm 1 fiyatı da 100 ms'de bir örnekliyordu; 100 ms ufku ve 10/100 ms gecik
 1 sn ve üstü ufuklar etkilenmedi. Sürüm 2 her fiyat değişimini saklar ("surum": 2). Karar kuralı aynı; 7 gün sürüm 2'den başlar.
 Sürüm 1'in geçerli kısmı (5 x 10 dk): defter dengesi brüt 1 sn'de %0,004, 10 sn'de %0,011, 60 sn'de %0,012; maliyet en az %0,20.
 Yön hep bilinse bile 60 sn'de 225 pencerenin hiçbiri maliyeti aşmadı.
+
+## 2026-12-30 06:35 UTC — ÖNERİ (henüz canlı DEĞİL): V35 KT1-A kapısız eş, V36 KT1-A-R (PLAN K9)
+Durum: **ÖNERİ.** Canlıya ana sohbet alır. Canlıya alındığı an bu başlığa "canlı: <commit>, <tarih>" yazılır; deneme sayısı o an artar.
+Gerekçe: docs/arastirma/kt1_kapi_teori.md. Mevcut tasarımda KT1-R de kapılı; bu yüzden kapının değeri hiç ölçülmüyor.
+Kapı kapalıyken (rastgele yürüyüşte günlerin ~%50'si) KT1 ve KT1-R ikisi de boş ve veri üretmiyor. Ölçüt (2) kapı sayesinde
+becerisiz de %27–35 olasılıkla geçilir. Öneri sonuç verisine bakmadan yazıldı. Bilinen tek canlı bilgi: 30 Aralık 00:10 UTC'de kapı kapalıydı.
+
+| Varyant | Kural | Kontrol / kıyas |
+|---|---|---|
+| V35 KT1-A | V27 KT1'in aynısı, **BTC kapısı yok** (`kt1_karar(..., kapi=None)`): 30 g getirisi > 0 olanlardan ilk 5; ≥ 7 g tut; sonra aday + ilk 10 ise kal; -%20 felaket; 5 dilim × 50 = 250 USDT | KT1 (eşli fark = kapının değeri), KT1-A-R |
+| V36 KT1-A-R | V28 mekanizması, KT1-A'nın pozisyon sayısıyla; rastgele üretici `f"{tohum}:{g}:KT1-A-R"` (mevcut akışları bozmaz) | kontrol |
+
+Önceden ilan edilen değerlendirme:
+(1) KT1 − KT1-A günlük eşli fark ve %90 GA. Bu fark kapının değeridir. Kapı açık ve kapalı günler için ayrı ayrı raporlanır.
+Teorik beklenti: rastgele yürüyüşte ortalama 0 ve işareti dönemdeki BTC eğilimini izler. "Kapı değer katıyor" denebilmesi için
+≥ 3 dönemde fark > 0 olmalı ve fark tek bir rejimden gelmemeli.
+(2) KT1-A − KT1-A-R, V27/V28 ölçütü (1) ile aynı. Kapalı kapı günleri alt kümesi = düşen piyasada momentum. Bu alt kümede ≈ 0 ya da < 0 beklenir.
+(3) En büyük düşüş karşılaştırması aynı maruziyetteki eşle yapılır (KT1-A ile KT1-A-R). ALTUT-SEPET yalnız bilgi içindir.
+(4) Kabul ölçütü (3 dönem, DSR > 0,95) aynen.
+Uygulama notu (ana sohbet için): `DEFTERLER`'e "KT1-A": 5 ve "KT1-A-R": 5 eklenir. `_karar` içinde
+`rapor["KT1-A"] = self._kt_cifti("KT1-A", ts, g, snaps, ters=False, kapi=None)` çağrılır. Durum yükleme, eski state'te bulunmayan defterleri boş başlatmalı.
+V27–V34'ün kodu ve rastgele akışları değişmez. Deneme sayısı canlıya alınınca 67 → 69.
