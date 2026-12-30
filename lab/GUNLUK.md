@@ -1100,3 +1100,10 @@
 - T1'in günlük ailede etkisi tanım gereği yok: 00:10 UTC hiçbir CPI/FOMC/funding penceresine düşmüyor (2027'nin her günü için test edildi). V25'te gücü yok: girişlerin ~%2–5'i vetolanır. Bu yüzden T1 varyantı açılmadı.
 - K1'in sıklığı teoride günde 0,3–3,5 bölüm, işareti belirsiz (kaskad mı, KT3 geri dönüşü mü). Strateji yerine K1-O/T1-O gölge ölçümü ÖNERİ olarak yazıldı (DENEMELER 23:45 UTC, çalışınca sınama 75 → 78).
 - Kod: lab/veto.py + test, lab/takvim/makro.json (FOMC 2027 ve CPI tarihleri resmi sayfalardan). Canlı döngü değişmedi. PLAN'da "dağıtıma hazır" satırı var: sunucuda haftalık `python3 -m lab.veto /var/lib/atlas/canli` çalıştırılacak.
+
+## 2026-12-31 01:30 (İstanbul) koordinatör — K10 veri kalitesi
+- K7 haftalık (pazartesi) olduğu için atlandı; K10 yapıldı. Yalnız alan değerlerine bakıldı, IC ve getiri hesaplanmadı. Alanlar data.binance.vision günlük mumlarıyla bir kerelik karşılaştırıldı (BTC/ETH/SOL/JASMY).
+- Doğrulandı: `change` ve `volume` gün açılışından ölçülüyor; 00:10'da ters_1g = −(son ~10 dk getirisi), hacim_artisi = ilk ~10 dk hacmi. Perf.W = 7 gün + kısmi gün, Perf.1M = 30 gün, Perf.3M = 90 gün (adlarına uygun).
+- ATR, RSI, SMA ve 10g ortalama hacim bugünkü yarım mumu içeriyor. 00:10'da ATR ~%7 düşük; E2 ağırlığı buna göre biraz yüksek (not, kod değişmedi).
+- Yeni bulgu: 30 Ara 00:10'da JASMY TV'de hâlâ önceki günün mumundaydı (1/93). Böyle bir parite hacim_artisi'nde kendiliğinden 1. sıraya çıkıyor. 28. gün raporu için eşiksiz bir duyarlılık satırı önerildi (p1_teori.md Ek). Evrende sarılı/staking token veya sabit coin yok.
+- Kod değişmedi; dağıtım gerekmez.

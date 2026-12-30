@@ -210,3 +210,50 @@ açılmamasını destekler. Tek dönem karar vermez; KARARLAR 6 (≥3 dönem) ge
 - "Bellekten" işaretli kaynaklar (Jegadeesh ve Titman 1993, McLean ve Pontiff 2016, Daniel ve Moskowitz 2016, Frazzini ve Pedersen 2014,
   Ang ve diğ. 2006, Amihud 2002, Gervais ve diğ. 2001, Barroso ve Santa-Clara 2015, Detzel ve diğ. 2021, Dobrynskaya) bu çalıştırmada
   açılıp okunmadı.
+
+## Ek — K10 veri kalitesi bulguları (2026-12-31, koordinatör; yukarıdaki metin değiştirilmedi)
+**Yöntem.** Yalnız alan değerleri. Sinyal sırası, IC, sepet getirisi ve ileri getiri hesaplanmadı, bakılmadı.
+- Kaynak: `canli-veri` dalındaki ilk 7 `kesit.jsonl` görüntüsü (29 Ara 21:23 UTC ilk açılış, sonra 30 Ara 00:10, 04:10 … 20:10).
+- Her alan için ima edilen referans hesaplandı: `close / (1 + alan/100)`.
+- Bu referans BTC, ETH, SOL ve JASMY'de Binance'in herkese açık günlük mum arşiviyle karşılaştırıldı (data.binance.vision, 1d, Eylül–29 Aralık 2026).
+  Bu, bir kerelik keşiftir (kural 2; KESIF_1 ile aynı kaynak). Hiçbir parametre buradan seçilmedi.
+
+| Alan | Bulgu (00:10 UTC görüntüsünde anlamı) | Kanıt |
+|---|---|---|
+| `change` | **Gün açılışından** (önceki günlük kapanıştan) beri değişim. 00:10'da **son ~10 dakikanın getirisi**. | Referans 30 Ara'nın 6 görüntüsünde sabit, 29 Ara kapanışına tam eşit (BTC 48.074,98). Evren medyanı \|change\|: 00:10'da %0,27, 12:10'da %2,67. |
+| `volume` | Gün açılışından beri **baz birim** hacmi; 00:10'da ilk ~10 dakika. | 92/93 paritede gün içinde tekdüze artıyor. Hacim / 10g ort. medyanı 00:10'da 0,004, 20:10'da 1,02. 29 Ara 21:23'teki BTC hacmi, o günün tam baz hacminin %89'u (21,4/24 saat ≈ %89). |
+| `average_volume_10d_calc` | Bugünkü **yarım mum dahil** son 10 günlük mumun ortalaması (9 tam gün + bugün). 00:10'da tam 10 günlük ortalamanın ~%90'ı. | BTC/ETH/SOL'de "bugün dahil" hesap TV ile %0,01 içinde eşleşiyor. "Dünden geriye 10 gün" hesabı %7–9 sapıyor. |
+| `Perf.W` | `close` / **8 günlük mum önceki kapanış** − 1. Yani 7 tam gün + bugünkü kısmi gün. 00:10'da ≈ 7 gün + 10 dk. Adı (mom_7g) doğru. | 30 Ara'da referans 22 Ara kapanışı, 29 Ara'da 21 Ara kapanışı (BTC 48.033,77 ve 45.047,52, tam eşleşme). Gün içinde sabit. |
+| `Perf.1M` | 31 günlük mum önceki kapanış: 30 tam gün + kısmi gün. Takvim ayı değil. | 30 Ara → 29 Kas, 29 Ara → 28 Kas kapanışı (3 paritede tam eşleşme). lab/basit/basit.py:33'teki "[doğrulanmadı]" notu böylece çözülür (kod değişmedi). |
+| `Perf.3M` | 91 günlük mum önceki kapanış: 90 tam gün + kısmi gün. | 30 Ara → 30 Eyl, 29 Ara → 29 Eyl kapanışı. |
+| `SMA20`, `SMA50` | Bugünkü yarım mumun `close`'u dahil. | "Bugün dahil" hesap %0,01 içinde eşleşiyor. |
+| `ATR`, `RSI` | Bugünkü yarım mum dahil (Wilder). 00:10'da bugünkü gerçek aralık çok küçük olduğu için ATR, dünkü değerin ≈ 13/14'ü (**~%7 düşük**). | BTC ATR: TV 2.344,09; dün sonu 2.514,79; "bugün dahil" 2.344,09. RSI aynı biçimde eşleşiyor. |
+
+**Sonuçlar (kayıtlar değişmez, kural 4):**
+1. Teorideki tahmin doğrulandı: `ters_1g`, 00:10'da **−(son ~10 dakikanın getirisi)**. `hacim_artisi` ise **ilk ~10 dakikanın hacmi / (≈0,9 × 10 günlük ortalama)**.
+   28. gün raporunda bu iki sinyal adlarıyla ("1 günlük dönüş", "hacim artışı") yorumlanmaz.
+2. Momentum alanları adlarına uygun. `Perf.W` 7 gün + 10 dk, `Perf.1M` 30 gün + 10 dk, `Perf.3M` 90 gün + 10 dk.
+3. `dusuk_oynaklik` her paritede yaklaşık aynı oranda (~1/14) küçülür. Sıralama büyük ölçüde korunur. İlk 10 dakikada sert hareket eden parite biraz daha oynak görünür.
+   Aynı etki E2 oynaklık hedefinde de var (lab/basit/basit.py, ATR 00:10'da): ağırlık, adının söylediğinden ~%7 yüksek olabilir (üst sınır 1). Not olarak düşülür. Değişiklik ancak yeni varyantla yapılır.
+4. **Gün devri gecikmesi (yeni bulgu).** 30 Ara 00:10'da 93 paritenin 1'i (JASMY) TV'de hâlâ **önceki günün mumundaydı**.
+   - `close` 29 Ara kapanışıydı (0,00255).
+   - `change` 29 Ara'nın tam günlük değişimiydi (%−3,77).
+   - `volume` 29 Ara'nın tam günlük hacmiydi (75,2 milyon). Hacim / 10g ort. oranı 1,10 idi; evren medyanı 0,004.
+   - 04:10'da normale döndü.
+   - Böyle bir parite, `hacim_artisi` sıralamasında **kendiliğinden 1. sıraya** çıkar. `ters_1g`'de de yalnız o parite gerçek 1 günlük değişimle sıralanır.
+   - Tek bir 00:10 görüntüsünde görüldü. Sıklığı henüz bilinmiyor.
+5. **Kopya yok.** Evrende WBTC, WBETH, BNSOL, başka sarılı/staking token veya sabit coin yok.
+   - Hiçbir parite BTC/ETH/BNB/SOL/TRX'in `Perf.W`/`1M`/`3M` değerlerini 1,5 puan içinde izlemiyor.
+   - Ancak en düşük ATR/fiyat oranlı ilk 4 paritenin hepsi TRON ailesinden (SUN %1,30, TRX %1,39, JST %3,22, BTTC %4,04). Bu yüzden `dusuk_oynaklik` sepetinin etkin çeşitliliği yine 10'dan az olabilir.
+6. **Eksik alan:** MON ve PREDICT'te `SMA50` yok (yeni listeleme). Bu iki parite trend_50g ve bilesik sinyallerine girmiyor; o sinyallerde evren 91.
+7. **Kotasyon:** 651 parite-görüntüsünün 3'ünde bid > ask (INJ 04:10; BTC ve ETH 16:10). Bid ve ask ayrı anlarda güncelleniyor.
+   - `close`, görüntülerin %29–51'inde [bid, ask] aralığının dışında.
+   - Medyan aralık %0,07.
+   - B2 temkinli dolum (alışta ask, satışta bid) çapraz kotasyonda tek bir işlemde maliyeti eksik sayabilir. Etkisi küçük.
+8. **Likidite kuyruğu:** en ince 4 parite (SUN, GNO, DCR, JASMY) günde ≤ 0,17 milyon USDT işlem görüyor. 10 paritelik sepetlerin kâğıt dolumu bunlarda gerçekçi değil (KARARLAR "kâra yaklaştırıyor mu" sorusu).
+
+**Öneri (ana sohbet; P1 kaydını değiştirmez, sınama eklemez):** 4. maddedeki gün devri sorunu için 28. gün raporuna bir **duyarlılık satırı** eklensin. Kural, sonuçtan önce burada yazılıyor:
+- Bir parite o gün için "gün devri yok" sayılır, eğer 00:10 görüntüsündeki `volume`, aynı paritenin bir önceki görüntüsündeki `volume`'dan büyük veya ona eşitse. Yeni gün mumunda hacim sıfırdan başlar; bu tanımda eşik yoktur.
+- O gün o parite `hacim_artisi` ve `ters_1g` sıralamalarından çıkarılır.
+- Karar yine kayıtlı (filtresiz) tanımla verilir. Filtreli hâl yalnız bilgi amaçlı ayrı bir satırdır.
+- Sıklık her 00:10'da sayılıp GUNLUK'a yazılabilir.
