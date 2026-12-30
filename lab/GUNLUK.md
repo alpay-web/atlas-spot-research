@@ -1107,3 +1107,11 @@
 - ATR, RSI, SMA ve 10g ortalama hacim bugünkü yarım mumu içeriyor. 00:10'da ATR ~%7 düşük; E2 ağırlığı buna göre biraz yüksek (not, kod değişmedi).
 - Yeni bulgu: 30 Ara 00:10'da JASMY TV'de hâlâ önceki günün mumundaydı (1/93). Böyle bir parite hacim_artisi'nde kendiliğinden 1. sıraya çıkıyor. 28. gün raporu için eşiksiz bir duyarlılık satırı önerildi (p1_teori.md Ek). Evrende sarılı/staking token veya sabit coin yok.
 - Kod değişmedi; dağıtım gerekmez.
+
+## 2026-12-31 01:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 22:07 UTC (~20 dk önce), heartbeat 22:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,8 ms / p95 22,8 ms, ağ 0,25 sn. Eşitleme 21:07 ve 22:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (00:10 UTC 30 Ara günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+0,36, E1-R %+0,51, E2/E2-K %+0,19. Sonraki günlük karar (V35/V36 ilk karar dahil) 31 Ara 00:10 UTC.
+- basit_kt5 8 kayıt (yeni yok). Y1 19 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+0,62 ve %-0,06, düşen 10 %-0,82 ve %-1,14, evren %+0,27 ve %-0,22; 4 saat — yükselen 10 %-1,17 ve %-4,97, düşen 10 %-1,80 ve %-2,60, evren %-1,31 ve %-1,36 (yorum yok). kesit 7 kayıt (1 yeni), M1 sürüm 2 sürüyor (son 21:25 UTC, veri gecikmesi ortanca ~140 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
