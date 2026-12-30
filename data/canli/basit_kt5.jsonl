@@ -2,3 +2,5 @@
 {"sembol": "BINANCE:ARBUSDT", "ufuk": "4s", "giris_ts": 1798601389309, "cikis_ts": 1798615879409, "brut": 0.00845665961945019, "net": 0.0053779873284054425, "gec": false}
 {"sembol": "BINANCE:BNBUSDT", "ufuk": "1s", "giris_ts": 1798618169430, "cikis_ts": 1798621809464, "brut": 0.0017391304347826875, "net": -0.0006972595652173785, "gec": false}
 {"sembol": "BINANCE:ZECUSDT", "ufuk": "1s", "giris_ts": 1798618989438, "cikis_ts": 1798622599472, "brut": -0.00262632629477888, "net": -0.0056685067759219, "gec": false}
+{"sembol": "BINANCE:BNBUSDT", "ufuk": "4s", "giris_ts": 1798618169430, "cikis_ts": 1798632599654, "brut": 0.003260869565217428, "net": 0.0012553510869566242, "gec": false}
+{"sembol": "BINANCE:ZECUSDT", "ufuk": "4s", "giris_ts": 1798618989438, "cikis_ts": 1798633399662, "brut": -0.007773925832545436, "net": -0.009967071856287424, "gec": false}
