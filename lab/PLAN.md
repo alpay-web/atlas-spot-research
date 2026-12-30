@@ -20,7 +20,7 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 - [x] K4 (2026-12-29 arşivlendi, yerine P1) Popülasyon motoru (`lab/populasyon/`) incele; kırmızı takımın çoklu test eleştirisine göre kapsamı daralt/onayla.
 - [x] K5 (2026-12-29 yeniden değerlendirme raporunda) Canlı fırsat analizi 12-15 raporu → bulguları GUNLUK'a; yeni hipotezler yalnız yeni varyant olarak.
 - [ ] K6 Alternatif veri vetoları (T1 takvim, K1 genişlik — anahtarsız, yeni host gerektirmeyenler önce).
-- [ ] K7 Haftalık (pazartesi): `python -m lab.paralel kesit.jsonl` (canli-veri dalı) + basit aile + V25/V26 raporu; 28 günden önce yalnız veri kalitesi.
+- [ ] K7 Haftalık (pazartesi): `python -m lab.paralel kesit.jsonl` (canli-veri dalı) + `python -m lab.yukselen yukselen.jsonl` + basit aile + V25/V26 raporu; 28 günden önce yalnız veri kalitesi.
 - [ ] K10 Veri kalitesi (K8'den): `canli-veri` gelince ilk kesit.jsonl görüntülerinde 00:10 UTC'deki `change`/`volume` gün açılışından mı 24 saatten mi, `Perf.W` penceresi ne, evrende WBTC/WBETH/BNSOL gibi kopyalar var mı — yalnız alan değerlerine bakılır, IC'ye/sonuca bakılmaz. Bulgu docs/arastirma/p1_teori.md'nin altına eklenir.
 
 ## Dağıtım (Oracle sunucusu atlas-lab; eskiden Mac)

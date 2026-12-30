@@ -186,3 +186,14 @@ Teorik beklenti: rastgele yürüyüşte ortalama 0 ve işareti dönemdeki BTC e�
 Uygulama notu (ana sohbet için): `DEFTERLER`'e "KT1-A": 5 ve "KT1-A-R": 5 eklenir. `_karar` içinde
 `rapor["KT1-A"] = self._kt_cifti("KT1-A", ts, g, snaps, ters=False, kapi=None)` çağrılır. Durum yükleme, eski state'te bulunmayan defterleri boş başlatmalı.
 V27–V34'ün kodu ve rastgele akışları değişmez. Deneme sayısı canlıya alınınca 67 → 69.
+
+## 2026-12-30 09:55 UTC — Y1 "En çok yükselenler" ölçümü (sahip sorusu; ölçüm, varyant değil)
+**Boşluk:** Lab yalnız piyasa değerine göre 93 pariteyi izliyordu; 09:46 UTC'de Binance'te en çok yükselen 20 USDT paritesinin yalnız 5'i bu evrendeydi.
+ATLAS'ın asıl kaynağı bu liste olduğu için ayrıca ölçülmeli. V25 de yalnız 93 parite içinde çalışır; bu sınırı değişmez.
+**Teorik beklenti (veriden önce):** Büyük günlük sıçramalardan sonra kısa vadede geri çekilme ve geniş spread beklenir; 1-4 saatte net getirinin
+piyasanın altında, 24 saatte belirsiz olması beklenir. En çok düşenlerde sıçrama olabilir ama maliyeti aşması beklenmez.
+**Ölçüm:** lab/yukselen.py. Saatte bir (:20 UTC) tüm Binance USDT spot; 24 sa USD hacmi >= 1 milyon, sabit coin hariç. Gruplar: 24 saatte en çok yükselen 10
+ve en çok düşen 10. Karardan >= 60 sn sonraki fiyatla B2 dolum, %0,1/taraf. Ufuk 1, 4, 24 saat. Kıyas: aynı eşiği geçen tüm pariteler.
+**Karar kuralı:** 6 sınama; bir günün saatleri tek gözlem sayılır. 28 gün sonunda |t| >= 2,6 VE net getiri > 0 VE piyasaya fark > 0 ise kâğıt varyant olarak
+kaydedilir ve canlıda yeniden kanıtlanır. Net getiri anlamlı negatifse (t <= -2,6) "yükselenlere girme" vetosu adayı olur. Toplam sınama 69 → 75.
+**Bilinen sınır:** TradingView kotasyonu gecikmeli; hızlı hareket eden coinlerde gerçek dolum daha kötü olabilir. Delist olan parite ölçümden düşer.
