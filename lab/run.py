@@ -17,7 +17,7 @@ import os
 import sys
 import time
 
-from lab import paralel
+from lab import paralel, yukselen
 from lab import tv_recorder as tv
 from lab.altyapi.mum import yaz_saatlik
 from lab.basit.basit import BasitAile
@@ -136,6 +136,23 @@ def paralel_isle(kay, ts, tickers, out=OUT):
         append("errors.jsonl", [{"ts": ts, "err": f"paralel: {type(e).__name__}: {e}"[:300]}], out)
 
 
+def yukselen_isle(olcer, ts, out=OUT):
+    """Y1: tüm Binance USDT pariteleri, saatte iki ayrı istek. Hatası ana lab'ı etkilemez."""
+    def cek():
+        data = tv.post(tv.SCAN_CRYPTO, yukselen.SORGU)["data"]
+        return {r["s"]: dict(zip(yukselen.ALANLAR, r["d"], strict=True)) for r in data}
+    try:
+        once = olcer.son
+        append("yukselen.jsonl", olcer.gozle(ts, cek), out)
+        if olcer.son != once:
+            yol = os.path.join(out, "yukselen_durum.json")
+            with open(yol + ".tmp", "w") as f:
+                json.dump(olcer.durum(), f)
+            os.replace(yol + ".tmp", yol)
+    except Exception as e:  # noqa: BLE001
+        append("errors.jsonl", [{"ts": ts, "err": f"yukselen: {type(e).__name__}: {e}"[:300]}], out)
+
+
 def isle(lab, ts, t0, snaps, out=OUT):
     """Bir görüntüyü işler ve çıktıları dosyalara yazar."""
     r = lab.adim_isle(ts, snaps, time.gmtime(t0).tm_hour)
@@ -169,6 +186,7 @@ def main(every=10.0, hours=0.0):
     aile = basit_kur(tickers)
     onceki = paralel.oku(os.path.join(OUT, "kesit.jsonl"))
     kay = paralel.Kaydedici(onceki[-1]["dilim"] if onceki else None)
+    olcer = yukselen.Olcer(yukselen.durum_oku(os.path.join(OUT, "yukselen_durum.json")))
     end = time.time() + hours * 3600 if hours else float("inf")
     last_save = last_agir = time.time()
     while time.time() < end:
@@ -186,6 +204,7 @@ def main(every=10.0, hours=0.0):
             isle(lab, ts, t0, snaps)
             basit_isle(aile, ts, snaps)
             paralel_isle(kay, ts, tickers)
+            yukselen_isle(olcer, ts)
             with gzip.open(os.path.join(OUT, time.strftime("snap_%Y%m%d_%H.jsonl.gz", time.gmtime(t0))), "at") as f:
                 f.write(json.dumps({"ts": ts, "d": snaps}) + "\n")
             if t0 - last_save > 30:

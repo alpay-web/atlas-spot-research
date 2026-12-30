@@ -1042,3 +1042,7 @@
 - Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI (15 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 250,89 USDT (%+0,36), E1-R 251,27 (%+0,51), E2/E2-K 100,19 (%+0,19).
 - basit_kt5.jsonl 2. kayıt: ARB 4 saat ufuk, brüt %+0,85, net %+0,54 (tek giriş; yorum yok). M1 sürüm 2 sürüyor (son 07:25 UTC, veri gecikmesi ortanca ~140 ms).
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-30 13:00 (İstanbul) — V35/V36 ve Y1 canlıya gönderildi
+- V35 KT1-A (BTC kapısız) + V36 rastgele kontrol: sahip onayı; ilk karar 31 Aralık 00:10 UTC. V27-V34 eski kodla 60 günlük sentetik akışta birebir aynı.
+- Y1: tüm Binance USDT paritelerinde en çok yükselen/düşen 10, saatlik ölçüm (yukselen.jsonl, canli-veri dalında). Toplam sınama 75.

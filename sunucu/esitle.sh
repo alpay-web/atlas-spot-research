@@ -7,7 +7,7 @@ SRC="${ATLAS_VERI:-/var/lib/atlas/canli}"
 WT=/home/atlas/canli-veri
 # ~/.ssh ayarlarına bağlı kalma: anahtar ve GitHub'ın resmî sunucu anahtarı açıkça verilir
 export GIT_SSH_COMMAND="ssh -F /dev/null -i $HOME/.ssh/atlas_deploy -o IdentitiesOnly=yes -o UserKnownHostsFile=$DIR/sunucu/github_known_hosts -o StrictHostKeyChecking=yes"
-DOSYALAR="trades.jsonl gaps.jsonl state.json heartbeat.json basit_trades.jsonl basit_gunluk.jsonl basit_kt5.jsonl basit_kesinti.jsonl kesit.jsonl ms_deney.jsonl probe_binance.json guncelle.log"
+DOSYALAR="trades.jsonl gaps.jsonl state.json heartbeat.json basit_trades.jsonl basit_gunluk.jsonl basit_kt5.jsonl basit_kesinti.jsonl kesit.jsonl ms_deney.jsonl yukselen.jsonl probe_binance.json guncelle.log"
 
 if [ ! -e "$WT/.git" ]; then   # worktree'de .git bir DOSYADIR (-d ile sınanırsa ikinci çalıştırma düşer)
   git -C "$DIR" fetch -q origin canli-veri 2>/dev/null || true
