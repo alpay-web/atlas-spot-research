@@ -1094,3 +1094,9 @@
 - Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+0,36, E1-R %+0,51, E2/E2-K %+0,19. V35/V36 ilk karar 31 Ara 00:10 UTC.
 - basit_kt5 8 kayıt (1 yeni): VIRTUAL 4 saat brüt %-4,44 / net %-4,69. Y1 15 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %-0,08 ve %-1,18, düşen 10 %+0,50 ve %-1,20, evren %-0,60 ve %-0,56; 4 saat — yükselen 10 %+1,21 ve %+2,21, düşen 10 %+0,25 ve %-0,60, evren %-1,85 ve %-1,92 (yorum yok). kesit 6 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 19:25 UTC, veri gecikmesi ortanca ~134 ms).
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 02:45 (İstanbul) koordinatör — K6 T1/K1 vetoları
+- docs/arastirma/k6_vetolar.md yazıldı. Hiçbir sonuç verisine bakılmadı. §9'un önerdiği tabanlar (V18/V24) 12-29'dan beri emekli.
+- T1'in günlük ailede etkisi tanım gereği yok: 00:10 UTC hiçbir CPI/FOMC/funding penceresine düşmüyor (2027'nin her günü için test edildi). V25'te gücü yok: girişlerin ~%2–5'i vetolanır. Bu yüzden T1 varyantı açılmadı.
+- K1'in sıklığı teoride günde 0,3–3,5 bölüm, işareti belirsiz (kaskad mı, KT3 geri dönüşü mü). Strateji yerine K1-O/T1-O gölge ölçümü ÖNERİ olarak yazıldı (DENEMELER 23:45 UTC, çalışınca sınama 75 → 78).
+- Kod: lab/veto.py + test, lab/takvim/makro.json (FOMC 2027 ve CPI tarihleri resmi sayfalardan). Canlı döngü değişmedi. PLAN'da "dağıtıma hazır" satırı var: sunucuda haftalık `python3 -m lab.veto /var/lib/atlas/canli` çalıştırılacak.

@@ -197,3 +197,30 @@ ve en çok düşen 10. Karardan >= 60 sn sonraki fiyatla B2 dolum, %0,1/taraf. U
 **Karar kuralı:** 6 sınama; bir günün saatleri tek gözlem sayılır. 28 gün sonunda |t| >= 2,6 VE net getiri > 0 VE piyasaya fark > 0 ise kâğıt varyant olarak
 kaydedilir ve canlıda yeniden kanıtlanır. Net getiri anlamlı negatifse (t <= -2,6) "yükselenlere girme" vetosu adayı olur. Toplam sınama 69 → 75.
 **Bilinen sınır:** TradingView kotasyonu gecikmeli; hızlı hareket eden coinlerde gerçek dolum daha kötü olabilir. Delist olan parite ölçümden düşer.
+
+## 2026-12-30 23:45 UTC — K1-O ve T1-O gölge ölçümleri (PLAN K6; ölçüm, varyant değil)
+Durum: **ÖNERİ.** Çalıştırılabilmesi için `lab/veto.py`'nin sunucuya gitmesi gerekir. Canlı döngü değişmedi, kodu ana sohbet dağıtır.
+İlk çalıştırma anında başlığa "çalıştı: <commit>, <tarih>" yazılır ve sınama sayısı o an artar.
+Gerekçe: docs/arastirma/k6_vetolar.md.
+- §9.1 T1 günlük aileye uygulanırsa tanım gereği boş kalır: 00:10 UTC hiçbir pencereye düşmüyor.
+- V25'te T1'in gücü yok: girişlerin ~%2–5'i vetolanır.
+- K1'in sıklığı ve işareti teoride belirsiz.
+- Bu yüzden T1 ve K1 için strateji varyantı açılmadı. Kurallar alternatif_veri.md §9.1–9.2'deki gibi aynen kodlandı.
+**Teorik beklenti (veriden önce):**
+- K1 bölüm sayısı günde 0,3–3,5 arası olabilir (kalın kuyruk). 60 dk sonraki evren getirisinin işareti belirsiz: kaskad
+  sürerse tabandan düşük, zorunlu satış biterse tabandan yüksek.
+- T1 pencerelerinde 60 dk mutlak evren getirisinin pencere dışından büyük olması beklenir (oynaklık [orta]). Yön farkı beklenmez.
+**Ölçüm:** `python3 -m lab.veto <veri dizini>`.
+- Bölüm başından sonraki 60 / 240 / 1440 dk eşit ağırlıklı evren getirisi.
+- Kıyas: aynı ufukta, her UTC saatinin vetosuz ilk görüntüsü.
+- Bir UTC günü tek gözlem (gün kümeli Welch t).
+- Kesintide ölçüm yok.
+**Karar kuralı (≥ 28 gün ve ≥ 20 bölüm-günü sonra; erken bakışta yalnız bölüm sayısı raporlanır):**
+- (a) Bir ufukta t ≤ −2,6 ise, K1 "yeni giriş yok" vetosu V25 ve KT1 ailesine yeni varyant olarak önceden yazılır.
+  Eşik ve süre aynı kalır; eşli kontrol vetosuz hâlidir.
+- (b) Bir ufukta t ≥ +2,6 ve bölüm getirisi > %0,28 (gidiş-dönüş maliyeti) ise, KT3 "kaskad sonrası alım" adayı olur.
+  Bu da yeni varyant olarak, rastgele eşiyle yazılır.
+- (c) Aksi hâlde K1 kapanır ("bu evrende ve bu eşikte bilgi taşımıyor").
+- Eşik bölüm sayısına bakılarak değiştirilmez.
+- T1-O yalnız tanımlayıcıdır: pencere içi/dışı mutlak getiri oranı raporlanır. Oran ≥ 1,5 olsa bile V25'te ≥ 30 vetolanacak giriş birikmeden T1 varyantı açılmaz.
+**Sınama sayısı:** K1-O 3 ufuk = 3 sınama. T1-O getiri sınaması değil, sayılmaz. Çalıştırılınca toplam 75 → 78.
