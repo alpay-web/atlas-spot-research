@@ -1046,3 +1046,11 @@
 ## 2026-12-30 13:00 (İstanbul) — V35/V36 ve Y1 canlıya gönderildi
 - V35 KT1-A (BTC kapısız) + V36 rastgele kontrol: sahip onayı; ilk karar 31 Aralık 00:10 UTC. V27-V34 eski kodla 60 günlük sentetik akışta birebir aynı.
 - Y1: tüm Binance USDT paritelerinde en çok yükselen/düşen 10, saatlik ölçüm (yukselen.jsonl, canli-veri dalında). Toplam sınama 75.
+
+## 2026-12-30 13:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 10:07 UTC (~20 dk önce), heartbeat 10:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 16,1 ms / p95 27,5 ms, ağ 0,20 sn. Eşitleme 09:07, 09:54 (V35/V36 + Y1 dağıtımı, guncelle.log 09:53:59) ve 10:07'de geldi.
+- Hatalar: yeni hata yok (son kayıt hâlâ 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. probe_binance (09:54 UTC): ping ve bookTicker HTTP 200. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.** V25-V26'da hâlâ kapanmış işlem yok.
+- Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI (15 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 250,89 USDT (%+0,36), E1-R 251,27 (%+0,51), E2/E2-K 100,19 (%+0,19). V35/V36 ilk karar 31 Ara 00:10 UTC.
+- basit_kt5.jsonl 4 kayıt (2 yeni, 1 saat ufuk): BNB brüt %+0,17 / net %-0,07; ZEC brüt %-0,26 / net %-0,57 (yorum yok). yukselen.jsonl (Y1) henüz dalda yok; dağıtım 09:54'te, ilk ölçümün sonraki eşitlemelerde gelmesi beklenir. M1 sürüm 2 sürüyor (son 09:25 UTC, veri gecikmesi ortanca ~143 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
