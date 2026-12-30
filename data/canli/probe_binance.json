@@ -1,4 +1,4 @@
-{"zaman":"2026-12-30T01:57:30Z","sonuclar":[
-{"url":"https://api.binance.com/api/v3/ping","kod":"200","baglanti_ms":0.002732,"ilk_bayt_ms":0.272931},
-{"url":"https://api.binance.com/api/v3/ticker/bookTicker?symbol=BTCUSDT","kod":"200","baglanti_ms":0.001636,"ilk_bayt_ms":0.269241},
-{"url":"https://stream.binance.com:9443/stream","kod":"400","baglanti_ms":0.277013,"ilk_bayt_ms":0.833137}]}
+{"zaman":"2026-12-30T09:54:00Z","sonuclar":[
+{"url":"https://api.binance.com/api/v3/ping","kod":"200","baglanti_ms":0.153046,"ilk_bayt_ms":0.421430},
+{"url":"https://api.binance.com/api/v3/ticker/bookTicker?symbol=BTCUSDT","kod":"200","baglanti_ms":0.001871,"ilk_bayt_ms":0.269536},
+{"url":"https://stream.binance.com:9443/stream","kod":"400","baglanti_ms":0.266916,"ilk_bayt_ms":0.797333}]}
