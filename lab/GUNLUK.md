@@ -1170,3 +1170,7 @@
 - Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 10:06 UTC son fiyatla: KT1-A 250,16 USDT (%+0,06; STRK %+7,1, diğerleri %-3,1 ile %0 arası), KT1-A-R 250,95 (%+0,38); tek gün, yorum yok.
 - basit_kt5 15 kayıt (3 yeni): BNB 24 saat brüt %+3,24 / net %+3,03; ZEC 24 saat brüt %+9,94 / net %+9,71; SOL 4 saat brüt %-0,39 / net %-0,59. Y1 43 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %-0,15 ve %-1,43, düşen 10 %+0,03 ve %-0,39, evren %-0,15 ve %-0,39; 4 saat — yükselen 10 %-0,51 ve %-3,05, düşen 10 %-4,44 ve %-4,32, evren %-1,19 ve %-1,40 (yorum yok). kesit 10 kayıt (1 yeni, 08:10 UTC), M1 sürüm 2 sürüyor (son 09:25 UTC, veri gecikmesi ortanca ~143 ms).
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 14:00 (İstanbul) — öneriler uygulandı
+- K6 K1/T1 vetoları haftalık gölge ölçüm oldu (sınama 78). P1 raporuna 3 duyarlılık satırı eklendi. V27-V36 için aynı satırlar 28. gün raporundan önce yapılacak (PLAN K12).
+- Düzeltme: yazarken kapanıp yarım kalan snap_*.gz dosyası lab açılışını çökertebiliyordu; artık okunabilen kısmı kullanılıyor.

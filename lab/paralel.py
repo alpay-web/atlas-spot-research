@@ -134,15 +134,33 @@ def getiriler(a, b):
     return out
 
 
-def degerlendir(satirlar, tohum=20261229, rastgele=200):
+def duyarlilik_kumeleri(satirlar):
+    """Önceden ilan edilen 3 duyarlılık satırı (docs/arastirma/veri_kalitesi.md): {ad: {dilim: çıkarılacak pariteler}}."""
+    kayit = {r["dilim"]: r["d"] for r in satirlar}
+    out = {"bayat": {}, "kisa_gecmis": {}, "genis_spread": {}}
+    for d, k in kayit.items():
+        o = kayit.get(d - 1, {})
+        out["bayat"][d] = {s for s, v in k.items() if d % GUN_DILIM == 0 and v.get("volume") is not None
+                           and (o.get(s) or {}).get("volume") is not None and v["volume"] >= o[s]["volume"]}
+        out["kisa_gecmis"][d] = {s for s, v in k.items() if v.get("Perf.1M") is not None and v["Perf.1M"] == v.get("Perf.3M")}
+        out["genis_spread"][d] = {s for s, v in k.items() if v.get("bid") and v.get("ask")
+                                  and (v["ask"] - v["bid"]) / ((v["ask"] + v["bid"]) / 2) > 0.01}
+    return out
+
+
+def degerlendir(satirlar, tohum=20261229, rastgele=200, cikar=None):
     """Yalnız günlük dilimler (00:10 UTC) kullanılır; çıkış tam ufuk dilimindedir, kayıt yoksa o gün atlanır."""
     kayit = {r["dilim"]: r["d"] for r in satirlar}
     gunler = sorted(d for d in kayit if d % GUN_DILIM == 0)
-    puan = {d: puanla(kayit[d]) for d in gunler}
+    if cikar:                                    # yalnız giriş kesitinden çıkarılır; çıkış fiyatı etkilenmez
+        giris = {d: {s: v for s, v in kayit[d].items() if s not in cikar.get(d, ())} for d in gunler}
+    else:
+        giris = {d: kayit[d] for d in gunler}
+    puan = {d: puanla(giris[d]) for d in gunler}
     rng = random.Random(tohum)
     sonuc = []
     for uad, u in UFUKLAR.items():
-        ciftler = [(d, getiriler(kayit[d], kayit[d + u * GUN_DILIM])) for d in gunler if d + u * GUN_DILIM in kayit]
+        ciftler = [(d, getiriler(giris[d], kayit[d + u * GUN_DILIM])) for d in gunler if d + u * GUN_DILIM in kayit]
         ciftler = [(d, g) for d, g in ciftler if len(g) >= ASGARI_PARITE]
         for ad in [*SINYALLER, "bilesik"]:
             ic, net, fark = [], [], []
@@ -183,6 +201,14 @@ def rapor(satirlar):
         yaz.append(f"| {r['sinyal']} | {r['ufuk']} | {r['gun']} | {r['ic']:+.3f} | {f(r['ic_t'])} | "
                    f"{100 * r['sepet_net']:+.2f} | {100 * r['evrene_fark']:+.2f} | {f(r['fark_t'])} | "
                    f"{f(r.get('rastgele_yuzdelik'), '.2f')} |")
+    ana = {(r["sinyal"], r["ufuk"]): r for r in s}
+    yaz += ["", "Duyarlılık (karar kuralı değil): evrene fark %, ana sonuç ve üç çıkarma",
+            "| Sinyal | Ufuk | Ana | Bayat hariç | Kısa geçmiş hariç | Spread > %1 hariç |", "|---|---|---|---|---|---|"]
+    alt = [{(r["sinyal"], r["ufuk"]): r for r in degerlendir(satirlar, rastgele=1, cikar=c)}
+           for c in duyarlilik_kumeleri(satirlar).values()]
+    for k, r in ana.items():
+        h = " | ".join(f(100 * a[k]["evrene_fark"], "+.2f") if k in a else "-" for a in alt)
+        yaz.append(f"| {k[0]} | {k[1]} | {100 * r['evrene_fark']:+.2f} | {h} |")
     return "\n".join(yaz)
 
 

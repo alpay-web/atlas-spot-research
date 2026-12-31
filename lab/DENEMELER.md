@@ -199,6 +199,7 @@ kaydedilir ve canlıda yeniden kanıtlanır. Net getiri anlamlı negatifse (t <=
 **Bilinen sınır:** TradingView kotasyonu gecikmeli; hızlı hareket eden coinlerde gerçek dolum daha kötü olabilir. Delist olan parite ölçümden düşer.
 
 ## 2026-12-30 23:45 UTC — K1-O ve T1-O gölge ölçümleri (PLAN K6; ölçüm, varyant değil)
+**Çalışıyor: 2026-12-31, sahip onayıyla; haftalık (pazartesi 02:40 UTC). Toplam sınama 75 → 78.** Aşağıdaki metin önceden yazıldı ve değişmedi.
 Durum: **ÖNERİ.** Çalıştırılabilmesi için `lab/veto.py`'nin sunucuya gitmesi gerekir. Canlı döngü değişmedi, kodu ana sohbet dağıtır.
 İlk çalıştırma anında başlığa "çalıştı: <commit>, <tarih>" yazılır ve sınama sayısı o an artar.
 Gerekçe: docs/arastirma/k6_vetolar.md.

@@ -84,7 +84,29 @@ OnCalendar=*:25
 [Install]
 WantedBy=timers.target
 EOF
+birim atlas-veto.service <<EOF
+[Unit]
+Description=ATLAS K1/T1 golge olcumu (haftalik, kayitli goruntulerden)
+[Service]
+Type=oneshot
+User=atlas
+WorkingDirectory=$DIR
+Nice=19
+MemoryMax=300M
+TimeoutStartSec=4h
+ExecStart=/bin/bash -c 'python3 -m lab.veto $VERI > $VERI/k1_ozet.tmp && mv $VERI/k1_ozet.tmp $VERI/k1_ozet.json'
+EOF
+birim atlas-veto.timer <<EOF
+[Unit]
+Description=ATLAS K1/T1 golge olcumu, pazartesi 02:40 UTC
+[Timer]
+OnCalendar=Mon *-*-* 02:40
+Persistent=true
+[Install]
+WantedBy=timers.target
+EOF
 systemctl daemon-reload
-systemctl enable --now atlas-lab.service atlas-esitle.timer atlas-guncelle.timer atlas-ms.timer
+systemctl enable --now atlas-lab.service atlas-esitle.timer atlas-guncelle.timer atlas-ms.timer atlas-veto.timer
+if [ ! -e "$VERI/k1_ozet.json" ]; then systemctl start --no-block atlas-veto.service; fi
 YENI=$(cat /etc/systemd/system/atlas-*.{service,timer} | sha256sum)
 if [ "$ESKI" != "$YENI" ]; then systemctl restart atlas-lab.service; fi

@@ -20,6 +20,7 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 - [x] K4 (2026-12-29 arşivlendi, yerine P1) Popülasyon motoru (`lab/populasyon/`) incele; kırmızı takımın çoklu test eleştirisine göre kapsamı daralt/onayla.
 - [x] K5 (2026-12-29 yeniden değerlendirme raporunda) Canlı fırsat analizi 12-15 raporu → bulguları GUNLUK'a; yeni hipotezler yalnız yeni varyant olarak.
 - [x] K6 (2026-12-30, e4f2716) Alternatif veri vetoları (T1 takvim, K1 genişlik — anahtarsız, yeni host gerektirmeyenler önce). → docs/arastirma/k6_vetolar.md: tabanları (V18/V24) emekli; T1 günlük ailede tanım gereği boş, V25'te gücü yok → varyant açılmadı. K1-O/T1-O gölge ölçümü lab/veto.py + lab/takvim/makro.json; ÖNERİ DENEMELER.md 2026-12-30 23:45 UTC.
+- [ ] K12 V27–V36 için 3 duyarlılık satırı (bayat / kısa geçmiş / spread > %1) raporlama kodu; varyant davranışı değişmez. 28. gün raporundan önce yeterli.
 - [ ] K7 Haftalık (pazartesi): `python -m lab.paralel kesit.jsonl` (canli-veri dalı) + `python -m lab.yukselen yukselen.jsonl` + basit aile + V25/V26 raporu; 28 günden önce yalnız veri kalitesi (`python3 -m lab.analiz.veri_kalitesi data/canli`, K11).
 - [x] K10 (2026-12-31, 0575986) Veri kalitesi (K8'den): `canli-veri` gelince ilk kesit.jsonl görüntülerinde 00:10 UTC'deki `change`/`volume` gün açılışından mı 24 saatten mi, `Perf.W` penceresi ne, evrende WBTC/WBETH/BNSOL gibi kopyalar var mı — yalnız alan değerlerine bakılır, IC'ye/sonuca bakılmaz. Bulgu docs/arastirma/p1_teori.md'nin altına eklenir.
   → p1_teori.md "Ek — K10": `change`/`volume` gün açılışından (00:10'da ~10 dk); Perf.W = 7 gün + kısmi gün (8 mum önceki kapanış), 1M = 30 g, 3M = 90 g; ATR/RSI/SMA/ort10g bugünkü yarım mum dahil; kopya token yok; 00:10'da gün devri gecikmesi 1/93 (JASMY). Duyarlılık satırı ÖNERİSİ orada.
@@ -29,7 +30,8 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 ## Dağıtım (Oracle sunucusu atlas-lab; eskiden Mac)
 Ana sohbet `uretim` dalını ilerletir; sunucu 10 dk içinde çeker, heartbeat gelmezse eski sürüme döner. Koordinatör `uretim`e yazmaz.
 - dağıtıldı: 12d87ad 2026-12-16 21:20 (yedek lab_yedek_20261216)
-- dağıtıma hazır: e4f2716 "K6: T1/K1 vetoları gölge ölçüm" (2026-12-30) — yalnız yeni dosyalar (lab/veto.py, lab/takvim/makro.json); canlı döngü değişmedi. Sunucuda haftalık `python3 -m lab.veto /var/lib/atlas/canli` (K7 raporuna eklenebilir); ilk çalıştırmada DENEMELER başlığına "çalıştı" yazılır, sınama 75 → 78.
+- dağıtıldı: K6 vetolar (haftalık atlas-veto.timer), P1 duyarlılık satırları, yarım gzip düzeltmesi (2026-12-31).
+- dağıtıma hazır: (yok)
 - V35 KT1-A + V36 KT1-A-R: canlıda (DENEMELER.md 2026-12-30 06:35 UTC "CANLI"; ilk karar 31 Ara 00:10 UTC). Bekleyen yok.
 - K11 527d212 (lab/analiz/veri_kalitesi.py): çevrimdışı araç, canlı döngü değişmedi; dağıtım gerekmez (canli-veri dalında buluttan çalışır).
 
