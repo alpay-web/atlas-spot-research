@@ -48,3 +48,10 @@ yukselen 35 kayıt. Hiçbir dosyada bozuk satır, eksik ya da tekrar eden dilim/
 Bu satırlar karar kuralının yerine geçmez. Karar kuralları DENEMELER.md'deki gibi kalır. Ana sonuç ile duyarlılık satırı
 arasında büyük fark varsa, sonuç o pariteler için ayrıca raporlanır. Bu fark yeni bir varyant ancak DENEMELER.md'ye önceden
 yazılarak açılabilir.
+
+**Uygulama (2026-12-31, PLAN K12):** P1 satırları `python -m lab.paralel kesit.jsonl` raporunda. V27–V36 satırları
+`python3 -m lab.basit.duyarlilik <canli dizini>` (lab/basit/duyarlilik.py). Günlük defterlerde birim giriş lotudur ("dilim").
+Bayraklar lotun giriş günündeki 00:10 kesitinden okunur. "X hariç" = bayraklı dilimlerin kârı/zararı çıkarılmış toplam,
+sermayeye oranla; strateji yeniden çalıştırılmaz. KT5'te birim giriştir, bayraklar girişin 4 saatlik kesitinden okunur.
+KT5 günlük alan okumadığı için bayat satırı yoktur. Kesiti olmayan giriş günleri (29 Ara, sunucu başlangıcı) ayrı sayılır.
+Tanımlar P1 ile aynı fonksiyondan gelir (`lab.paralel.duyarlilik_kumeleri`).
