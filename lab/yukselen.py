@@ -38,6 +38,9 @@ def sec(liste):
 
 
 class Olcer:
+    gruplar, kayma = ("yukselen", "dusen"), KAYMA_MS        # Y2 (lab/tarama.py) alt sınıfta değiştirir
+    sec = staticmethod(sec)
+
     def __init__(self, durum=None):
         d = durum or {}
         self.son, self.acik, self.karar = d.get("son"), d.get("acik", []), None
@@ -47,19 +50,19 @@ class Olcer:
 
     def gozle(self, ts, cek):
         """Biten ölçüm satırlarını döndürür. `cek()` tüm pariteleri {sembol: alanlar} olarak getirir."""
-        saat = (ts - KAYMA_MS) // SAAT_MS
-        gec = ts - KAYMA_MS - saat * SAAT_MS
+        saat = (ts - self.kayma) // SAAT_MS
+        gec = ts - self.kayma - saat * SAAT_MS
         if gec > EN_GEC_MS or (self.son is not None and saat <= self.son):
             return []
         if self.karar is None or self.karar["saat"] != saat:
             if self.karar is None or ts >= self.karar.get("bekle", 0):
                 self.karar = {"saat": saat, "ts": ts, "bekle": ts + DOLUM_MS, "grup": None}
-                self.karar["grup"] = sec(cek())
+                self.karar["grup"] = self.sec(cek())
             return []
         if self.karar["grup"] is None:                       # liste çekilemedi; 60 sn sonra yeniden dene
             if ts >= self.karar["bekle"]:
                 self.karar["bekle"] = ts + DOLUM_MS
-                self.karar["grup"] = sec(cek())
+                self.karar["grup"] = self.sec(cek())
             return []
         if ts < self.karar["bekle"]:
             return []
@@ -74,30 +77,29 @@ class Olcer:
                 kalan.append(a)
         g = self.karar["grup"]
         if len(g["evren"]) >= ASGARI_PARITE:
-            kalan.append({"saat": saat, "ts": ts, "yukselen": g["yukselen"], "dusen": g["dusen"],
+            kalan.append({"saat": saat, "ts": ts, **{ad: g[ad] for ad in self.gruplar},
                           "giris": {s: [p._alis(fiyat[s]), fiyat[s]["close"]] for s in g["evren"] if s in fiyat}})
         self.acik, self.karar = kalan, None
         return biten
 
-    @staticmethod
-    def _kapat(a, u, ts, fiyat):
+    def _kapat(self, a, u, ts, fiyat):
         net = {s: p._satis(fiyat[s]) * (1 - p.KOMISYON) / (al * (1 + p.KOMISYON)) - 1
                for s, (al, _) in a["giris"].items() if s in fiyat}
         brut = {s: fiyat[s]["close"] / c - 1 for s, (_, c) in a["giris"].items() if s in fiyat}
         r = {"saat": a["saat"], "ufuk": u, "giris_ts": a["ts"], "cikis_ts": ts, "evren_n": len(net),
              "evren_net": round(st.mean(net.values()), 6), "evren_brut": round(st.mean(brut.values()), 6)}
-        for ad in ("yukselen", "dusen"):
+        for ad in self.gruplar:
             x = [s for s in a[ad] if s in net]
             r[ad] = {s.split(":")[-1].removesuffix("USDT"): round(net[s], 5) for s in x}
             r[ad + "_brut"] = round(st.mean(brut[s] for s in x), 6) if x else None
         return r
 
 
-def degerlendir(satirlar):
+def degerlendir(satirlar, gruplar=Olcer.gruplar):
     """Aynı güne düşen (örtüşen) saatler tek gözlemde birleştirilir; t günler arası, 24 sa ufkunda Newey-West (gecikme 1)."""
     out = []
     for u in UFUKLAR:
-        for ad in ("yukselen", "dusen"):
+        for ad in gruplar:
             gun = defaultdict(list)
             for r in satirlar:
                 if r["ufuk"] == u and r[ad]:
@@ -119,9 +121,13 @@ def durum_oku(yol):
         return None
 
 
+def yazdir(sonuc):
+    for r in sonuc:
+        t = [("-" if r[k] is None else f"{r[k]:+.1f}") for k in ("net_t", "fark_t")]
+        print(f"{r['grup']:15} {r['ufuk']:4} gün={r['gun']:3} net %{100 * r['net']:+.2f} (t {t[0]})  "
+              f"piyasaya fark %{100 * r['fark']:+.2f} (t {t[1]})")
+
+
 if __name__ == "__main__":
     print(f"Y1: {SINAMA_SAYISI} sınama, gereken |t| >= {p.esik(SINAMA_SAYISI):.1f}")
-    for r in degerlendir(p.oku(sys.argv[1])):
-        t = [("-" if r[k] is None else f"{r[k]:+.1f}") for k in ("net_t", "fark_t")]
-        print(f"{r['grup']:9} {r['ufuk']:4} gün={r['gun']:3} net %{100 * r['net']:+.2f} (t {t[0]})  "
-              f"piyasaya fark %{100 * r['fark']:+.2f} (t {t[1]})")
+    yazdir(degerlendir(p.oku(sys.argv[1])))

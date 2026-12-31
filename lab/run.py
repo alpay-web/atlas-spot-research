@@ -18,7 +18,7 @@ import sys
 import time
 import zlib
 
-from lab import paralel, yukselen
+from lab import paralel, tarama, yukselen
 from lab import tv_recorder as tv
 from lab.altyapi.mum import yaz_saatlik
 from lab.basit.basit import BasitAile
@@ -157,6 +157,22 @@ def yukselen_isle(olcer, ts, out=OUT):
         append("errors.jsonl", [{"ts": ts, "err": f"yukselen: {type(e).__name__}: {e}"[:300]}], out)
 
 
+def tarama_isle(olcer, ts, out=OUT):
+    """Y2: ATLAS tarama modları + TradingView sayfası, Binance gerçek zamanlı fiyatla. Erişim reddinde (403/418/451) kapanır."""
+    try:
+        once = olcer.son
+        append("tarama.jsonl", olcer.gozle(ts, lambda: tarama.cek(olcer.karar_asamasi())), out)
+        if olcer.son != once:
+            yol = os.path.join(out, "tarama_durum.json")
+            with open(yol + ".tmp", "w") as f:
+                json.dump(olcer.durum(), f)
+            os.replace(yol + ".tmp", yol)
+    except Exception as e:  # noqa: BLE001
+        if getattr(e, "code", None) in (403, 418, 451):
+            olcer.kapali = True                                # reddi zorlama (KARARLAR 2026-12-29)
+        append("errors.jsonl", [{"ts": ts, "err": f"tarama: {type(e).__name__}: {e}"[:300]}], out)
+
+
 def isle(lab, ts, t0, snaps, out=OUT):
     """Bir görüntüyü işler ve çıktıları dosyalara yazar."""
     r = lab.adim_isle(ts, snaps, time.gmtime(t0).tm_hour)
@@ -191,6 +207,8 @@ def main(every=10.0, hours=0.0):
     onceki = paralel.oku(os.path.join(OUT, "kesit.jsonl"))
     kay = paralel.Kaydedici(onceki[-1]["dilim"] if onceki else None)
     olcer = yukselen.Olcer(yukselen.durum_oku(os.path.join(OUT, "yukselen_durum.json")))
+    tarayici = (tarama.Tarayici(yukselen.durum_oku(os.path.join(OUT, "tarama_durum.json")))
+                if os.environ.get("ATLAS_BINANCE") == "1" else None)          # yalnız sunucu (kural 3)
     end = time.time() + hours * 3600 if hours else float("inf")
     last_save = last_agir = time.time()
     while time.time() < end:
@@ -209,6 +227,8 @@ def main(every=10.0, hours=0.0):
             basit_isle(aile, ts, snaps)
             paralel_isle(kay, ts, tickers)
             yukselen_isle(olcer, ts)
+            if tarayici:
+                tarama_isle(tarayici, ts)
             with gzip.open(os.path.join(OUT, time.strftime("snap_%Y%m%d_%H.jsonl.gz", time.gmtime(t0))), "at") as f:
                 f.write(json.dumps({"ts": ts, "d": snaps}) + "\n")
             if t0 - last_save > 30:

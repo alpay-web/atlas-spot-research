@@ -1174,3 +1174,7 @@
 ## 2026-12-31 14:00 (İstanbul) — öneriler uygulandı
 - K6 K1/T1 vetoları haftalık gölge ölçüm oldu (sınama 78). P1 raporuna 3 duyarlılık satırı eklendi. V27-V36 için aynı satırlar 28. gün raporundan önce yapılacak (PLAN K12).
 - Düzeltme: yazarken kapanıp yarım kalan snap_*.gz dosyası lab açılışını çökertebiliyordu; artık okunabilen kısmı kullanılıyor.
+
+## 2026-12-31 14:35 (İstanbul) — Y2 tarama karşılaştırması
+- ATLAS'ın 3 tarama modu + TradingView yükselenler sayfası saatlik ölçülüyor (tarama.jsonl, :40 UTC, Binance gerçek zamanlı fiyat). Toplam sınama 90.
+- Erişim reddi (403/418/451) görülürse ölçüm kendini kapatır ve errors.jsonl'e yazar.

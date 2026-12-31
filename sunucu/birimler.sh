@@ -23,6 +23,7 @@ Wants=network-online.target
 User=atlas
 WorkingDirectory=$DIR
 Environment=ATLAS_VERI=$VERI
+Environment=ATLAS_BINANCE=1
 Environment=ATLAS_EMEKLI=$(printf 'V%02d,' $(seq 1 24))
 ExecStart=/usr/bin/python3 -m lab.run
 Restart=always
