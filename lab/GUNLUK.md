@@ -1215,3 +1215,9 @@
 - Y2 tarama 9 ölçüm (4 yeni). Brüt, 1 saat (giriş 15:41 / 16:41 UTC): atlas_yukselen %-2,00 / %-0,01, atlas_dengeli %-1,32 / %+0,50, atlas_volatil %+0,06 / %-0,23, tv_sayfa %-2,00 / %-0,44, evren %-0,64 / %-0,31. 4 saat (giriş 12:41 / 13:41 UTC): atlas_yukselen %-4,08 / %-5,79, atlas_dengeli %-4,03 / %-4,98, atlas_volatil %-2,26 / %-4,16, tv_sayfa %-3,04 / %-2,92, evren %-2,65 / %-2,85 (yorum yok).
 - kesit 12 kayıt (1 yeni, 16:10 UTC), M1 sürüm 2 sürüyor (son 17:25 UTC, veri gecikmesi ortanca ~143 ms).
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 23:25 (İstanbul) koordinatör — K12 V27–V36 duyarlılık satırları
+- `python3 -m lab.basit.duyarlilik <canli dizini>`: V27–V36 için ana sonuç + 3 önceden ilan edilmiş çıkarma (bayat / kısa geçmiş / spread > %1). Tanımlar P1 ile aynı fonksiyondan. Birim giriş lotu; strateji yeniden çalıştırılmaz, bayraklı dilimin kârı/zararı çıkarılır. KT5'te bayat satırı yok (günlük alan okumaz). Yalnız raporlama, varyant kodu değişmedi; dağıtım gerekmez.
+- pytest 295 geçti (5 test yeni), ruff temiz. Commit 6dcce8a. Ana toplamlar state.json defter değerleriyle birebir tuttu (doğrulama).
+- Veri kalitesi notu (canli-veri 20:07 UTC): bayraklı dilim yalnız V35/V36'da — KT1-A'da PREDICT (kısa geçmiş) ve BTTC (spread), KT1-A-R'de PREDICT. E1/E1-R/E2/E2-K'nın 29 Ara girişleri ilk kesitten önce olduğu için "kesitsiz" sayılıyor (12 dilim). Sonuçlara yorum yok; ilk değerlendirme 28. günde.
+- Kuyrukta yalnız K7 (pazartesi) kaldı.
