@@ -1231,3 +1231,9 @@
 - Y2 tarama 13 ölçüm (4 yeni). Brüt, 1 saat (giriş 17:41 / 18:41 UTC): atlas_yukselen %+0,17 / %-3,99, atlas_dengeli %+0,83 / %-1,64, atlas_volatil %+0,07 / %-1,24, tv_sayfa %+0,07 / %-2,97, evren %+0,19 / %-0,11. 4 saat (14:41 / 15:41): atlas_yukselen %-4,67 / %-4,59, atlas_dengeli %-4,02 / %-2,70, atlas_volatil %-2,56 / %-1,48, tv_sayfa %-2,30 / %-4,59, evren %-2,31 / %-0,83 (yorum yok).
 - kesit 12 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 19:25 UTC, veri gecikmesi ortanca ~139 ms). k1_golge boş (haftalık ölçüm henüz çalışmadı).
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-01 01:30 (İstanbul) koordinatör — K13 V27–V36 değerlendirme aracı
+- Kuyrukta yalnız K7 (pazartesi) vardı; koordinatör K13'ü ekledi ve yaptı: `python3 -m lab.basit.degerlendirme <canli dizini>`. DENEMELER 2026-12-16 18:45 ve 2026-12-30 06:35'teki ölçütleri mekanik uygular (KT1−KT1-R haftalık eşli fark + %90 GA, en büyük düşüş ALTUT'a göre, M = 1.000 rastgele popülasyon yüzdeliği, DSR N = 90, dönem/rejim/tek parite payı, KT5 |brüt|/%0,27, E2−E2-K, V35 kapı açık/kapalı günleri). Şimdiye kadar bu ölçütlerin kodu yoktu; 28. gün raporu artık elle yorumlanmadan bununla yazılır.
+- Belirtilmemiş boşluklar (günlük getiri tanımı, blok bootstrap, DSR varyansı V = 1/T, dönem bölme) DENEMELER 2027-01-01'e sonuçlara bakılmadan yazıldı; sınama sayısı değişmedi.
+- pytest 309 geçti (14 yeni), ruff temiz. Commit 6fb53fd. Çevrimdışı araç; canlı döngü değişmedi, dağıtım gerekmez. canli-veri 22:07 UTC ile duman testi: 3 karar günü, çıktı "ARA BAKIŞ — KARAR DEĞİL"; yorum yok.
+- Ortam notu: bulut kabında `hypothesis` yoktu (4 test modülü toplanamadı); pip ile kuruldu, depo değişmedi.
