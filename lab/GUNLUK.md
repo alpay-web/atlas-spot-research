@@ -1140,3 +1140,9 @@
 - Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 04:06 UTC son fiyatla: KT1-A 255,55 USDT (%+2,22; STRK %+14,5 taşıyor), KT1-A-R 254,49 (%+1,80); tek gün, yorum yok.
 - basit_kt5 10 kayıt (1 yeni): ARB 24 saat brüt %+6,55 / net %+6,23. Y1 31 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %-0,99 ve %-0,99, düşen 10 %-0,40 ve %+0,36, evren %-0,57 ve %+0,12; 4 saat — yükselen 10 %+0,09 ve %+0,76, düşen 10 %-0,04 ve %+0,11, evren %+1,50 ve %+2,00 (yorum yok). kesit 8 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 03:25 UTC, veri gecikmesi ortanca ~135 ms).
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 12:30 (İstanbul) koordinatör — K11 veri kalitesi denetçisi
+- Kuyrukta yalnız K7 kaldı, o da pazartesi işi. Koordinatör K11'i ekleyip yaptı. Kod: `lab/analiz/veri_kalitesi.py` + 9 test. Yalnız yapıya bakıyor, getiri ya da IC hesaplamıyor. pytest 278 geçti, ruff temiz. Commit 527d212.
+- İlk denetim (canli-veri 31 Ara 06:07 UTC): boşluk, tekrar, bozuk satır, donmuş fiyat ve kopya yok. KT5/Y1 ufuk süreleri doğru. Başlatma gecikmeleri (29 Ara) beklenen durum.
+- Yeni bulgu: 31 Ara 00:10'da SUN'un günlük mumu devrilmemişti (gün devri bayatlığı 2/186 parite-gün). PREDICT ve MON kısa geçmişli: Perf.1M = Perf.3M = listelenmeden beri getiri, PREDICT ~20 günlük. BTTC'de fiyat adımı spread'i %2,53, WLFI'da ~%1,5. KT1-A ilk kararda PREDICT ve BTTC'yi aldı. Varyant kodu değişmedi.
+- 28. gün raporu için 3 duyarlılık satırı ÖNERİSİ docs/arastirma/veri_kalitesi.md'de: bayat, kısa geçmiş ve spread > %1 olanlar çıkarılmış. Bunlar raporlama satırıdır, varyant değildir. Canlı döngü değişmedi, dağıtım gerekmez. PLAN'daki eski "V35/V36 bekleyen" satırı "canlıda" diye düzeltildi.
