@@ -73,3 +73,15 @@ def test_kaydedici_dilimde_bir_kez_ve_hatada_tekrar():
 def test_newey_west_ortusmede_t_kuculur():
     x = [1.0, 1.0, 1.0, -0.5, -0.5, -0.5] * 6
     assert abs(p.nw_t(x, 2)) < abs(p.nw_t(x, 0))
+
+
+def test_duyarlilik_kumeleri_ve_cikarma():
+    w = _dunya(12, 0.0)
+    w[3]["d"]["S1"]["Perf.3M"] = w[3]["d"]["S1"]["Perf.1M"]
+    w[3]["d"]["S2"]["bid"] = w[3]["d"]["S2"]["ask"] * 0.95
+    onceki = {"ts": 0, "dilim": 3 * p.GUN_DILIM - 1, "d": {"S4": {"volume": 0.5}, "S5": {"volume": 99}}}
+    k = p.duyarlilik_kumeleri([*w, onceki])
+    d = 3 * p.GUN_DILIM
+    assert (k["kisa_gecmis"][d], k["genis_spread"][d], k["bayat"][d]) == ({"S1"}, {"S2"}, {"S4"})
+    assert p.degerlendir(w, cikar={}) == p.degerlendir(w)
+    assert "Duyarlılık" in p.rapor(w)

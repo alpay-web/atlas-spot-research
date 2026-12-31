@@ -1046,3 +1046,131 @@
 ## 2026-12-30 13:00 (İstanbul) — V35/V36 ve Y1 canlıya gönderildi
 - V35 KT1-A (BTC kapısız) + V36 rastgele kontrol: sahip onayı; ilk karar 31 Aralık 00:10 UTC. V27-V34 eski kodla 60 günlük sentetik akışta birebir aynı.
 - Y1: tüm Binance USDT paritelerinde en çok yükselen/düşen 10, saatlik ölçüm (yukselen.jsonl, canli-veri dalında). Toplam sınama 75.
+
+## 2026-12-30 13:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 10:07 UTC (~20 dk önce), heartbeat 10:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 16,1 ms / p95 27,5 ms, ağ 0,20 sn. Eşitleme 09:07, 09:54 (V35/V36 + Y1 dağıtımı, guncelle.log 09:53:59) ve 10:07'de geldi.
+- Hatalar: yeni hata yok (son kayıt hâlâ 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. probe_binance (09:54 UTC): ping ve bookTicker HTTP 200. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.** V25-V26'da hâlâ kapanmış işlem yok.
+- Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI (15 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 250,89 USDT (%+0,36), E1-R 251,27 (%+0,51), E2/E2-K 100,19 (%+0,19). V35/V36 ilk karar 31 Ara 00:10 UTC.
+- basit_kt5.jsonl 4 kayıt (2 yeni, 1 saat ufuk): BNB brüt %+0,17 / net %-0,07; ZEC brüt %-0,26 / net %-0,57 (yorum yok). yukselen.jsonl (Y1) henüz dalda yok; dağıtım 09:54'te, ilk ölçümün sonraki eşitlemelerde gelmesi beklenir. M1 sürüm 2 sürüyor (son 09:25 UTC, veri gecikmesi ortanca ~143 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-30 15:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 12:07 UTC (~20 dk önce), heartbeat 12:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 16,9 ms / p95 22,0 ms, ağ 0,15 sn. Eşitleme 11:07 ve 12:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI (15 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 250,89 USDT (%+0,36), E1-R 251,27 (%+0,51), E2/E2-K 100,19 (%+0,19). V35/V36 ilk karar 31 Ara 00:10 UTC.
+- Y1 (yukselen.jsonl) ilk ölçüm geldi (1 saat ufuk, 129 parite): evren brüt %+0,44 / net %+0,09; en çok yükselen 10 brüt %-0,13; en çok düşen 10 brüt %-0,25 (tek ölçüm; yorum yok). basit_kt5 4 kayıt (yeni yok), kesit 4 kayıt, M1 sürüm 2 sürüyor (son 11:25 UTC, veri gecikmesi ortanca ~144 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-30 17:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 14:07 UTC (~20 dk önce), heartbeat 14:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 17,4 ms / p95 23,4 ms, ağ 0,12 sn. Eşitleme 13:07 ve 14:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI (15 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 250,89 USDT (%+0,36), E1-R 251,27 (%+0,51), E2/E2-K 100,19 (%+0,19). V35/V36 ilk karar 31 Ara 00:10 UTC.
+- basit_kt5 6 kayıt (2 yeni, 4 saat ufuk): BNB brüt %+0,33 / net %+0,13; ZEC brüt %-0,78 / net %-1,00. Y1 3 ölçüm (2 yeni, 1 saat): yükselen 10 brüt %-0,44 ve %-2,63; düşen 10 brüt %+1,19 ve %-0,66; evren brüt %+0,06 ve %-0,18 (yorum yok). M1 sürüm 2 sürüyor (son 13:25 UTC, veri gecikmesi ortanca ~143 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-30 19:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 16:07 UTC (~20 dk önce), heartbeat 16:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,4 ms / p95 25,6 ms, ağ 0,18 sn. Eşitleme 15:07 ve 16:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+0,36, E1-R %+0,51, E2/E2-K %+0,19. V35/V36 ilk karar 31 Ara 00:10 UTC.
+- basit_kt5 6 kayıt (yeni yok). Y1 7 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %-0,74 ve %-1,32, düşen 10 %+0,16 ve %+0,08, evren %+0,43 ve %-0,52; 4 saat — yükselen 10 %-0,95 ve %-2,47, düşen 10 %+0,23 ve %+0,59, evren %+0,88 ve %-0,04 (yorum yok). kesit 5 kayıt, M1 sürüm 2 sürüyor (son 15:25 UTC, veri gecikmesi ortanca ~145 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-30 21:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 18:07 UTC (~20 dk önce), heartbeat 18:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,4 ms / p95 26,6 ms, ağ 0,15 sn. Eşitleme 17:07 ve 18:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+0,36, E1-R %+0,51, E2/E2-K %+0,19. V35/V36 ilk karar 31 Ara 00:10 UTC.
+- basit_kt5 7 kayıt (1 yeni): VIRTUAL 1 saat brüt %-0,91 / net %-1,30. Y1 11 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+0,95 ve %+0,82, düşen 10 %-0,05 ve %-0,22, evren %-0,62 ve %-0,27; 4 saat — yükselen 10 %-0,59 ve %+2,32, düşen 10 %-0,64 ve %-0,25, evren %-0,70 ve %-0,83 (yorum yok). kesit 6 kayıt, M1 sürüm 2 sürüyor (son 17:25 UTC, veri gecikmesi ortanca ~143 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-30 23:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 20:07 UTC (~20 dk önce), heartbeat 20:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,5 ms / p95 23,3 ms, ağ 0,37 sn (önceki nöbetlerden yüksek, tek ölçüm). Eşitleme 19:07 ve 20:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+0,36, E1-R %+0,51, E2/E2-K %+0,19. V35/V36 ilk karar 31 Ara 00:10 UTC.
+- basit_kt5 8 kayıt (1 yeni): VIRTUAL 4 saat brüt %-4,44 / net %-4,69. Y1 15 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %-0,08 ve %-1,18, düşen 10 %+0,50 ve %-1,20, evren %-0,60 ve %-0,56; 4 saat — yükselen 10 %+1,21 ve %+2,21, düşen 10 %+0,25 ve %-0,60, evren %-1,85 ve %-1,92 (yorum yok). kesit 6 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 19:25 UTC, veri gecikmesi ortanca ~134 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 02:45 (İstanbul) koordinatör — K6 T1/K1 vetoları
+- docs/arastirma/k6_vetolar.md yazıldı. Hiçbir sonuç verisine bakılmadı. §9'un önerdiği tabanlar (V18/V24) 12-29'dan beri emekli.
+- T1'in günlük ailede etkisi tanım gereği yok: 00:10 UTC hiçbir CPI/FOMC/funding penceresine düşmüyor (2027'nin her günü için test edildi). V25'te gücü yok: girişlerin ~%2–5'i vetolanır. Bu yüzden T1 varyantı açılmadı.
+- K1'in sıklığı teoride günde 0,3–3,5 bölüm, işareti belirsiz (kaskad mı, KT3 geri dönüşü mü). Strateji yerine K1-O/T1-O gölge ölçümü ÖNERİ olarak yazıldı (DENEMELER 23:45 UTC, çalışınca sınama 75 → 78).
+- Kod: lab/veto.py + test, lab/takvim/makro.json (FOMC 2027 ve CPI tarihleri resmi sayfalardan). Canlı döngü değişmedi. PLAN'da "dağıtıma hazır" satırı var: sunucuda haftalık `python3 -m lab.veto /var/lib/atlas/canli` çalıştırılacak.
+
+## 2026-12-31 01:30 (İstanbul) koordinatör — K10 veri kalitesi
+- K7 haftalık (pazartesi) olduğu için atlandı; K10 yapıldı. Yalnız alan değerlerine bakıldı, IC ve getiri hesaplanmadı. Alanlar data.binance.vision günlük mumlarıyla bir kerelik karşılaştırıldı (BTC/ETH/SOL/JASMY).
+- Doğrulandı: `change` ve `volume` gün açılışından ölçülüyor; 00:10'da ters_1g = −(son ~10 dk getirisi), hacim_artisi = ilk ~10 dk hacmi. Perf.W = 7 gün + kısmi gün, Perf.1M = 30 gün, Perf.3M = 90 gün (adlarına uygun).
+- ATR, RSI, SMA ve 10g ortalama hacim bugünkü yarım mumu içeriyor. 00:10'da ATR ~%7 düşük; E2 ağırlığı buna göre biraz yüksek (not, kod değişmedi).
+- Yeni bulgu: 30 Ara 00:10'da JASMY TV'de hâlâ önceki günün mumundaydı (1/93). Böyle bir parite hacim_artisi'nde kendiliğinden 1. sıraya çıkıyor. 28. gün raporu için eşiksiz bir duyarlılık satırı önerildi (p1_teori.md Ek). Evrende sarılı/staking token veya sabit coin yok.
+- Kod değişmedi; dağıtım gerekmez.
+
+## 2026-12-31 01:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 22:07 UTC (~20 dk önce), heartbeat 22:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,8 ms / p95 22,8 ms, ağ 0,25 sn. Eşitleme 21:07 ve 22:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (00:10 UTC 30 Ara günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+0,36, E1-R %+0,51, E2/E2-K %+0,19. Sonraki günlük karar (V35/V36 ilk karar dahil) 31 Ara 00:10 UTC.
+- basit_kt5 8 kayıt (yeni yok). Y1 19 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+0,62 ve %-0,06, düşen 10 %-0,82 ve %-1,14, evren %+0,27 ve %-0,22; 4 saat — yükselen 10 %-1,17 ve %-4,97, düşen 10 %-1,80 ve %-2,60, evren %-1,31 ve %-1,36 (yorum yok). kesit 7 kayıt (1 yeni), M1 sürüm 2 sürüyor (son 21:25 UTC, veri gecikmesi ortanca ~140 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 03:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 00:07 UTC (~20 dk önce), heartbeat 00:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,8 ms / p95 26,3 ms, ağ 0,40 sn (son nöbetlerin en yükseği, tek ölçüm). Eşitleme 23:07 ve 00:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile: 00:07 eşitlemesi 00:10 UTC kararından önce olduğu için 31 Ara günlük kaydı (V35/V36 ilk karar dahil) henüz dalda yok; son kayıt 30 Ara: KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+0,36, E1-R %+0,51, E2/E2-K %+0,19. 31 Ara kaydı 01:07 UTC eşitlemesinde gelmeli.
+- basit_kt5 8 kayıt (yeni yok). Y1 23 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+0,37 ve %-0,75, düşen 10 %+1,76 ve %-0,16, evren %+1,74 ve %-0,29; 4 saat — yükselen 10 %-3,17 ve %0,00, düşen 10 %-1,85 ve %-0,57, evren %+1,01 ve %+1,50 (yorum yok). kesit 7 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 23:25 UTC, veri gecikmesi ortanca ~133 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 05:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 02:07 UTC (~20 dk önce), heartbeat 02:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,9 ms / p95 24,3 ms, ağ 0,17 sn. Eşitleme 01:07 ve 02:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile — 31 Ara 00:10 UTC günlük kaydı geldi (gecikme 0 dk, kaçan gün 0): KT1 kapısı KAPALI (18 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 262,31 USDT (%+4,92), E1-R 255,61 (%+2,24), E2/E2-K 102,30 (%+2,30); gölgeler ALTUT-SEPET %+3,74, ALTUT-BTCETH %+4,04.
+- V35 KT1-A ilk karar (kapısız): 5 giriş — PREDICT, STRK, ALGO, BIANRENSHENG, BTTC (250 USDT, tamamı dolu). V36 KT1-A-R: BEAMX, PREDICT, ENS, BNB, CFX. 02:06 UTC son fiyatla brüt gösterge KT1-A 251,94 (%+0,78), KT1-A-R 252,29 (%+0,92); tek gün, yorum yok.
+- basit_kt5 9 kayıt (1 yeni): UNI 1 saat brüt %-1,35 / net %-1,54. Y1 27 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+0,85 ve %-0,92, düşen 10 %-0,76 ve %+1,01, evren %+0,42 ve %+1,91; 4 saat — yükselen 10 %+0,04 ve %-0,70, düşen 10 %+0,06 ve %+2,11, evren %+1,60 ve %+3,78 (yorum yok). kesit 8 kayıt (1 yeni), M1 sürüm 2 sürüyor (son 01:25 UTC, veri gecikmesi ortanca ~138 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 07:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 04:07 UTC (~20 dk önce), heartbeat 04:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,9 ms / p95 25,4 ms, ağ 0,17 sn. Eşitleme 03:07 ve 04:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 04:06 UTC son fiyatla: KT1-A 255,55 USDT (%+2,22; STRK %+14,5 taşıyor), KT1-A-R 254,49 (%+1,80); tek gün, yorum yok.
+- basit_kt5 10 kayıt (1 yeni): ARB 24 saat brüt %+6,55 / net %+6,23. Y1 31 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %-0,99 ve %-0,99, düşen 10 %-0,40 ve %+0,36, evren %-0,57 ve %+0,12; 4 saat — yükselen 10 %+0,09 ve %+0,76, düşen 10 %-0,04 ve %+0,11, evren %+1,50 ve %+2,00 (yorum yok). kesit 8 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 03:25 UTC, veri gecikmesi ortanca ~135 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 09:40 (İstanbul) koordinatör — K11 veri kalitesi denetçisi
+- Kuyrukta yalnız K7 kaldı, o da pazartesi işi. Koordinatör K11'i ekleyip yaptı. Kod: `lab/analiz/veri_kalitesi.py` + 9 test. Yalnız yapıya bakıyor, getiri ya da IC hesaplamıyor. pytest 278 geçti, ruff temiz. Commit 527d212.
+- İlk denetim (canli-veri 31 Ara 06:07 UTC): boşluk, tekrar, bozuk satır, donmuş fiyat ve kopya yok. KT5/Y1 ufuk süreleri doğru. Başlatma gecikmeleri (29 Ara) beklenen durum.
+- Yeni bulgu: 31 Ara 00:10'da SUN'un günlük mumu devrilmemişti (gün devri bayatlığı 2/186 parite-gün). PREDICT ve MON kısa geçmişli: Perf.1M = Perf.3M = listelenmeden beri getiri, PREDICT ~20 günlük. BTTC'de fiyat adımı spread'i %2,53, WLFI'da ~%1,5. KT1-A ilk kararda PREDICT ve BTTC'yi aldı. Varyant kodu değişmedi.
+- 28. gün raporu için 3 duyarlılık satırı ÖNERİSİ docs/arastirma/veri_kalitesi.md'de: bayat, kısa geçmiş ve spread > %1 olanlar çıkarılmış. Bunlar raporlama satırıdır, varyant değildir. Canlı döngü değişmedi, dağıtım gerekmez. PLAN'daki eski "V35/V36 bekleyen" satırı "canlıda" diye düzeltildi.
+
+## 2026-12-31 09:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 06:07 UTC (~20 dk önce), heartbeat 06:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 19,0 ms / p95 22,6 ms, ağ 0,28 sn. Eşitleme 05:07 ve 06:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 06:06 UTC son fiyatla: KT1-A 254,21 USDT (%+1,68; STRK %+12,7), KT1-A-R 253,33 (%+1,33); tek gün, yorum yok.
+- basit_kt5 12 kayıt (2 yeni): UNI 4 saat brüt %-1,03 / net %-1,41; SOL 1 saat brüt %+0,18 / net %-0,07. Y1 35 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+2,84 ve %-0,42, düşen 10 %+0,40 ve %-0,96, evren %+0,50 ve %-0,07; 4 saat — yükselen 10 %+3,80 ve %+1,86, düşen 10 %+0,90 ve %-1,58, evren %+2,10 ve %-0,05 (yorum yok). kesit 9 kayıt (1 yeni), M1 sürüm 2 sürüyor (son 05:25 UTC, veri gecikmesi ortanca ~142 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 11:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 08:07 UTC (~20 dk önce), heartbeat 08:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 19,1 ms / p95 24,5 ms, ağ 0,18 sn. Eşitleme 07:07 ve 08:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 08:06 UTC son fiyatla: KT1-A 250,66 USDT (%+0,26; STRK %+10,5, diğer dördü %-0,7 ile %-3,0 arası), KT1-A-R 252,24 (%+0,90); tek gün, yorum yok.
+- basit_kt5 12 kayıt (yeni yok). Y1 39 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+1,20 ve %-3,67, düşen 10 %-0,35 ve %-2,21, evren %-0,26 ve %-0,74; 4 saat — yükselen 10 %+2,07 ve %+1,59, düşen 10 %-1,21 ve %-2,59, evren %+0,21 ve %-0,61 (yorum yok). kesit 9 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 07:25 UTC, veri gecikmesi ortanca ~141 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 13:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 10:07 UTC (~20 dk önce), heartbeat 10:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,9 ms / p95 26,2 ms, ağ 0,18 sn. Eşitleme 09:07 ve 10:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 10:06 UTC son fiyatla: KT1-A 250,16 USDT (%+0,06; STRK %+7,1, diğerleri %-3,1 ile %0 arası), KT1-A-R 250,95 (%+0,38); tek gün, yorum yok.
+- basit_kt5 15 kayıt (3 yeni): BNB 24 saat brüt %+3,24 / net %+3,03; ZEC 24 saat brüt %+9,94 / net %+9,71; SOL 4 saat brüt %-0,39 / net %-0,59. Y1 43 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %-0,15 ve %-1,43, düşen 10 %+0,03 ve %-0,39, evren %-0,15 ve %-0,39; 4 saat — yükselen 10 %-0,51 ve %-3,05, düşen 10 %-4,44 ve %-4,32, evren %-1,19 ve %-1,40 (yorum yok). kesit 10 kayıt (1 yeni, 08:10 UTC), M1 sürüm 2 sürüyor (son 09:25 UTC, veri gecikmesi ortanca ~143 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 14:00 (İstanbul) — öneriler uygulandı
+- K6 K1/T1 vetoları haftalık gölge ölçüm oldu (sınama 78). P1 raporuna 3 duyarlılık satırı eklendi. V27-V36 için aynı satırlar 28. gün raporundan önce yapılacak (PLAN K12).
+- Düzeltme: yazarken kapanıp yarım kalan snap_*.gz dosyası lab açılışını çökertebiliyordu; artık okunabilen kısmı kullanılıyor.

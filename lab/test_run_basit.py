@@ -31,3 +31,11 @@ def test_emekli_varyant_islem_acmaz(tmp_path, monkeypatch):
     for i in range(30):
         run.isle(lab, 1_797_000_000_000 + i * 10_000, 1_797_000_000 + i * 10, snaps, out=str(tmp_path))
     assert not lab.books["V08"].positions and not lab.books["V08"].pending
+
+
+def test_yarim_kalmis_gzip_acilisi_dusurmez(tmp_path):
+    import gzip
+    for ad, n in (("snap_20260101_00.jsonl.gz", 3), ("snap_20260101_01.jsonl.gz", 2)):
+        ham = b"".join(gzip.compress((json.dumps({"ts": i, "d": {}}) + "\n").encode()) for i in range(n))
+        (tmp_path / ad).write_bytes(ham[:-12] if n == 3 else ham)        # ilk dosyanın son parçası kesik
+    assert len(list(run.snap_kayitlari(tmp_path.glob("*.gz")))) >= 4

@@ -47,3 +47,7 @@ Amaç: (1) milisaniye–saniye ölçeğinde kâğıt deney ve gecikme/kotasyon �
 4. Sunucu verisi depo dışında (/var/lib/atlas/canli). Depodaki data/canli/ Mac laboratuvarının geçmişidir; sunucu sonuçlarıyla toplanmaz.
 5. Dağıtım: ana sohbet `uretim` dalını ilerletir; sunucu 10 dk'da bir çeker, sağlıksızsa geri döner. Koordinatör `uretim`e yazmaz.
 6. Teori + ampirik: her deneyin teorik beklentisi ve karar kuralı veri gelmeden DENEMELER.md'ye yazılır.
+
+## 2026-12-31 — Acele yok (sahip: "acele etme, doğru verilerle doğru aksiyonlar al")
+Karar tarihleri DENEMELER.md'deki gibidir ve öne çekilmez. Tek günlük sonuçlarla varyant eklenmez, çıkarılmaz ya da değiştirilmez.
+28 gün dolmadan yeni varyant yalnız sahip isterse açılır; o zamana kadar iş: veri kalitesi, hata düzeltme, teori.

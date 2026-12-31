@@ -1,0 +1,38 @@
+{
+  "aciklama": "T1 takvim vetosu / tabakalama için statik makro takvim (PLAN K6). Saatler ABD Doğu saati (ET); UTC'ye çeviri lab/veto.py'de yaz saatiyle yapılır. Geriye dönük ekleme yasak: her satır eklendiği zamanla kayıtlıdır.",
+  "eklendi": "2026-12-30T23:40Z",
+  "ekleyen": "koordinatör (K6), resmi sayfalar okunarak",
+  "kaynaklar": {
+    "FOMC": ["https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm", "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"],
+    "CPI": ["https://www.bls.gov/schedule/news_release/cpi.htm"]
+  },
+  "notlar": [
+    "FOMC tarihi = iki günlük toplantının ikinci günü; karar açıklaması 14:00 ET. 2027 takvimi Fed'e göre 'revised tentative'; her tarih bir önceki toplantıda kesinleşir.",
+    "2027-10-27 toplantısı para politikası stratejisine ayrılmış; karar açıklanmaz (karar=false), T1 penceresi açılmaz.",
+    "CPI yayını 08:30 ET."
+  ],
+  "olaylar": [
+    {"tur": "FOMC", "tarih": "2026-12-09", "saat_et": "14:00", "karar": true},
+    {"tur": "CPI", "tarih": "2026-12-10", "saat_et": "08:30", "ay": "2026-11"},
+    {"tur": "CPI", "tarih": "2027-01-13", "saat_et": "08:30", "ay": "2026-12"},
+    {"tur": "FOMC", "tarih": "2027-01-27", "saat_et": "14:00", "karar": true},
+    {"tur": "CPI", "tarih": "2027-02-11", "saat_et": "08:30", "ay": "2027-01"},
+    {"tur": "CPI", "tarih": "2027-03-10", "saat_et": "08:30", "ay": "2027-02"},
+    {"tur": "FOMC", "tarih": "2027-03-17", "saat_et": "14:00", "karar": true},
+    {"tur": "CPI", "tarih": "2027-04-13", "saat_et": "08:30", "ay": "2027-03"},
+    {"tur": "FOMC", "tarih": "2027-04-28", "saat_et": "14:00", "karar": true},
+    {"tur": "CPI", "tarih": "2027-05-12", "saat_et": "08:30", "ay": "2027-04"},
+    {"tur": "FOMC", "tarih": "2027-06-09", "saat_et": "14:00", "karar": true},
+    {"tur": "CPI", "tarih": "2027-06-10", "saat_et": "08:30", "ay": "2027-05"},
+    {"tur": "CPI", "tarih": "2027-07-14", "saat_et": "08:30", "ay": "2027-06"},
+    {"tur": "FOMC", "tarih": "2027-07-28", "saat_et": "14:00", "karar": true},
+    {"tur": "CPI", "tarih": "2027-08-11", "saat_et": "08:30", "ay": "2027-07"},
+    {"tur": "CPI", "tarih": "2027-09-14", "saat_et": "08:30", "ay": "2027-08"},
+    {"tur": "FOMC", "tarih": "2027-09-15", "saat_et": "14:00", "karar": true},
+    {"tur": "CPI", "tarih": "2027-10-14", "saat_et": "08:30", "ay": "2027-09"},
+    {"tur": "FOMC", "tarih": "2027-10-27", "saat_et": "14:00", "karar": false},
+    {"tur": "CPI", "tarih": "2027-11-10", "saat_et": "08:30", "ay": "2027-10"},
+    {"tur": "FOMC", "tarih": "2027-11-17", "saat_et": "14:00", "karar": true},
+    {"tur": "CPI", "tarih": "2027-12-10", "saat_et": "08:30", "ay": "2027-11"}
+  ]
+}

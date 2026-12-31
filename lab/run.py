@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import time
+import zlib
 
 from lab import paralel, yukselen
 from lab import tv_recorder as tv
@@ -65,14 +66,17 @@ def bosluklari_oku(out=OUT):
 def snap_kayitlari(dosyalar, bitis_ts=None):
     """Kaydedilmiş görüntüler [(ts, snaps)] (dosya adı = zaman sırası)."""
     for yol in sorted(dosyalar, key=os.path.basename):
-        with gzip.open(yol, "rt") as f:
-            for satir in f:
-                try:
-                    d = json.loads(satir)
-                except json.JSONDecodeError:
-                    continue                                  # yarım yazılmış son satır
-                if bitis_ts is None or d["ts"] < bitis_ts:
-                    yield d["ts"], d["d"]
+        try:
+            with gzip.open(yol, "rt") as f:
+                for satir in f:
+                    try:
+                        d = json.loads(satir)
+                    except json.JSONDecodeError:
+                        continue                              # yarım yazılmış son satır
+                    if bitis_ts is None or d["ts"] < bitis_ts:
+                        yield d["ts"], d["d"]
+        except (EOFError, gzip.BadGzipFile, zlib.error):
+            continue                                          # yazarken kapanmış dosya: okunabilen kısmı kullan
 
 
 def kur(out=OUT, tohum=None):

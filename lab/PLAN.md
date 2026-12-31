@@ -19,14 +19,21 @@ en üstteki `[ ]` maddeyi alır, bitirince `[x]` yapar ve tarih/commit ekler.
 - [x] K3 (2026-12-16, c27a2c1) KARARLAR.md madde 3: KT1, KT1-R, KT1b, KT5 + basit kurallar ailesi (`lab/basit/`) incele, entegrasyona ekle (yeni varyant = DENEMELER.md kaydı).
 - [x] K4 (2026-12-29 arşivlendi, yerine P1) Popülasyon motoru (`lab/populasyon/`) incele; kırmızı takımın çoklu test eleştirisine göre kapsamı daralt/onayla.
 - [x] K5 (2026-12-29 yeniden değerlendirme raporunda) Canlı fırsat analizi 12-15 raporu → bulguları GUNLUK'a; yeni hipotezler yalnız yeni varyant olarak.
-- [ ] K6 Alternatif veri vetoları (T1 takvim, K1 genişlik — anahtarsız, yeni host gerektirmeyenler önce).
-- [ ] K7 Haftalık (pazartesi): `python -m lab.paralel kesit.jsonl` (canli-veri dalı) + `python -m lab.yukselen yukselen.jsonl` + basit aile + V25/V26 raporu; 28 günden önce yalnız veri kalitesi.
-- [ ] K10 Veri kalitesi (K8'den): `canli-veri` gelince ilk kesit.jsonl görüntülerinde 00:10 UTC'deki `change`/`volume` gün açılışından mı 24 saatten mi, `Perf.W` penceresi ne, evrende WBTC/WBETH/BNSOL gibi kopyalar var mı — yalnız alan değerlerine bakılır, IC'ye/sonuca bakılmaz. Bulgu docs/arastirma/p1_teori.md'nin altına eklenir.
+- [x] K6 (2026-12-30, e4f2716) Alternatif veri vetoları (T1 takvim, K1 genişlik — anahtarsız, yeni host gerektirmeyenler önce). → docs/arastirma/k6_vetolar.md: tabanları (V18/V24) emekli; T1 günlük ailede tanım gereği boş, V25'te gücü yok → varyant açılmadı. K1-O/T1-O gölge ölçümü lab/veto.py + lab/takvim/makro.json; ÖNERİ DENEMELER.md 2026-12-30 23:45 UTC.
+- [ ] K12 V27–V36 için 3 duyarlılık satırı (bayat / kısa geçmiş / spread > %1) raporlama kodu; varyant davranışı değişmez. 28. gün raporundan önce yeterli.
+- [ ] K7 Haftalık (pazartesi): `python -m lab.paralel kesit.jsonl` (canli-veri dalı) + `python -m lab.yukselen yukselen.jsonl` + basit aile + V25/V26 raporu; 28 günden önce yalnız veri kalitesi (`python3 -m lab.analiz.veri_kalitesi data/canli`, K11).
+- [x] K10 (2026-12-31, 0575986) Veri kalitesi (K8'den): `canli-veri` gelince ilk kesit.jsonl görüntülerinde 00:10 UTC'deki `change`/`volume` gün açılışından mı 24 saatten mi, `Perf.W` penceresi ne, evrende WBTC/WBETH/BNSOL gibi kopyalar var mı — yalnız alan değerlerine bakılır, IC'ye/sonuca bakılmaz. Bulgu docs/arastirma/p1_teori.md'nin altına eklenir.
+  → p1_teori.md "Ek — K10": `change`/`volume` gün açılışından (00:10'da ~10 dk); Perf.W = 7 gün + kısmi gün (8 mum önceki kapanış), 1M = 30 g, 3M = 90 g; ATR/RSI/SMA/ort10g bugünkü yarım mum dahil; kopya token yok; 00:10'da gün devri gecikmesi 1/93 (JASMY). Duyarlılık satırı ÖNERİSİ orada.
+- [x] K11 (2026-12-31, 527d212; kuyruk boştu, K7 pazartesiye kadar beklediği için koordinatör ekledi) Veri kalitesi denetçisi: `python3 -m lab.analiz.veri_kalitesi <canli dizini>` — kesit/basit_gunluk/basit_kt5/yukselen için yapısal kontroller (boşluk, gecikme, eksik alan, gün devri bayatlığı, kısa geçmiş, spread, ters kotasyon, donmuş fiyat, kopya, evren değişimi, ufuk süresi). Getiri/IC'ye bakmaz. K7'nin 28 gün öncesi "yalnız veri kalitesi" kısmı bununla yazılır.
+  → docs/arastirma/veri_kalitesi.md: gün devri bayat 2/186 (JASMY 30 Ara, SUN 31 Ara); PREDICT/MON kısa geçmiş (Perf.1M = Perf.3M = listelenmeden beri); BTTC %2,5 / WLFI %1,5 fiyat adımı spread'i (KT1-A ilk kararda PREDICT ve BTTC aldı). 28. gün raporu için 3 duyarlılık satırı ÖNERİSİ orada.
 
 ## Dağıtım (Oracle sunucusu atlas-lab; eskiden Mac)
 Ana sohbet `uretim` dalını ilerletir; sunucu 10 dk içinde çeker, heartbeat gelmezse eski sürüme döner. Koordinatör `uretim`e yazmaz.
 - dağıtıldı: 12d87ad 2026-12-16 21:20 (yedek lab_yedek_20261216)
-- ana sohbet için bekleyen (kod yazılmadı): V35 KT1-A + V36 KT1-A-R ÖNERİSİ (DENEMELER.md 2026-12-30 06:35 UTC; uygulama notu orada).
+- dağıtıldı: K6 vetolar (haftalık atlas-veto.timer), P1 duyarlılık satırları, yarım gzip düzeltmesi (2026-12-31).
+- dağıtıma hazır: (yok)
+- V35 KT1-A + V36 KT1-A-R: canlıda (DENEMELER.md 2026-12-30 06:35 UTC "CANLI"; ilk karar 31 Ara 00:10 UTC). Bekleyen yok.
+- K11 527d212 (lab/analiz/veri_kalitesi.py): çevrimdışı araç, canlı döngü değişmedi; dağıtım gerekmez (canli-veri dalında buluttan çalışır).
 
 ## Sahip kararı bekleyen
 - Ücretsiz, salt okunur VERİ anahtarları (Coinalyze, CryptoPanic) kural 1 kapsamında mı?
