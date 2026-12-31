@@ -225,3 +225,16 @@ Gerekçe: docs/arastirma/k6_vetolar.md.
 - Eşik bölüm sayısına bakılarak değiştirilmez.
 - T1-O yalnız tanımlayıcıdır: pencere içi/dışı mutlak getiri oranı raporlanır. Oran ≥ 1,5 olsa bile V25'te ≥ 30 vetolanacak giriş birikmeden T1 varyantı açılmaz.
 **Sınama sayısı:** K1-O 3 ufuk = 3 sınama. T1-O getiri sınaması değil, sayılmaz. Çalıştırılınca toplam 75 → 78.
+
+## 2026-12-31 11:35 UTC — Y2 tarama karşılaştırması (sahip isteği; ölçüm, varyant değil)
+**Soru:** ATLAS'ın kendi taraması ve sahibin gönderdiği TradingView "En çok yükselenler" sayfası, piyasa ortalamasından iyi coin buluyor mu?
+**Teorik beklenti (veriden önce):** Dört tarama da son 24 saatin sıçramasını ya da oynaklığını seçer; 1-4 saatte maliyet sonrası piyasanın altında kalmaları
+beklenir. Seçilenler büyük ölçüde örtüşür, bu yüzden 12 sınama bağımsız değildir (düzeltme yine 12 üzerinden, temkinli). Yalnız günlük değişimle seçim,
+hareketin ne zaman başladığını bilmez; iyi çıkarsa bu momentumun sürdüğü anlamına gelir.
+**Ölçüm:** lab/tarama.py. Saatte bir (:40 UTC). Gruplar (7'şer coin): atlas_yukselen, atlas_dengeli, atlas_volatil (atlas.py 3708-3861 formülleri, 24 sa hacim
+>= 500.000 USDT, >= 1.000 işlem, > -%15; pandas kopyasıyla birebir sınandı) ve tv_sayfa (piyasa değeri ilk 500, 24 sa değişim, Binance'te işlem gören).
+Binance gerçek zamanlı alış-satış fiyatı, karardan >= 60 sn sonra dolum, %0,1/taraf. Ufuk 1, 4, 24 saat. Kıyas: eşiği geçen tüm pariteler.
+**ATLAS'tan farklar:** ATLAS 4 saatte bir tarar ve listeye doğrudan girmez, skorunu bekler; burada yalnız TARAMANIN değeri ölçülür. TRADING durumu süzgeci
+yerine >= 1.000 işlem şartı var.
+**Karar kuralı:** 12 sınama, bir günün saatleri tek gözlem. 28 gün sonunda |t| >= 2,9 VE net > 0 VE piyasaya fark > 0 olan tarama, V25'in evreni olarak yeni
+varyanta (eşli rastgele kontrolle) yazılır. Hiçbiri geçmezse "yükselen" taraması giriş kaynağı olarak bırakılır. Toplam sınama 78 → 90.
