@@ -10,3 +10,6 @@
 {"sembol": "BINANCE:ARBUSDT", "ufuk": "24s", "giris_ts": 1798601389309, "cikis_ts": 1798687800236, "brut": 0.06553911205074003, "net": 0.06228617529039071, "gec": false}
 {"sembol": "BINANCE:UNIUSDT", "ufuk": "4s", "giris_ts": 1798678860146, "cikis_ts": 1798693270290, "brut": -0.010297029702970195, "net": -0.01405406158415834, "gec": false}
 {"sembol": "BINANCE:SOLUSDT", "ufuk": "1s", "giris_ts": 1798691910276, "cikis_ts": 1798695520311, "brut": 0.0017982671244074488, "net": -0.0006937837175086115, "gec": false}
+{"sembol": "BINANCE:BNBUSDT", "ufuk": "24s", "giris_ts": 1798618169430, "cikis_ts": 1798704580401, "brut": 0.03239130434782611, "net": 0.030327554130434642, "gec": false}
+{"sembol": "BINANCE:ZECUSDT", "ufuk": "24s", "giris_ts": 1798618989438, "cikis_ts": 1798705400408, "brut": 0.09938018699443218, "net": 0.09707768294988983, "gec": false}
+{"sembol": "BINANCE:SOLUSDT", "ufuk": "4s", "giris_ts": 1798691910276, "cikis_ts": 1798706320416, "brut": -0.003923491907797949, "net": -0.00591464884747428, "gec": false}
