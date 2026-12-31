@@ -1123,3 +1123,12 @@
 - Basit aile: 00:07 eşitlemesi 00:10 UTC kararından önce olduğu için 31 Ara günlük kaydı (V35/V36 ilk karar dahil) henüz dalda yok; son kayıt 30 Ara: KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+0,36, E1-R %+0,51, E2/E2-K %+0,19. 31 Ara kaydı 01:07 UTC eşitlemesinde gelmeli.
 - basit_kt5 8 kayıt (yeni yok). Y1 23 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+0,37 ve %-0,75, düşen 10 %+1,76 ve %-0,16, evren %+1,74 ve %-0,29; 4 saat — yükselen 10 %-3,17 ve %0,00, düşen 10 %-1,85 ve %-0,57, evren %+1,01 ve %+1,50 (yorum yok). kesit 7 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 23:25 UTC, veri gecikmesi ortanca ~133 ms).
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 05:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 02:07 UTC (~20 dk önce), heartbeat 02:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,9 ms / p95 24,3 ms, ağ 0,17 sn. Eşitleme 01:07 ve 02:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile — 31 Ara 00:10 UTC günlük kaydı geldi (gecikme 0 dk, kaçan gün 0): KT1 kapısı KAPALI (18 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 262,31 USDT (%+4,92), E1-R 255,61 (%+2,24), E2/E2-K 102,30 (%+2,30); gölgeler ALTUT-SEPET %+3,74, ALTUT-BTCETH %+4,04.
+- V35 KT1-A ilk karar (kapısız): 5 giriş — PREDICT, STRK, ALGO, BIANRENSHENG, BTTC (250 USDT, tamamı dolu). V36 KT1-A-R: BEAMX, PREDICT, ENS, BNB, CFX. 02:06 UTC son fiyatla brüt gösterge KT1-A 251,94 (%+0,78), KT1-A-R 252,29 (%+0,92); tek gün, yorum yok.
+- basit_kt5 9 kayıt (1 yeni): UNI 1 saat brüt %-1,35 / net %-1,54. Y1 27 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+0,85 ve %-0,92, düşen 10 %-0,76 ve %+1,01, evren %+0,42 ve %+1,91; 4 saat — yükselen 10 %+0,04 ve %-0,70, düşen 10 %+0,06 ve %+2,11, evren %+1,60 ve %+3,78 (yorum yok). kesit 8 kayıt (1 yeni), M1 sürüm 2 sürüyor (son 01:25 UTC, veri gecikmesi ortanca ~138 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
