@@ -238,3 +238,15 @@ Binance gerçek zamanlı alış-satış fiyatı, karardan >= 60 sn sonra dolum, 
 yerine >= 1.000 işlem şartı var.
 **Karar kuralı:** 12 sınama, bir günün saatleri tek gözlem. 28 gün sonunda |t| >= 2,9 VE net > 0 VE piyasaya fark > 0 olan tarama, V25'in evreni olarak yeni
 varyanta (eşli rastgele kontrolle) yazılır. Hiçbiri geçmezse "yükselen" taraması giriş kaynağı olarak bırakılır. Toplam sınama 78 → 90.
+
+## 2027-01-01 01:30 İstanbul — V27–V36 değerlendirme uygulama ayrıntıları (PLAN K13; varyant değil, sınama sayısı değişmez)
+Önceden ilan edilen ölçütler (2026-12-16 18:45, 2026-12-30 06:35) aynen; aşağıdakiler yalnız belirtilmemiş boşlukları doldurur.
+Sonuçlara bakılarak seçilmedi (3 karar günü, KT1/KT1-A defterleri boş). Kod: `python3 -m lab.basit.degerlendirme <canli dizini>`.
+- Günlük getiri = ardışık karar kayıtları arası defter değeri farkı / sermaye; kaçan karar günlü aralık eşli farklardan çıkar.
+- Haftalık = ISO haftasının son kaydı. Haftalık eşli fark GA'sı normal yaklaşım (basit.eslesik_fark); günlük eşli farklarınki
+  7 günlük dairesel blok bootstrap (M = 1.000, tohum 20261216), n < 14 ise GA verilmez.
+- Rastgele popülasyon (V27 (3)): 00:10 UTC kesit kapanışları, KT1'in günlük pozisyon sayısı, basit.rastgele_populasyon; KT1'in
+  kendi yolu aynı kapanışlarla yeniden muhasebelenir (basit.yol_getirisi), defter değeriyle değil.
+- DSR: günlük SR; N = bu dosyadaki son "Toplam sınama … → N" (bugün 90); denemeler arası SR varyansı V = 1/T (yetenek yok varsayımı).
+- Dönem: kesinti etkili olmayan kapanmış işlemler çıkış sırasıyla, ≥ 3 gün ve ≥ 30 işlem dolunca kapanır (açgözlü, örtüşmesiz);
+  rejim = dönemde BTC 00:10 kapanış değişimi; yoğunlaşma = en büyük tek parite kârı / toplam kâr (kapanan + açık dilimler).
