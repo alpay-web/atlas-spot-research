@@ -1154,3 +1154,11 @@
 - Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 06:06 UTC son fiyatla: KT1-A 254,21 USDT (%+1,68; STRK %+12,7), KT1-A-R 253,33 (%+1,33); tek gün, yorum yok.
 - basit_kt5 12 kayıt (2 yeni): UNI 4 saat brüt %-1,03 / net %-1,41; SOL 1 saat brüt %+0,18 / net %-0,07. Y1 35 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+2,84 ve %-0,42, düşen 10 %+0,40 ve %-0,96, evren %+0,50 ve %-0,07; 4 saat — yükselen 10 %+3,80 ve %+1,86, düşen 10 %+0,90 ve %-1,58, evren %+2,10 ve %-0,05 (yorum yok). kesit 9 kayıt (1 yeni), M1 sürüm 2 sürüyor (son 05:25 UTC, veri gecikmesi ortanca ~142 ms).
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 11:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 08:07 UTC (~20 dk önce), heartbeat 08:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 19,1 ms / p95 24,5 ms, ağ 0,18 sn. Eşitleme 07:07 ve 08:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 08:06 UTC son fiyatla: KT1-A 250,66 USDT (%+0,26; STRK %+10,5, diğer dördü %-0,7 ile %-3,0 arası), KT1-A-R 252,24 (%+0,90); tek gün, yorum yok.
+- basit_kt5 12 kayıt (yeni yok). Y1 39 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+1,20 ve %-3,67, düşen 10 %-0,35 ve %-2,21, evren %-0,26 ve %-0,74; 4 saat — yükselen 10 %+2,07 ve %+1,59, düşen 10 %-1,21 ve %-2,59, evren %+0,21 ve %-0,61 (yorum yok). kesit 9 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 07:25 UTC, veri gecikmesi ortanca ~141 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
