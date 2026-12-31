@@ -1219,5 +1219,5 @@
 ## 2026-12-31 23:25 (İstanbul) koordinatör — K12 V27–V36 duyarlılık satırları
 - `python3 -m lab.basit.duyarlilik <canli dizini>`: V27–V36 için ana sonuç + 3 önceden ilan edilmiş çıkarma (bayat / kısa geçmiş / spread > %1). Tanımlar P1 ile aynı fonksiyondan. Birim giriş lotu; strateji yeniden çalıştırılmaz, bayraklı dilimin kârı/zararı çıkarılır. KT5'te bayat satırı yok (günlük alan okumaz). Yalnız raporlama, varyant kodu değişmedi; dağıtım gerekmez.
 - pytest 295 geçti (5 test yeni), ruff temiz. Commit 6dcce8a. Ana toplamlar state.json defter değerleriyle birebir tuttu (doğrulama).
-- Veri kalitesi notu (canli-veri 20:07 UTC): bayraklı dilim yalnız V35/V36'da — KT1-A'da PREDICT (kısa geçmiş) ve BTTC (spread), KT1-A-R'de PREDICT. E1/E1-R/E2/E2-K'nın 29 Ara girişleri ilk kesitten önce olduğu için "kesitsiz" sayılıyor (12 dilim). Sonuçlara yorum yok; ilk değerlendirme 28. günde.
+- Veri kalitesi notu (canli-veri 20:07 UTC): bayraklı dilim yalnız V35/V36'da — KT1-A'da PREDICT (kısa geçmiş) ve BTTC (spread), KT1-A-R'de PREDICT. E1/E1-R/E2/E2-K'nın 29 Ara girişleri ilk kesitten önce olduğu için "kesitsiz" sayılıyor (14 dilim). Sonuçlara yorum yok; ilk değerlendirme 28. günde.
 - Kuyrukta yalnız K7 (pazartesi) kaldı.
