@@ -8,3 +8,4 @@
 {"sembol": "BINANCE:VIRTUALUSDT", "ufuk": "4s", "giris_ts": 1798644729807, "cikis_ts": 1798659139948, "brut": -0.04435092262868234, "net": -0.04687837204788081, "gec": false}
 {"sembol": "BINANCE:UNIUSDT", "ufuk": "1s", "giris_ts": 1798678860146, "cikis_ts": 1798682470181, "brut": -0.013465346534653366, "net": -0.015437429306930595, "gec": false}
 {"sembol": "BINANCE:ARBUSDT", "ufuk": "24s", "giris_ts": 1798601389309, "cikis_ts": 1798687800236, "brut": 0.06553911205074003, "net": 0.06228617529039071, "gec": false}
+{"sembol": "BINANCE:UNIUSDT", "ufuk": "4s", "giris_ts": 1798678860146, "cikis_ts": 1798693270290, "brut": -0.010297029702970195, "net": -0.01405406158415834, "gec": false}
