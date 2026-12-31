@@ -3,3 +3,5 @@ Created symlink /etc/systemd/system/timers.target.wants/atlas-ms.timer → /etc/
 2026-12-30 01:46:59 güncellendi b667dfc15702714726fccc928504a0666e2f2660 -> bf70f2e2a39be22285f6fa665ad086756f1a1365
 2026-12-30 01:57:28 güncellendi bf70f2e2a39be22285f6fa665ad086756f1a1365 -> 1697c2384e63cfa171aa9cdc3502c41189fb21f8
 2026-12-30 09:53:59 güncellendi 1697c2384e63cfa171aa9cdc3502c41189fb21f8 -> 515778dfb2c1bb1ec27876ee3d119835671f6532
+Created symlink /etc/systemd/system/timers.target.wants/atlas-veto.timer → /etc/systemd/system/atlas-veto.timer.
+2026-12-31 10:41:59 güncellendi 515778dfb2c1bb1ec27876ee3d119835671f6532 -> 2caf567b73f0bbec3506c36979c27fe8807e4116
