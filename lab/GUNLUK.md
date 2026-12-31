@@ -1146,3 +1146,11 @@
 - İlk denetim (canli-veri 31 Ara 06:07 UTC): boşluk, tekrar, bozuk satır, donmuş fiyat ve kopya yok. KT5/Y1 ufuk süreleri doğru. Başlatma gecikmeleri (29 Ara) beklenen durum.
 - Yeni bulgu: 31 Ara 00:10'da SUN'un günlük mumu devrilmemişti (gün devri bayatlığı 2/186 parite-gün). PREDICT ve MON kısa geçmişli: Perf.1M = Perf.3M = listelenmeden beri getiri, PREDICT ~20 günlük. BTTC'de fiyat adımı spread'i %2,53, WLFI'da ~%1,5. KT1-A ilk kararda PREDICT ve BTTC'yi aldı. Varyant kodu değişmedi.
 - 28. gün raporu için 3 duyarlılık satırı ÖNERİSİ docs/arastirma/veri_kalitesi.md'de: bayat, kısa geçmiş ve spread > %1 olanlar çıkarılmış. Bunlar raporlama satırıdır, varyant değildir. Canlı döngü değişmedi, dağıtım gerekmez. PLAN'daki eski "V35/V36 bekleyen" satırı "canlıda" diye düzeltildi.
+
+## 2026-12-31 09:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 06:07 UTC (~20 dk önce), heartbeat 06:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 19,0 ms / p95 22,6 ms, ağ 0,28 sn. Eşitleme 05:07 ve 06:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 06:06 UTC son fiyatla: KT1-A 254,21 USDT (%+1,68; STRK %+12,7), KT1-A-R 253,33 (%+1,33); tek gün, yorum yok.
+- basit_kt5 12 kayıt (2 yeni): UNI 4 saat brüt %-1,03 / net %-1,41; SOL 1 saat brüt %+0,18 / net %-0,07. Y1 35 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+2,84 ve %-0,42, düşen 10 %+0,40 ve %-0,96, evren %+0,50 ve %-0,07; 4 saat — yükselen 10 %+3,80 ve %+1,86, düşen 10 %+0,90 ve %-1,58, evren %+2,10 ve %-0,05 (yorum yok). kesit 9 kayıt (1 yeni), M1 sürüm 2 sürüyor (son 05:25 UTC, veri gecikmesi ortanca ~142 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
