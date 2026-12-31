@@ -1178,3 +1178,11 @@
 ## 2026-12-31 14:35 (İstanbul) — Y2 tarama karşılaştırması
 - ATLAS'ın 3 tarama modu + TradingView yükselenler sayfası saatlik ölçülüyor (tarama.jsonl, :40 UTC, Binance gerçek zamanlı fiyat). Toplam sınama 90.
 - Erişim reddi (403/418/451) görülürse ölçüm kendini kapatır ve errors.jsonl'e yazar.
+
+## 2026-12-31 15:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 12:07 UTC (~20 dk önce), heartbeat 12:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 17,4 ms / p95 21,7 ms, ağ 0,21 sn. Eşitleme 11:07, 11:22 (güncelleme sonrası) ve 12:07'de geldi; sunucu kodu 10:41 ve 11:22 UTC'de güncellendi, atlas-veto.timer kuruldu. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok. Y2 tarama.jsonl eşitleme listesinde (sunucu/esitle.sh) ama 12:07 eşitlemesinde dalda yok; Y2 commit'i 11:16 UTC, sunucu güncellemesi 11:22 UTC (31dbc34, main geçmişinde görünmüyor). 11:40 ölçümü ya yapılmadı ya da kod henüz dağıtılmadı — sonraki nöbette tekrar bakılmalı.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 12:06 UTC son fiyatla: KT1-A 252,48 USDT (%+0,99; STRK %+12,2, diğerleri %-3,1 ile %0 arası), KT1-A-R 250,43 (%+0,17); tek gün, yorum yok.
+- basit_kt5 15 kayıt (yeni yok). Y1 49 ölçüm (6 yeni, ilk iki 24 saatlik ölçüm dahil): 1 saat — yükselen 10 brüt %-0,39 ve %-0,96, düşen 10 %+1,40 ve %-1,17, evren %+0,26 ve %-0,06; 4 saat — yükselen 10 %-3,08 ve %-2,88, düşen 10 %-1,94 ve %-0,51, evren %-0,89 ve %-0,35; 24 saat — yükselen 10 %-2,61 ve %+0,26, düşen 10 %-3,24 ve %-3,69, evren %+0,65 ve %+0,21 (yorum yok). kesit 10 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 11:25 UTC, veri gecikmesi ortanca ~139 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
