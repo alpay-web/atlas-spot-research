@@ -1132,3 +1132,11 @@
 - V35 KT1-A ilk karar (kapısız): 5 giriş — PREDICT, STRK, ALGO, BIANRENSHENG, BTTC (250 USDT, tamamı dolu). V36 KT1-A-R: BEAMX, PREDICT, ENS, BNB, CFX. 02:06 UTC son fiyatla brüt gösterge KT1-A 251,94 (%+0,78), KT1-A-R 252,29 (%+0,92); tek gün, yorum yok.
 - basit_kt5 9 kayıt (1 yeni): UNI 1 saat brüt %-1,35 / net %-1,54. Y1 27 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %+0,85 ve %-0,92, düşen 10 %-0,76 ve %+1,01, evren %+0,42 ve %+1,91; 4 saat — yükselen 10 %+0,04 ve %-0,70, düşen 10 %+0,06 ve %+2,11, evren %+1,60 ve %+3,78 (yorum yok). kesit 8 kayıt (1 yeni), M1 sürüm 2 sürüyor (son 01:25 UTC, veri gecikmesi ortanca ~138 ms).
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 07:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 04:07 UTC (~20 dk önce), heartbeat 04:06:50 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,9 ms / p95 25,4 ms, ağ 0,17 sn. Eşitleme 03:07 ve 04:07'de düzenli geldi. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 04:06 UTC son fiyatla: KT1-A 255,55 USDT (%+2,22; STRK %+14,5 taşıyor), KT1-A-R 254,49 (%+1,80); tek gün, yorum yok.
+- basit_kt5 10 kayıt (1 yeni): ARB 24 saat brüt %+6,55 / net %+6,23. Y1 31 ölçüm (4 yeni): 1 saat — yükselen 10 brüt %-0,99 ve %-0,99, düşen 10 %-0,40 ve %+0,36, evren %-0,57 ve %+0,12; 4 saat — yükselen 10 %+0,09 ve %+0,76, düşen 10 %-0,04 ve %+0,11, evren %+1,50 ve %+2,00 (yorum yok). kesit 8 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 03:25 UTC, veri gecikmesi ortanca ~135 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
