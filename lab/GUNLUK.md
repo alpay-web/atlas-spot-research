@@ -1380,3 +1380,10 @@
 - Y2 tarama 70 ölçüm (6 yeni). Brüt, 1 saat (giriş 17:41 / 18:41 UTC): atlas_yukselen %-0,16 / %+1,49, atlas_dengeli %-1,09 / %+0,91, atlas_volatil %-0,20 / %+1,25, tv_sayfa %-2,18 / %-0,13, evren %-0,58 / %+0,07. 4 saat (14:41 / 15:41): atlas_yukselen %+0,34 / %+1,38, atlas_dengeli %+1,59 / %+1,18, atlas_volatil %+1,59 / %+3,01, tv_sayfa %+0,84 / %+0,57, evren %+0,10 / %+0,11. 24 saat (31 Ara 18:41 / 19:41): atlas_yukselen %-2,62 / %-1,70, atlas_dengeli %-1,05 / %+0,55, atlas_volatil %-0,87 / %+0,76, tv_sayfa %-3,08 / %+0,07, evren %+1,12 / %+1,19 (yorum yok).
 - kesit 18 kayıt (yeni yok), M1 sürüm 2 sürüyor (70 başarılı koşu + 1 hata, son 19:25 UTC, veri gecikmesi ortanca ~140 ms). k1_golge boş.
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-02 01:30 (İstanbul) koordinatör — K16 V25/V26 değerlendirme aracı ve K7 provası
+- Kuyrukta yalnız pazartesi K7 vardı; K7'nin "V25/V26 raporu" kısmı için araç yoktu (lab/rapor.py yalnız toplam yazar). K16 eklendi ve yapıldı (24dea37): `python3 -m lab.analiz.v25_degerlendirme <canli dizini>` — 2026-12-12 kabul ölçütü + V25 − V26 "ayrışma" (Welch %90 GA, işlem başı), tutma-saati başı, çıkış nedenleri, dönem/DSR/V26 popülasyonu/rejim/pay, kesinti dışlama. Uygulama ayrıntıları DENEMELER 2027-01-02 01:30'da, hiç işlem yokken yazıldı. +7 test, pytest 332 geçti, ruff temiz.
+- Sunucuda V25/V26 işlemi 0: beklenen durum. İlk başlatmada yalnız 139 görüntüyle ısındı (29 Ara 21:33 UTC); 50 × 4 sa bar şartıyla tahmini ısınma **7 Oca 00:00 UTC**. V25'in 28 günlük değerlendirmesi fiilen o tarihten sonra birikir.
+- K7 provası (canli-veri 22:07 UTC): paralel, yukselen, tarama, basit.degerlendirme, basit.duyarlilik, veri_kalitesi, m1_karar — 7'si de hatasız çalıştı; sonuçlara yorum yok.
+- Not: heartbeat'te emekli V05/V07/V09/V11/V15–V18/V24'ün emeklilik öncesi açılmış pozisyonları "açık" görünmeye devam ediyor (29 Ara'dan beri kapanmadı); emekli defter, sonuçlara girmez — ana sohbetin bilgisine.
+- Canlı kod değişmedi; dağıtım gerekmez. Sıradaki: K7 (pazartesi 4 Oca), M1 kararı 6 Oca.
