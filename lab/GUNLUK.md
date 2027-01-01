@@ -1283,3 +1283,13 @@
 - Belirtilmemiş boşluklar (pencere = sürüm 2'nin ilk UTC günü + 6 gün, gün içi n ağırlığı, spread tanımı, en az 5 gün, 12 sınama yalnız aday çıkarsa) DENEMELER 2027-01-01 09:30'a kod yazılmadan önce commit edildi (ca66c2f); eşikler değişmedi.
 - pytest 321 geçti (12 yeni), ruff temiz. Commit 1425c88. Çevrimdışı araç; canlı döngü değişmedi, dağıtım gerekmez. canli-veri 06:07 UTC ile duman testi: "ARA BAKIŞ — KARAR DEĞİL", 3 geçerli gün; sonuçlara yorum yok.
 - M1 veri kalitesi: 51 başarılı koşu, 1 hata (30 Ara 06:31 DNS), 30 Ara 21 + 1, 31 Ara 24/24, 5 parite tam, veri gecikmesi ortanca 140 ms. Ortam: bulut kabına `hypothesis` yeniden kuruldu, depo değişmedi.
+
+## 2027-01-01 09:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 06:07 UTC (~20 dk önce), heartbeat 06:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 19,1 ms / p95 23,0 ms, ağ 0,17 sn. Eşitleme 05:07 ve 06:07'de düzenli geldi. Sunucu kodu son güncelleme 31 Ara 11:22 UTC (yeni yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile: yeni günlük kayıt yok (son 1 Oca 00:10 UTC; sonraki 2 Oca 00:10 UTC). KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. Kayıt değerleri aynı: E1 %+1,31, E1-R %+0,24, E2/E2-K %+2,00, KT1-A %-1,61, KT1-A-R %-1,67.
+- basit_kt5 22 kayıt (1 yeni): SOL 24 saat brüt %-2,09 / net %-2,32. Y1 103 ölçüm (6 yeni): 1 saat (giriş 03:21 / 04:21 UTC) — yükselen 10 brüt %+0,91 / %-0,58, düşen 10 %-0,23 / %-0,67, evren %+0,12 / %-0,22; 4 saat (00:21 / 01:21) — yükselen 10 %+1,18 / %+0,21, düşen 10 %+0,09 / %+0,80, evren %+0,12 / %+0,24; 24 saat (31 Ara 04:21 / 05:21 giriş) — yükselen 10 %-7,66 / %-8,19, düşen 10 %+1,07 / %+1,25, evren %-3,61 / %-3,71 (yorum yok).
+- Y2 tarama 33 ölçüm (4 yeni). Brüt, 1 saat (giriş 03:41 / 04:41 UTC): atlas_yukselen %-1,75 / %-1,52, atlas_dengeli %-1,51 / %-0,73, atlas_volatil %-1,80 / %-0,98, tv_sayfa %-0,04 / %-0,65, evren %-0,34 / %+0,10. 4 saat (00:41 / 01:41): atlas_yukselen %-0,69 / %+0,05, atlas_dengeli %-0,50 / %+1,21, atlas_volatil %-1,46 / %+0,50, tv_sayfa %+0,38 / %+0,15, evren %+0,11 / %+0,33 (yorum yok).
+- kesit 15 kayıt (1 yeni, 04:10 UTC), M1 sürüm 2 sürüyor (57 koşu, son 05:25 UTC, veri gecikmesi ortanca ~137 ms). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
