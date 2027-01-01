@@ -1278,7 +1278,7 @@
 - kesit 14 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 03:25 UTC, veri gecikmesi ortanca ~138 ms). k1_golge boş.
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
 
-## 2027-01-01 12:30 (İstanbul) koordinatör — K14 M1 karar aracı
+## 2027-01-01 09:40 (İstanbul) koordinatör — K14 M1 karar aracı
 - Kuyrukta yalnız K7 (pazartesi) vardı; koordinatör K14'ü ekledi ve yaptı: `python3 -m lab.analiz.m1_karar <canli dizini>`. M1'in 7 gün kuralı (kahin maliyeti aşan oran < %5 → ufuk kapanır; 250 ms gecikmeli brüt − (%0,20 + spread) günler arası t ≥ 3 → varyant adayı, yoksa konu kapanır) şimdiye kadar kodda yoktu; karar günü 6 Oca, K7'den önce.
 - Belirtilmemiş boşluklar (pencere = sürüm 2'nin ilk UTC günü + 6 gün, gün içi n ağırlığı, spread tanımı, en az 5 gün, 12 sınama yalnız aday çıkarsa) DENEMELER 2027-01-01 09:30'a kod yazılmadan önce commit edildi (ca66c2f); eşikler değişmedi.
 - pytest 321 geçti (12 yeni), ruff temiz. Commit 1425c88. Çevrimdışı araç; canlı döngü değişmedi, dağıtım gerekmez. canli-veri 06:07 UTC ile duman testi: "ARA BAKIŞ — KARAR DEĞİL", 3 geçerli gün; sonuçlara yorum yok.
