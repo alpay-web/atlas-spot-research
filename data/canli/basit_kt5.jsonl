@@ -25,3 +25,5 @@
 {"sembol": "BINANCE:TIAUSDT", "ufuk": "1s", "giris_ts": 1798809708518, "cikis_ts": 1798813318553, "brut": -0.018754688672168007, "net": -0.021464885971492875, "gec": false}
 {"sembol": "BINANCE:LTCUSDT", "ufuk": "1s", "giris_ts": 1798816848596, "cikis_ts": 1798820478632, "brut": 0.008512769153730781, "net": 0.006496752128192451, "gec": false}
 {"sembol": "BINANCE:TIAUSDT", "ufuk": "4s", "giris_ts": 1798809708518, "cikis_ts": 1798824128667, "brut": -0.02738184546136546, "net": -0.02932610915228817, "gec": false}
+{"sembol": "BINANCE:LTCUSDT", "ufuk": "4s", "giris_ts": 1798816848596, "cikis_ts": 1798831258744, "brut": 0.011767651477215813, "net": 0.009495252879319072, "gec": false}
+{"sembol": "BINANCE:QNTUSDT", "ufuk": "24s", "giris_ts": 1798745731291, "cikis_ts": 1798832148755, "brut": 0.10546601261387534, "net": 0.10173023779527557, "gec": false}
