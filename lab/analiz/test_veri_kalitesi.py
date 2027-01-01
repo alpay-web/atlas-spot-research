@@ -107,3 +107,38 @@ def test_denetle_ve_rapor_dizinden(tmp_path):
     assert r["basit_gunluk"] is None
     metin = V.rapor(r)
     assert "kesit.jsonl" in metin and "dosya yok" in metin
+
+
+def test_fiyat_adimi_kisitli_en_dar_spreadden():
+    # A: spread bir kesitte %2,5, diğerinde %3 → en dar %2,5 (kısıtlı). B: %0,2 ve %0,1 → en dar %0,1 (kısıtlı değil).
+    r = V.kesit_denetle([kesit(601, {"BINANCE:AUSDT": par(close=1, bid=0.9875, ask=1.0125),
+                                     "BINANCE:BUSDT": par(close=1, bid=0.999, ask=1.001)}),
+                         kesit(602, {"BINANCE:AUSDT": par(close=1, bid=0.985, ask=1.015, volume=2000),
+                                     "BINANCE:BUSDT": par(close=1, bid=0.9995, ask=1.0005, volume=2000)})])
+    assert r["adim_kisitli"] == [("A", 2.5)]
+    assert abs(r["en_dar_spread"]["B"] - 0.001) < 1e-9
+
+
+def test_fiyat_kontrol_sureklilik_esik_ve_yarim_spread_aciklamasi():
+    satir = [{"ts": 10 * H + 5, "n": 92, "ortanca": 0.04, "p95": 0.2, "en_kotu": {"X": 0.3, "A": 1.27, "C": 0.9}},
+             {"ts": 11 * H + 9, "n": 92, "ortanca": 0.15, "p95": 0.3, "en_kotu": {"Y": 0.2, "A": 1.26, "C": 0.9}},
+             {"ts": 13 * H + 1, "n": 90, "ortanca": 0.03, "p95": 0.25, "en_kotu": {"Z": 0.2, "A": 1.26, "C": 0.8}}]
+    r = V.fiyat_kontrol_denetle(satir, {"A": 0.0253, "C": 0.004})
+    assert r["eksik_saat"] == [12] and r["tekrar_saat"] == []
+    assert r["ortanca_asan"] == [(11, 0.15)]
+    assert r["n_en_az"] == 90 and r["p95_en_cok"] == 0.3
+    a = {x["sembol"]: x for x in r["aykiri"]}
+    assert a["A"]["kayit"] == 3 and a["A"]["aciklama"] == "yarım spread"      # 1,27 ≤ 1,265·1,1 + 0,02
+    assert a["C"]["aciklama"] == "yarım spread'i aşıyor"                               # 0,9 > 0,2·1,1 + 0,02
+    assert a["X"]["aciklama"] == "kesitte yok"
+    assert r["aykiri"][0]["sembol"] in ("A", "C")                             # en sık görülen önce
+
+
+def test_denetle_fiyat_kontrolu_kesit_spreadiyle_birlestirir(tmp_path):
+    (tmp_path / "kesit.jsonl").write_text(json.dumps(kesit(600, {"BINANCE:AUSDT": par(close=1, bid=0.99, ask=1.01)})) + "\n")
+    (tmp_path / "fiyat_kontrol.jsonl").write_text(json.dumps({"ts": H, "n": 1, "ortanca": 1.0, "p95": 1.0,
+                                                              "en_kotu": {"A": 1.0}}) + "\n")
+    r = V.denetle(str(tmp_path))
+    assert r["fiyat_kontrol"]["aykiri"][0]["aciklama"] == "yarım spread"
+    metin = V.rapor(r)
+    assert "fiyat_kontrol.jsonl" in metin and "yarım spread" in metin and "fiyat adımı kısıtlı" in metin

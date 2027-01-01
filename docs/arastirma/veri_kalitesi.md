@@ -55,3 +55,25 @@ Bayraklar lotun giriş günündeki 00:10 kesitinden okunur. "X hariç" = bayrakl
 sermayeye oranla; strateji yeniden çalıştırılmaz. KT5'te birim giriştir, bayraklar girişin 4 saatlik kesitinden okunur.
 KT5 günlük alan okumadığı için bayat satırı yoktur. Kesiti olmayan giriş günleri (29 Ara, sunucu başlangıcı) ayrı sayılır.
 Tanımlar P1 ile aynı fonksiyondan gelir (`lab.paralel.duyarlilik_kumeleri`).
+
+## Ek — K15 (2027-01-01): fiyat_kontrol.jsonl ve fiyat adımı
+
+Kaynak: `canli-veri` dalı, 1 Oca 10:00–20:41 UTC (10 saatlik kayıt) ve kesit.jsonl (18 görüntü). Getiriye bakılmadı.
+Araç: `python3 -m lab.analiz.veri_kalitesi <canli dizini>` artık fiyat_kontrol.jsonl bölümünü ve "fiyat adımı kısıtlı" satırını da yazar.
+
+- **Süreklilik:** 10 kayıt, eksik ya da tekrar saat yok; her kayıtta 92 parite. TradingView son fiyatı ile Binance orta fiyatı
+  arasındaki farkın ortancası en çok %0,082 (eşik %0,1 hiç aşılmadı), p95 en çok %0,26.
+- **Kalıcı aykırılar veri hatası değil:** BTTC (%1,266, 10/10 kayıt), WLFI (%0,75–0,76, 10/10) ve BONK (%0,26, 4/10) farkı,
+  kesitte görülen en dar spread'in yarısına eşit (BTTC %2,53 / 2 = %1,266; WLFI %1,46 / 2 = %0,73; BONK %0,50 / 2 = %0,25).
+  TradingView "close"u son işlem fiyatıdır, bid ya da ask'tadır; orta fiyattan sapması tanım gereği yarım spread kadardır.
+  Kâğıt dolumlar orta fiyatı değil temkinli tarafı kullandığı için (alış max(ask, close), satış min(bid, close)) bu fark
+  sonuçlara iyimserlik katmaz. Yalnız `yol_getirisi` (KT1 ve rastgele popülasyon aynı muhasebe) sabit %0,27 gidiş-dönüş
+  maliyeti varsayar; gerçek maliyet BTTC'de bunun ~10, WLFI'de ~6 katıdır. Bu, K12'nin "(c) spread > %1 hariç" satırıyla zaten ayrılır.
+- **Yarım spread'i aşan tekil aykırılar:** SENT (%0,42), PYTH (%0,56), APT (%0,42), QNT (%0,33) 1–2 kayıtta, spread'leri
+  %0,02–0,04. TradingView'ın 30–120 sn bayatlığıyla uyumlu (hızlı hareket anı); kalıcı değil, nöbet eşiğini etkilemiyor.
+- **Fiyat adımı kısıtlı 8 parite** (görülen en dar spread > gidiş-dönüş komisyonu %0,2): BTTC %2,53, WLFI %1,46, BONK %0,50,
+  JASMY %0,36, ENS %0,34, SHIB %0,32, PEPE %0,25, ETC %0,21. Bu paritelerde fiyat adım adım oynar; JASMY'nin KT5 1 saat ve
+  4 saat brüt getirisinin aynı çıkması (%+0,39 = tek adım, 1/259) bir hata değil, fiyat adımı etkisidir.
+- **Öneri (28. gün raporu için, karar kuralını değiştirmez):** K12'nin "(c) spread > %1" satırı BTTC ve WLFI'yi ayırır. Fiyat
+  adımı kısıtlı 8 parite ayrıca sayılır (kaç giriş, toplam kâr/zararın payı); eşik yeni bir duyarlılık satırı olmaz,
+  yalnız bilgi olarak yazılır. Canlı kod değişmedi.

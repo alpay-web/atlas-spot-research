@@ -2,7 +2,7 @@
 
 Kullanım: python3 -m lab.analiz.veri_kalitesi <canli dizini>   (ör. canli-veri dalındaki data/canli veya /var/lib/atlas/canli)
 
-Kapsam: kesit.jsonl (P1), basit_gunluk.jsonl (V27–V36), basit_kt5.jsonl (V30), yukselen.jsonl (Y1).
+Kapsam: kesit.jsonl (P1), basit_gunluk.jsonl (V27–V36), basit_kt5.jsonl (V30), yukselen.jsonl (Y1), fiyat_kontrol.jsonl (K15).
 Getiri, IC, t ya da kazanan/kaybeden HESAPLANMAZ; yalnız sayım, zaman, eksik alan ve tutarlılık. K7'nin 28 gün öncesi
 "yalnız veri kalitesi" raporu bunu kullanır. Eşikler veri kalitesi eşikleridir (strateji parametresi değil); veri
 görülmeden, kayıt biçiminden yazıldı:
@@ -14,6 +14,13 @@ görülmeden, kayıt biçiminden yazıldı:
 - Kısa geçmiş: Perf.1M == Perf.3M ise TradingView pencereyi dolduramamış, ikisini de listelenmeden bu yana getiriden
   hesaplamıştır (30 g getirisi aslında "listelenmeden beri" getiridir). SMA50/SMA20 boşsa parite 50/20 günden gençtir.
 - Defter eksikliği yalnız defter bir kez kayda girdikten SONRA sayılır (yeni varyantın canlıya alınmadan önceki günleri hata değil).
+- Fiyat adımı kısıtlı (K15): kesitte görülen EN DAR spread (ask-bid)/orta, gidiş-dönüş komisyonundan (%0,2) büyükse parite
+  tek fiyat adımıyla bile komisyondan pahalıdır; bu paritelerde fiyat adım adım oynar (kısa ufuklu brüt değerler aynı çıkabilir).
+- fiyat_kontrol.jsonl (K15, 1 Oca 2027'de eklendi): saatlik TradingView son fiyatı ile Binance orta fiyatı farkı. TV'nin
+  "close"u son işlemdir, yani bid ya da ask'tadır; orta fiyattan sapması en fazla yarım spread olmalıdır. Bir aykırı,
+  kesitteki en dar spread'in yarısını YARIM_SPREAD_PAYI'ndan fazla aşmıyorsa "yarım spread ile açıklanır" sayılır;
+  aşıyorsa TV kaydı Binance'ten geride kalmış (30–120 sn bayatlık, hızlı hareket) ya da kaynak farkı vardır.
+  FARK_ESIK nöbetin bildirim eşiğidir (GUNLUK 2027-01-01 13:00).
 """
 import json
 import os
@@ -31,6 +38,9 @@ UFUK_TOLERANS_MS = 15 * 60_000
 SAAT_MS = 3_600_000
 GUN_MS = 86_400_000
 ORNEK = 5                       # raporda her bulgu için gösterilen en fazla örnek
+ADIM_ESIK = 0.002               # gidiş-dönüş komisyonu (%0,1/taraf × 2)
+FARK_ESIK = 0.1                 # % — fiyat_kontrol ortancası için nöbet eşiği
+YARIM_SPREAD_PAYI = 0.10        # göreli pay; ayrıca 0,02 yüzde puan mutlak pay (yuvarlama)
 
 
 def _oku(yol):
@@ -70,7 +80,7 @@ def kesit_denetle(satirlar):
          "parite": [len(s["d"]) for s in satirlar], "az_parite": [s["dilim"] for s in satirlar if len(s["d"]) < p.ASGARI_PARITE],
          "eksik_alan": Counter(), "aralik_disi": [], "ters_kotasyon": [], "genis_spread": [], "kotasyon_uyumsuz": [],
          "gun_devri_bayat": [], "gun_devri_bilinmiyor": 0, "donmus": [], "hacim_geriledi": [], "kopya": [],
-         "evren_giren": [], "evren_cikan": [], "kisa_gecmis": set()}
+         "evren_giren": [], "evren_cikan": [], "kisa_gecmis": set(), "en_dar_spread": {}}
     onceki = None
     for s in satirlar:
         d, dl = s["d"], s["dilim"]
@@ -89,8 +99,13 @@ def kesit_denetle(satirlar):
             if bid and ask:
                 if bid > ask:
                     r["ters_kotasyon"].append((dl, _kisa(sym), round(1e4 * (bid / ask - 1), 1)))
-                elif (ask - bid) / ((ask + bid) / 2) > GENIS_SPREAD:
-                    r["genis_spread"].append((dl, _kisa(sym), round(100 * (ask - bid) / ((ask + bid) / 2), 2)))
+                else:
+                    sp = (ask - bid) / ((ask + bid) / 2)
+                    if sp > GENIS_SPREAD:
+                        r["genis_spread"].append((dl, _kisa(sym), round(100 * sp, 2)))
+                    if sp > 0:
+                        k = _kisa(sym)
+                        r["en_dar_spread"][k] = min(sp, r["en_dar_spread"].get(k, sp))
                 if c and not bid * (1 - KOTASYON_PAYI) <= c <= ask * (1 + KOTASYON_PAYI):
                     r["kotasyon_uyumsuz"].append((dl, _kisa(sym)))
             if v.get("Perf.1M") is not None and v.get("Perf.1M") == v.get("Perf.3M"):
@@ -114,6 +129,8 @@ def kesit_denetle(satirlar):
             r["evren_cikan"] += [(dl, _kisa(x)) for x in sorted(set(onceki["d"]) - set(d))]
         onceki = s
     r["kisa_gecmis"] = sorted(r["kisa_gecmis"])
+    r["adim_kisitli"] = [(k, round(100 * x, 2)) for k, x in sorted(r["en_dar_spread"].items(), key=lambda t: -t[1])
+                         if x > ADIM_ESIK]
     return r
 
 
@@ -170,17 +187,47 @@ def yukselen_denetle(satirlar):
     return r
 
 
+# ---------------- fiyat_kontrol.jsonl ----------------
+def fiyat_kontrol_denetle(satirlar, en_dar_spread=None):
+    """en_dar_spread: {kısa sembol: kesitte görülen en dar spread (oran)} — aykırıların yarım spread ile açıklanması için."""
+    en_dar_spread = en_dar_spread or {}
+    satirlar = sorted(satirlar, key=lambda r: r["ts"])
+    eksik, tekrar = _bosluklar([r["ts"] // SAAT_MS for r in satirlar])
+    r = {"kayit": len(satirlar), "eksik_saat": eksik, "tekrar_saat": tekrar,
+         "ortanca_asan": [(s["ts"] // SAAT_MS, s["ortanca"]) for s in satirlar if s.get("ortanca", 0) > FARK_ESIK],
+         "ortanca_en_cok": max((s.get("ortanca", 0) for s in satirlar), default=None),
+         "p95_en_cok": max((s.get("p95", 0) for s in satirlar), default=None),
+         "n_en_az": min((s.get("n", 0) for s in satirlar), default=None), "aykiri": []}
+    say, enb = Counter(), {}
+    for s in satirlar:
+        for k, v in (s.get("en_kotu") or {}).items():
+            say[k] += 1
+            enb[k] = max(v, enb.get(k, v))
+    for k, n in say.most_common():
+        yarim = 100 * en_dar_spread[k] / 2 if k in en_dar_spread else None
+        if yarim is None:
+            ac = "kesitte yok"
+        else:
+            ac = "yarım spread" if enb[k] <= yarim * (1 + YARIM_SPREAD_PAYI) + 0.02 else "yarım spread'i aşıyor"
+        r["aykiri"].append({"sembol": k, "kayit": n, "en_cok": enb[k],
+                            "yarim_spread": None if yarim is None else round(yarim, 3), "aciklama": ac})
+    return r
+
+
 # ---------------- rapor ----------------
 def denetle(dizin):
     out = {}
     for ad, fn in (("kesit", kesit_denetle), ("basit_gunluk", gunluk_denetle), ("basit_kt5", kt5_denetle),
-                   ("yukselen", yukselen_denetle)):
+                   ("yukselen", yukselen_denetle), ("fiyat_kontrol", None)):
         o = _oku(os.path.join(dizin, ad + ".jsonl"))
         if o is None:
             out[ad] = None
             continue
         satirlar, bozuk = o
-        out[ad] = fn(satirlar)
+        if fn is None:
+            out[ad] = fiyat_kontrol_denetle(satirlar, (out.get("kesit") or {}).get("en_dar_spread"))
+        else:
+            out[ad] = fn(satirlar)
         out[ad]["bozuk_satir"] = bozuk
     return out
 
@@ -215,6 +262,7 @@ def rapor(r):
               _satir("donmuş fiyat (close ve hacim 4 saat aynı)", k["donmus"]),
               _satir("gün içinde hacim geriledi", k["hacim_geriledi"]), _satir("kopya (aynı close ve hacim)", k["kopya"]),
               _satir("kısa geçmiş (Perf.1M = Perf.3M; 30 g getirisi listelenmeden beri)", k["kisa_gecmis"]),
+              _satir(f"fiyat adımı kısıtlı (en dar spread > %{100 * ADIM_ESIK:.1f}, %)", k["adim_kisitli"]),
               _satir("evrene giren", k["evren_giren"]), _satir("evrenden çıkan", k["evren_cikan"])]
     g = r.get("basit_gunluk")
     s += ["", "## basit_gunluk.jsonl (V27–V36)"]
@@ -243,6 +291,19 @@ def rapor(r):
             s.append(f"- {ad}: kayıt {x['kayit']}; eksik saat {_liste(x['eksik_saat'])}; tekrar {_liste(x['tekrar_saat'])}")
         s += [_satir(f"az evren (< {y.ASGARI_PARITE})", u["az_evren"]), _satir(f"eksik grup (< {y.GRUP})", u["eksik_grup"]),
               _satir("ufuk süresi sapması (> 15 dk)", u["ufuk_sapmasi"])]
+    f = r.get("fiyat_kontrol")
+    s += ["", "## fiyat_kontrol.jsonl (TradingView son fiyatı − Binance orta fiyatı, %)"]
+    if f is None:
+        s.append("- dosya yok")
+    else:
+        s += [(f"- kayıt {f['kayit']}, bozuk satır {f['bozuk_satir']}, parite en az {f['n_en_az']}; "
+               f"ortanca en çok %{f['ortanca_en_cok']}, p95 en çok %{f['p95_en_cok']}"),
+              _satir("eksik saat", f["eksik_saat"]), _satir("tekrar saat", f["tekrar_saat"]),
+              _satir(f"ortanca > %{FARK_ESIK}", f["ortanca_asan"])]
+        for a in f["aykiri"][:ORNEK * 2]:
+            ys = "-" if a["yarim_spread"] is None else f"%{a['yarim_spread']}"
+            s.append(f"- en kötü 3'te {a['sembol']}: {a['kayit']}/{f['kayit']} kayıt, en çok %{a['en_cok']}, "
+                     f"kesit en dar spread'in yarısı {ys} → {a['aciklama']}")
     return "\n".join(s)
 
 
