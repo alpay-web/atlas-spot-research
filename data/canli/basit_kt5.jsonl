@@ -17,3 +17,4 @@
 {"sembol": "BINANCE:QNTUSDT", "ufuk": "1s", "giris_ts": 1798745731291, "cikis_ts": 1798749341327, "brut": -0.0053433777154869855, "net": -0.008722191338582652, "gec": false}
 {"sembol": "BINANCE:BCHUSDT", "ufuk": "1s", "giris_ts": 1798755101383, "cikis_ts": 1798758711418, "brut": -0.008653326122228244, "net": -0.011169819999999997, "gec": false}
 {"sembol": "BINANCE:QNTUSDT", "ufuk": "4s", "giris_ts": 1798745731291, "cikis_ts": 1798760141438, "brut": 0.004905395935529189, "net": 0.0009696818897637627, "gec": false}
+{"sembol": "BINANCE:UNIUSDT", "ufuk": "24s", "giris_ts": 1798678860146, "cikis_ts": 1798765281506, "brut": -0.04712871287128706, "net": -0.04942875049504958, "gec": false}
