@@ -1363,3 +1363,9 @@
 - Y2 tarama 64 ölçüm (6 yeni). Brüt, 1 saat (giriş 15:41 / 16:41 UTC): atlas_yukselen %-1,63 / %+0,88, atlas_dengeli %-1,65 / %+1,40, atlas_volatil %+0,26 / %+1,00, tv_sayfa %+1,37 / %+0,43, evren %+0,19 / %+0,44. 4 saat (12:41 / 13:41): atlas_yukselen %-5,94 / %-1,11, atlas_dengeli %-3,59 / %-0,13, atlas_volatil %-3,59 / %-0,13, tv_sayfa %+0,67 / %+1,97, evren %-0,22 / %+0,03. 24 saat (31 Ara 16:41 / 17:41): atlas_yukselen %-1,36 / %-1,77, atlas_dengeli %+0,91 / %+1,36, atlas_volatil %-1,15 / %-0,30, tv_sayfa %-0,75 / %-2,50, evren %+1,16 / %+1,94 (yorum yok).
 - kesit 18 kayıt (1 yeni, 16:10 UTC), M1 sürüm 2 sürüyor (68 başarılı koşu + 1 hata, son 17:25 UTC, veri gecikmesi ortanca ~145 ms). k1_golge boş.
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-01 23:40 (İstanbul) koordinatör — K15 fiyat_kontrol ve fiyat adımı denetimi
+- Kuyrukta yalnız pazartesi K7 vardı; K15 eklendi ve yapıldı (d5ca2db). `python3 -m lab.analiz.veri_kalitesi` artık fiyat_kontrol.jsonl (süreklilik, ortanca > %0,1, kalıcı aykırıların yarım spread ile açıklanması) ve "fiyat adımı kısıtlı" pariteleri yazar; +3 test, pytest 325 geçti, ruff temiz.
+- Bulgu: BTTC %1,27 / WLFI %0,75 / BONK %0,26 kalıcı farkı = kesitteki en dar spread'in yarısı (TV close son işlem, bid ya da ask'ta). Veri hatası değil; kâğıt dolumlar temkinli taraftan olduğu için sonuca iyimserlik katmıyor. SENT/PYTH/APT/QNT tekil aşımları TV bayatlığıyla uyumlu.
+- 8 parite fiyat adımı kısıtlı (en dar spread > %0,2): BTTC, WLFI, BONK, JASMY, ENS, SHIB, PEPE, ETC. JASMY KT5 1 sa = 4 sa brüt (%+0,39) tek fiyat adımı; hata değil. Ayrıntı docs/arastirma/veri_kalitesi.md "Ek — K15".
+- Canlı kod değişmedi; dağıtım gerekmez. Sıradaki: K7 (pazartesi 4 Oca, 28 gün öncesi yalnız veri kalitesi), M1 kararı 6 Oca.
