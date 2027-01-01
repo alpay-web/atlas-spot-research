@@ -250,3 +250,20 @@ Sonuçlara bakılarak seçilmedi (3 karar günü, KT1/KT1-A defterleri boş). Ko
 - DSR: günlük SR; N = bu dosyadaki son "Toplam sınama … → N" (bugün 90); denemeler arası SR varyansı V = 1/T (yetenek yok varsayımı).
 - Dönem: kesinti etkili olmayan kapanmış işlemler çıkış sırasıyla, ≥ 3 gün ve ≥ 30 işlem dolunca kapanır (açgözlü, örtüşmesiz);
   rejim = dönemde BTC 00:10 kapanış değişimi; yoğunlaşma = en büyük tek parite kârı / toplam kâr (kapanan + açık dilimler).
+
+## 2027-01-01 09:30 İstanbul — M1 karar kuralı uygulama ayrıntıları (PLAN K14; varyant değil, eşikler ve sınama sayısı değişmez)
+Önceden ilan edilen kural (2026-12-29 21:00, 2026-12-30 01:55) aynen; aşağıdakiler yalnız belirtilmemiş boşlukları doldurur.
+Sonuçlara bakılmadan, yalnız kayıt biçimi görülerek yazıldı. Kod: `python3 -m lab.analiz.m1_karar <canli dizini>`.
+- Pencere: sürüm 2'nin ilk başarılı kaydının UTC günü + 6 gün (bugünkü veride 30 Ara – 5 Oca, 7 UTC günü). Karar 6 Oca 00:00 UTC'den sonra;
+  öncesinde çıktı "ARA BAKIŞ — KARAR DEĞİL". Pencereden sonraki kayıtlar karara girmez, yalnız sayılır. Sürüm 1 ve hata satırları karara girmez.
+- Kahin: ufuk başına maliyeti aşan oran tüm pencere koşularında n ağırlıklı havuzlanır (her koşunun kendi örtüşmeyen pencereleri).
+  Oran < %5 → ufuk kalıcı kapanır.
+- Sinyal (denge, akis, btc_oncu; rastgele yalnız kontrol, aday olamaz), her ufukta `@250ms` kolu:
+  günlük brüt = o günün koşularının n ağırlıklı ortalaması; günlük spread = koşu başına sinyalin işlem gördüğü paritelerin (btc_oncu'da
+  BTC hariç 4 parite) medyan spread'lerinin ortalaması, aynı n ağırlığıyla. Günlük fazla = günlük brüt − (%0,20 + günlük spread).
+  Günler arası t = ortalama fazla / (sapma / √gün). Aday: ortalama fazla > 0 VE t ≥ 3. n < 5 olan koşu kolu (ort_bp yok) atlanır.
+- En az 5 geçerli gün (≥ 1 başarılı koşu) yoksa sonuç "YETERSİZ VERİ"; kural öne çekilmez ve eşik değişmez, ana sohbete bildirilir.
+- Hiçbir sinyal aday değilse "milisaniye konusu kapanır"; sunucudaki saatlik M1 işinin durdurulması ana sohbetin dağıtım kararıdır.
+- Sınama sayısı: M1 bugünkü toplam 90'a dahil değildi; bu kayıt saymayı değiştirmez. Aday çıkarsa varyant kaydında 3 sinyal × 4 ufuk = 12
+  sınama o kayıtla eklenir.
+- Raporda tüm gecikmeler (0/10/100/250/1000 ms) bilgi olarak %, karar sütunu yalnız 250 ms.
