@@ -267,3 +267,21 @@ Sonuçlara bakılmadan, yalnız kayıt biçimi görülerek yazıldı. Kod: `pyth
 - Sınama sayısı: M1 bugünkü toplam 90'a dahil değildi; bu kayıt saymayı değiştirmez. Aday çıkarsa varyant kaydında 3 sinyal × 4 ufuk = 12
   sınama o kayıtla eklenir.
 - Raporda tüm gecikmeler (0/10/100/250/1000 ms) bilgi olarak %, karar sütunu yalnız 250 ms.
+
+## 2027-01-02 01:30 İstanbul — V25/V26 değerlendirme uygulama ayrıntıları (PLAN K16; varyant değil, sınama sayısı değişmez)
+Önceden ilan edilen ölçütler (2026-12-12 09:00 kabul ölçütü, 2026-12-16 V25/V26 kaydı) aynen; aşağıdakiler yalnız belirtilmemiş
+boşlukları doldurur. Sunucuda henüz hiç V25/V26 işlemi yok (ısınma sürüyor); sonuçlara bakılmadan yazıldı.
+Kod: `python3 -m lab.analiz.v25_degerlendirme <canli dizini>`.
+- İşlem getirisi = pnl / cost (ücret ve B2 dolum dahil net). Kesintiyle örtüşen işlemler (gaps.jsonl, motor._bosluktan_etkilendi ile aynı
+  tanım) hiçbir ölçüte girmez, yalnız sayılır (KARARLAR 2026-12-16 madde 5).
+- "V25, V26'dan ayrışır": işlem başı net getiri farkı V25 − V26 için Welch %90 GA sıfırı içermez (her iki kolda n ≥ 30).
+  Tutma-saati başı getiri = Σpnl / Σ(cost × tutma saati); bilgi satırı, GA yok.
+- Kabul (2): dönemler K13'teki açgözlü bölme (≥ 3 gün ve ≥ 30 kesintisiz kapanmış işlem, örtüşmesiz); V25 2026-12-16'da kaydedildiği
+  için sunucu dönemlerinin hepsi "seçimden sonra" sayılır.
+- Kabul (3): DSR işlem başı SR ile (T = işlem sayısı), N = DENEMELER'deki son "Toplam sınama … → N", V = 1/T.
+  Rastgele-giriş kontrol popülasyonu = V26'nın kesintisiz işlemlerinden V25'in işlem sayısı kadar iadeli örneklem, M = 1.000,
+  tohum 20261216; V25 ortalaması popülasyonun 95. yüzdeliğinden büyük olmalı.
+- Kabul (4): rejim = dönemin ilk ve son UTC gününün 00:10 kesit BTC kapanış değişimi (> 0 yükselen, ≤ 0 düşen/yatay).
+- Kabul (5): en büyük tek parite kârı / toplam kâr ≤ %50 ve en büyük tek işlem kârı / toplam kâr ≤ %50 (yalnız toplam > 0 ise).
+- Ara bakış: sunucu başlangıcından (kesit.jsonl ilk kaydı) 28 gün dolmadan çıktı "ARA BAKIŞ — KARAR DEĞİL" (KARARLAR 2026-12-31).
+- Isınma tahmini (bilgi): sadik_isinma kaydının zamanı + 4 sa dilim hizası ile 50. 4 saatlik barın açılışı; tahmin, karar değil.
