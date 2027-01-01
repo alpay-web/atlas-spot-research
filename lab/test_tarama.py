@@ -84,3 +84,15 @@ def test_akis_ve_red(tmp_path, monkeypatch):
     for k in range(30):
         run.tarama_isle(o, T0 + 5 * t.y.SAAT_MS + k * 10_000, out=str(tmp_path))
     assert asama.count("red") == 1 and o.kapali
+
+
+def test_fiyat_farki(tmp_path, monkeypatch):
+    b = {"AUSDT": {"bid": 99.0, "ask": 101.0}, "BUSDT": {"bid": 10.0, "ask": 10.0}, "CUSDT": {"bid": 0.0, "ask": 1.0}}
+    k = t.fiyat_farki({"BINANCE:AUSDT": {"close": 101.0}, "BINANCE:BUSDT": {"close": 10.0}, "BINANCE:CUSDT": {"close": 1}}, b)
+    assert k["n"] == 2 and k["en_kotu"] == {"A": 1.0, "B": 0.0}
+    monkeypatch.setattr(t, "cek", lambda karar: {"binance": _piyasa(), "tv": []} if karar else _piyasa())
+    o, snaps = t.Tarayici(), {f"BINANCE:{s}": v for s, v in _piyasa().items()}
+    for i in range(8):
+        run.tarama_isle(o, T0 + i * 10_000, out=str(tmp_path), snaps=snaps)
+    r, = t.p.oku(tmp_path / "fiyat_kontrol.jsonl")
+    assert r["n"] == 121 and r["p95"] < 1e-9

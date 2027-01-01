@@ -14,6 +14,7 @@ import glob
 import gzip
 import json
 import os
+import shutil
 import sys
 import time
 import zlib
@@ -157,11 +158,18 @@ def yukselen_isle(olcer, ts, out=OUT):
         append("errors.jsonl", [{"ts": ts, "err": f"yukselen: {type(e).__name__}: {e}"[:300]}], out)
 
 
-def tarama_isle(olcer, ts, out=OUT):
+def tarama_isle(olcer, ts, out=OUT, snaps=None):
     """Y2: ATLAS tarama modları + TradingView sayfası, Binance gerçek zamanlı fiyatla. Erişim reddinde (403/418/451) kapanır."""
     try:
-        once = olcer.son
-        append("tarama.jsonl", olcer.gozle(ts, lambda: tarama.cek(olcer.karar_asamasi())), out)
+        once, son = olcer.son, {}
+
+        def cek():
+            son["v"] = tarama.cek(karar := olcer.karar_asamasi())
+            son["karar"] = karar
+            return son["v"]
+        append("tarama.jsonl", olcer.gozle(ts, cek), out)
+        if snaps and son and not son["karar"] and (k := tarama.fiyat_farki(snaps, son["v"])):
+            append("fiyat_kontrol.jsonl", [{"ts": ts, **k}], out)
         if olcer.son != once:
             yol = os.path.join(out, "tarama_durum.json")
             with open(yol + ".tmp", "w") as f:
@@ -192,6 +200,7 @@ def heartbeat(lab, ts, t0, nsym, ag_ms, out=OUT):
     hb = {"ts": ts, "time_utc": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t0)), "symbols": nsym,
           "open": {n: list(b.positions) for n, b in lab.books.items() if b.positions},
           "dongu": lab.sure_ozeti(), "ag_ms": round(ag_ms, 1), "varyant": len(lab.books),
+          "disk_bos_gb": round(shutil.disk_usage(out).free / 1e9, 2),
           "devre_disi": lab.devre_disi, "bilesen_hata": sorted(lab.bilesen_hata),
           "x1": {"ogrenilen": lab.mf.model.n_ogrenilen, "sayac": lab.mf.sayac}, "x6": lab.aci.kapsama()}
     _yaz_json(os.path.join(out, "heartbeat.json"), hb, indent=1)
@@ -228,7 +237,7 @@ def main(every=10.0, hours=0.0):
             paralel_isle(kay, ts, tickers)
             yukselen_isle(olcer, ts)
             if tarayici:
-                tarama_isle(tarayici, ts)
+                tarama_isle(tarayici, ts, snaps=snaps)
             with gzip.open(os.path.join(OUT, time.strftime("snap_%Y%m%d_%H.jsonl.gz", time.gmtime(t0))), "at") as f:
                 f.write(json.dumps({"ts": ts, "d": snaps}) + "\n")
             if t0 - last_save > 30:

@@ -67,6 +67,20 @@ def cek(karar):
     return {"binance": b, "tv": [r["d"] for r in tv.post(tv.SCAN_COIN, TV_SORGU)["data"]]} if karar else b
 
 
+def fiyat_farki(snaps, binance):
+    """TradingView son fiyatının Binance gerçek zamanlı orta fiyatından sapması (%), ortak paritelerde; veri doğruluğu denetimi."""
+    f = {}
+    for s, v in snaps.items():
+        b = binance.get(s.split(":")[-1])
+        if b and v.get("close") and b["bid"] > 0 and b["ask"] > 0:
+            f[s.split(":")[-1].removesuffix("USDT")] = abs(v["close"] / ((b["bid"] + b["ask"]) / 2) - 1) * 100
+    if not f:
+        return None
+    x = sorted(f.values())
+    return {"n": len(x), "ortanca": round(x[len(x) // 2], 4), "p95": round(x[int(len(x) * 0.95)], 4),
+            "en_kotu": {s: round(f[s], 3) for s in sorted(f, key=f.get)[-3:]}}
+
+
 class Tarayici(y.Olcer):
     gruplar, kayma = GRUPLAR, 40 * 60_000
     sec = staticmethod(sec)

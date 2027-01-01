@@ -1303,3 +1303,7 @@
 - Y2 tarama 37 ölçüm (4 yeni). Brüt, 1 saat (giriş 05:41 / 06:41 UTC): atlas_yukselen %+2,22 / %+0,40, atlas_dengeli %-0,04 / %-0,07, atlas_volatil %+0,25 / %-0,70, tv_sayfa %+0,02 / %+0,50, evren %+0,48 / %+0,07. 4 saat (02:41 / 03:41): atlas_yukselen %-1,97 / %-3,06, atlas_dengeli %-0,66 / %-1,96, atlas_volatil %-0,92 / %-2,83, tv_sayfa %-0,85 / %-0,03, evren %+0,23 / %+0,28 (yorum yok).
 - kesit 15 kayıt (yeni yok), M1 sürüm 2 sürüyor (58 başarılı koşu + 1 hata, son 07:25 UTC, veri gecikmesi ortanca ~140 ms). k1_golge boş.
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-01 13:00 (İstanbul) — Veri denetimi (sahip sordu: "veriyi doğru biriktiriyor musun")
+- Canlı daldaki kayıtlar tarandı: P1, Y1, Y2, KT5'te eksik/tekrar saat ve bozuk satır yok; M1'de 1 eksik saat (30 Ara 06 UTC). Küçük kusurlar: 2 parite-günde gün devri gecikmesi (JASMY, SUN), 6 ters kotasyon.
+- Eklendi (ölçüm/strateji mantığı değişmedi): `fiyat_kontrol.jsonl` (saatlik; TradingView son fiyatı ile Binance orta fiyatı farkı: n, ortanca, p95, en kötü 3) ve heartbeat'te `disk_bos_gb`. Nöbet: disk_bos_gb < 5 ya da ortanca fark > %0,1 ise bildir.
