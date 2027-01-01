@@ -1178,3 +1178,132 @@
 ## 2026-12-31 14:35 (İstanbul) — Y2 tarama karşılaştırması
 - ATLAS'ın 3 tarama modu + TradingView yükselenler sayfası saatlik ölçülüyor (tarama.jsonl, :40 UTC, Binance gerçek zamanlı fiyat). Toplam sınama 90.
 - Erişim reddi (403/418/451) görülürse ölçüm kendini kapatır ve errors.jsonl'e yazar.
+
+## 2026-12-31 15:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 12:07 UTC (~20 dk önce), heartbeat 12:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 17,4 ms / p95 21,7 ms, ağ 0,21 sn. Eşitleme 11:07, 11:22 (güncelleme sonrası) ve 12:07'de geldi; sunucu kodu 10:41 ve 11:22 UTC'de güncellendi, atlas-veto.timer kuruldu. Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok. Y2 tarama.jsonl eşitleme listesinde (sunucu/esitle.sh) ama 12:07 eşitlemesinde dalda yok; Y2 commit'i 11:16 UTC, sunucu güncellemesi 11:22 UTC (31dbc34, main geçmişinde görünmüyor). 11:40 ölçümü ya yapılmadı ya da kod henüz dağıtılmadı — sonraki nöbette tekrar bakılmalı.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 12:06 UTC son fiyatla: KT1-A 252,48 USDT (%+0,99; STRK %+12,2, diğerleri %-3,1 ile %0 arası), KT1-A-R 250,43 (%+0,17); tek gün, yorum yok.
+- basit_kt5 15 kayıt (yeni yok). Y1 49 ölçüm (6 yeni, ilk iki 24 saatlik ölçüm dahil): 1 saat — yükselen 10 brüt %-0,39 ve %-0,96, düşen 10 %+1,40 ve %-1,17, evren %+0,26 ve %-0,06; 4 saat — yükselen 10 %-3,08 ve %-2,88, düşen 10 %-1,94 ve %-0,51, evren %-0,89 ve %-0,35; 24 saat — yükselen 10 %-2,61 ve %+0,26, düşen 10 %-3,24 ve %-3,69, evren %+0,65 ve %+0,21 (yorum yok). kesit 10 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 11:25 UTC, veri gecikmesi ortanca ~139 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 17:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 14:07 UTC (~20 dk önce), heartbeat 14:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,2 ms / p95 22,0 ms, ağ 0,17 sn. Eşitleme 13:07 ve 14:07'de düzenli geldi. Sunucu kodu son güncelleme 11:22 UTC (yeni güncelleme yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- Önceki nöbetin açık sorusu kapandı: Y2 tarama.jsonl artık dalda, 2 ölçüm (giriş 11:41 ve 12:41 UTC, 1 saat). Brüt: atlas_yukselen %-2,25 ve %+0,99, atlas_dengeli %-1,15 ve %+0,76, atlas_volatil %-1,11 ve %+1,74, tv_sayfa %-1,99 ve %+0,78, evren %+0,17 ve %-0,11 (yorum yok).
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 14:06 UTC son fiyatla: KT1-A 250,51 USDT (%+0,20; STRK %+13,4, diğerleri %-3,9 ile %-2,5 arası), KT1-A-R 249,35 (%-0,26); tek gün, yorum yok.
+- basit_kt5 15 kayıt (yeni yok). Y1 55 ölçüm (6 yeni): 1 saat — yükselen 10 brüt %-1,34 ve %-0,53, düşen 10 %-1,68 ve %-0,97, evren %-0,35 ve %+0,14; 4 saat — yükselen 10 %-3,67 ve %-2,58, düşen 10 %-1,51 ve %-1,00, evren %-0,54 ve %0,00; 24 saat — yükselen 10 %-0,39 ve %+2,02, düşen 10 %-4,49 ve %-4,12, evren %-0,07 ve %+0,21 (yorum yok). kesit 11 kayıt (1 yeni, 12:10 UTC), M1 sürüm 2 sürüyor (son 13:25 UTC, veri gecikmesi ortanca ~139 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 19:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 16:07 UTC (~20 dk önce), heartbeat 16:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,2 ms / p95 23,1 ms, ağ 0,13 sn. Eşitleme 15:07 ve 16:07'de düzenli geldi. Sunucu kodu son güncelleme 11:22 UTC (yeni yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 16:06 UTC son fiyatla: KT1-A 243,71 USDT (%-2,52; STRK %+4,6, diğer dördü %-6,0 ile %-2,5 arası), KT1-A-R 244,21 (%-2,32); tek gün, yorum yok.
+- basit_kt5 16 kayıt (1 yeni): VIRTUAL 24 saat brüt %-5,18 / net %-5,53. Y1 61 ölçüm (6 yeni): 1 saat — yükselen 10 brüt %-0,31 ve %-2,16, düşen 10 %+1,18 ve %+0,27, evren %-0,06 ve %-1,54; 4 saat — yükselen 10 %-1,63 ve %-3,62, düşen 10 %-2,15 ve %-2,19, evren %-0,28 ve %-1,78; 24 saat — yükselen 10 %+2,21 ve %-0,39, düşen 10 %-3,67 ve %-4,62, evren %-0,27 ve %-1,26 (yorum yok).
+- Y2 tarama 5 ölçüm (3 yeni). Brüt, 1 saat (giriş 13:41 / 14:41 UTC): atlas_yukselen %-1,16 / %-2,29, atlas_dengeli %-0,91 / %-2,56, atlas_volatil %-1,02 / %-2,55, tv_sayfa %-1,47 / %-1,45, evren %-0,37 / %-1,54. İlk 4 saat ölçümü (giriş 11:41 UTC): atlas_yukselen %-4,92, atlas_dengeli %-3,87, atlas_volatil %-2,76, tv_sayfa %-3,70, evren %-1,92 (yorum yok).
+- kesit 11 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 15:25 UTC, veri gecikmesi ortanca ~137 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 21:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 18:07 UTC (~20 dk önce), heartbeat 18:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,4 ms / p95 27,4 ms, ağ 0,14 sn. Eşitleme 17:07 ve 18:07'de düzenli geldi. Sunucu kodu son güncelleme 11:22 UTC (yeni yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 18:06 UTC son fiyatla: KT1-A 243,38 USDT (%-2,65; STRK %+2,1, diğer dördü %-6,6 ile %-2,3 arası), KT1-A-R 243,48 (%-2,61); tek gün, yorum yok.
+- basit_kt5 16 kayıt (yeni yok). Y1 67 ölçüm (6 yeni): 1 saat — yükselen 10 brüt %-0,10 ve %-0,34, düşen 10 %+1,53 ve %-0,03, evren %-0,94 ve %-0,51; 4 saat — yükselen 10 %-3,37 ve %-2,60, düşen 10 %+0,50 ve %+2,36, evren %-2,37 ve %-2,96; 24 saat — yükselen 10 %-1,40 ve %-4,41, düşen 10 %-3,68 ve %-1,79, evren %-1,63 ve %-1,82 (yorum yok).
+- Y2 tarama 9 ölçüm (4 yeni). Brüt, 1 saat (giriş 15:41 / 16:41 UTC): atlas_yukselen %-2,00 / %-0,01, atlas_dengeli %-1,32 / %+0,50, atlas_volatil %+0,06 / %-0,23, tv_sayfa %-2,00 / %-0,44, evren %-0,64 / %-0,31. 4 saat (giriş 12:41 / 13:41 UTC): atlas_yukselen %-4,08 / %-5,79, atlas_dengeli %-4,03 / %-4,98, atlas_volatil %-2,26 / %-4,16, tv_sayfa %-3,04 / %-2,92, evren %-2,65 / %-2,85 (yorum yok).
+- kesit 12 kayıt (1 yeni, 16:10 UTC), M1 sürüm 2 sürüyor (son 17:25 UTC, veri gecikmesi ortanca ~143 ms).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2026-12-31 23:25 (İstanbul) koordinatör — K12 V27–V36 duyarlılık satırları
+- `python3 -m lab.basit.duyarlilik <canli dizini>`: V27–V36 için ana sonuç + 3 önceden ilan edilmiş çıkarma (bayat / kısa geçmiş / spread > %1). Tanımlar P1 ile aynı fonksiyondan. Birim giriş lotu; strateji yeniden çalıştırılmaz, bayraklı dilimin kârı/zararı çıkarılır. KT5'te bayat satırı yok (günlük alan okumaz). Yalnız raporlama, varyant kodu değişmedi; dağıtım gerekmez.
+- pytest 295 geçti (5 test yeni), ruff temiz. Commit 6dcce8a. Ana toplamlar state.json defter değerleriyle birebir tuttu (doğrulama).
+- Veri kalitesi notu (canli-veri 20:07 UTC): bayraklı dilim yalnız V35/V36'da — KT1-A'da PREDICT (kısa geçmiş) ve BTTC (spread), KT1-A-R'de PREDICT. E1/E1-R/E2/E2-K'nın 29 Ara girişleri ilk kesitten önce olduğu için "kesitsiz" sayılıyor (14 dilim). Sonuçlara yorum yok; ilk değerlendirme 28. günde.
+- Kuyrukta yalnız K7 (pazartesi) kaldı.
+
+## 2026-12-31 23:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 20:07 UTC (~20 dk önce), heartbeat 20:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,3 ms / p95 22,9 ms, ağ 0,20 sn. Eşitleme 19:07 ve 20:07'de düzenli geldi. Sunucu kodu son güncelleme 11:22 UTC (yeni yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok; sonraki 1 Oca 00:10 UTC): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 20:06 UTC son fiyatla: KT1-A 244,71 USDT (%-2,12; STRK %+1,9, diğer dördü %-4,7 ile %-1,5 arası), KT1-A-R 243,57 (%-2,57); tek gün, yorum yok.
+- basit_kt5 16 kayıt (yeni yok). Y1 73 ölçüm (6 yeni): 1 saat (giriş 17:21 / 18:21 UTC) — yükselen 10 brüt %-0,61 / %-0,51, düşen 10 %+0,44 / %+0,90, evren %+0,02 / %+0,09; 4 saat (14:21 / 15:21) — yükselen 10 %-3,30 / %-1,67, düşen 10 %+1,01 / %+3,41, evren %-2,91 / %-1,26; 24 saat (18:21 / 19:21, 30 Ara giriş) — yükselen 10 %-4,20 / %-0,54, düşen 10 %-3,95 / %-1,97, evren %-1,25 / %-0,41 (yorum yok).
+- Y2 tarama 13 ölçüm (4 yeni). Brüt, 1 saat (giriş 17:41 / 18:41 UTC): atlas_yukselen %+0,17 / %-3,99, atlas_dengeli %+0,83 / %-1,64, atlas_volatil %+0,07 / %-1,24, tv_sayfa %+0,07 / %-2,97, evren %+0,19 / %-0,11. 4 saat (14:41 / 15:41): atlas_yukselen %-4,67 / %-4,59, atlas_dengeli %-4,02 / %-2,70, atlas_volatil %-2,56 / %-1,48, tv_sayfa %-2,30 / %-4,59, evren %-2,31 / %-0,83 (yorum yok).
+- kesit 12 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 19:25 UTC, veri gecikmesi ortanca ~139 ms). k1_golge boş (haftalık ölçüm henüz çalışmadı).
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-01 01:30 (İstanbul) koordinatör — K13 V27–V36 değerlendirme aracı
+- Kuyrukta yalnız K7 (pazartesi) vardı; koordinatör K13'ü ekledi ve yaptı: `python3 -m lab.basit.degerlendirme <canli dizini>`. DENEMELER 2026-12-16 18:45 ve 2026-12-30 06:35'teki ölçütleri mekanik uygular (KT1−KT1-R haftalık eşli fark + %90 GA, en büyük düşüş ALTUT'a göre, M = 1.000 rastgele popülasyon yüzdeliği, DSR N = 90, dönem/rejim/tek parite payı, KT5 |brüt|/%0,27, E2−E2-K, V35 kapı açık/kapalı günleri). Şimdiye kadar bu ölçütlerin kodu yoktu; 28. gün raporu artık elle yorumlanmadan bununla yazılır.
+- Belirtilmemiş boşluklar (günlük getiri tanımı, blok bootstrap, DSR varyansı V = 1/T, dönem bölme) DENEMELER 2027-01-01'e sonuçlara bakılmadan yazıldı; sınama sayısı değişmedi.
+- pytest 309 geçti (14 yeni), ruff temiz. Commit 6fb53fd. Çevrimdışı araç; canlı döngü değişmedi, dağıtım gerekmez. canli-veri 22:07 UTC ile duman testi: 3 karar günü, çıktı "ARA BAKIŞ — KARAR DEĞİL"; yorum yok.
+- Ortam notu: bulut kabında `hypothesis` yoktu (4 test modülü toplanamadı); pip ile kuruldu, depo değişmedi.
+
+## 2027-01-01 01:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 22:07 UTC (~20 dk önce), heartbeat 22:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,6 ms / p95 25,8 ms, ağ 0,17 sn. Eşitleme 21:07 ve 22:07'de düzenli geldi. Sunucu kodu son güncelleme 11:22 UTC (yeni yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı, yeni kayıt yok; sonraki 1 Oca 00:10 UTC): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 22:06 UTC son fiyatla: KT1-A 245,97 USDT (%-1,61; STRK %+4,9, diğer dördü %-4,5 ile %-1,8 arası), KT1-A-R 244,78 (%-2,09); tek gün, yorum yok.
+- basit_kt5 17 kayıt (1 yeni): QNT 1 saat brüt %-0,53 / net %-0,87. Y1 79 ölçüm (6 yeni): 1 saat (giriş 19:21 / 20:21 UTC) — yükselen 10 brüt %-1,47 / %-1,78, düşen 10 %+0,45 / %+0,01, evren %-0,02 / %+0,16; 4 saat (16:21 / 17:21) — yükselen 10 %-2,71 / %-3,70, düşen 10 %+1,49 / %+1,85, evren %-0,42 / %+0,29; 24 saat (30 Ara 20:21 / 21:21 giriş) — yükselen 10 %-1,89 / %-2,44, düşen 10 %-0,77 / %-1,38, evren %-0,71 / %-0,14 (yorum yok).
+- Y2 tarama 17 ölçüm (4 yeni). Brüt, 1 saat (giriş 19:41 / 20:41 UTC): atlas_yukselen %-1,01 / %-1,89, atlas_dengeli %+0,38 / %-0,81, atlas_volatil %+0,60 / %-0,50, tv_sayfa %-0,17 / %-0,72, evren %+0,14 / %+0,36. 4 saat (16:41 / 17:41): atlas_yukselen %-2,14 / %-3,43, atlas_dengeli %+0,03 / %-1,27, atlas_volatil %-0,82 / %-1,08, tv_sayfa %-2,35 / %-3,28, evren %-0,03 / %+0,64 (yorum yok).
+- kesit 13 kayıt (1 yeni, 20:10 UTC), M1 sürüm 2 sürüyor (son 21:25 UTC, veri gecikmesi ortanca ~142 ms). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-01 03:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 00:07 UTC (~20 dk önce), heartbeat 00:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,6 ms / p95 23,6 ms, ağ 0,15 sn. Eşitleme 23:07 ve 00:07'de düzenli geldi. Sunucu kodu son güncelleme 11:22 UTC (yeni yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile (31 Ara 00:10 UTC günlük kaydı; 1 Oca 00:10 UTC kaydı heartbeat'ten sonra yazıldığı için henüz dalda yok, 01:07 eşitlemesinde gelmeli): KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 %+4,92, E1-R %+2,24, E2/E2-K %+2,30 (kayıt değeri). V35/V36 brüt gösterge 00:06 UTC son fiyatla: KT1-A 245,37 USDT (%-1,85; STRK %+5,4, diğer dördü %-4,9 ile %-2,5 arası), KT1-A-R 245,63 (%-1,75); tek gün, yorum yok.
+- basit_kt5 19 kayıt (2 yeni): BCH 1 saat brüt %-0,87 / net %-1,12; QNT 4 saat brüt %+0,49 / net %+0,10. Y1 85 ölçüm (6 yeni): 1 saat (giriş 21:21 / 22:21 UTC) — yükselen 10 brüt %-2,09 / %+0,06, düşen 10 %+0,46 / %-0,08, evren %+0,40 / %-0,36; 4 saat (18:21 / 19:21) — yükselen 10 %-2,77 / %-2,37, düşen 10 %+3,33 / %+2,30, evren %+0,85 / %+0,37; 24 saat (30 Ara 22:21 / 23:21 giriş) — yükselen 10 %-1,82 / %+0,01, düşen 10 %-2,51 / %-2,68, evren %-1,35 / %-1,42 (yorum yok).
+- Y2 tarama 21 ölçüm (4 yeni). Brüt, 1 saat (giriş 21:41 / 22:41 UTC): atlas_yukselen %+0,15 / %+0,16, atlas_dengeli %+0,33 / %+0,24, atlas_volatil %+0,38 / %-0,07, tv_sayfa %-0,14 / %-0,11, evren %+0,22 / %-0,31. 4 saat (18:41 / 19:41): atlas_yukselen %-2,69 / %-2,37, atlas_dengeli %-1,88 / %-0,56, atlas_volatil %-0,91 / %-0,15, tv_sayfa %-3,22 / %-0,71, evren %+0,68 / %+0,40 (yorum yok).
+- kesit 13 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 23:25 UTC, veri gecikmesi ortanca ~143 ms). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-01 05:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 02:07 UTC (~20 dk önce), heartbeat 02:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,8 ms / p95 24,5 ms, ağ 0,14 sn. Eşitleme 01:07 ve 02:07'de düzenli geldi. Sunucu kodu son güncelleme 31 Ara 11:22 UTC (yeni yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile — 1 Oca 00:10 UTC günlük kaydı geldi (gecikme 0, kaçan gün 0): KT1 kapısı KAPALI (14 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 ve KT1-A kapısı açık; bugün giriş/çıkış yok. Kayıt değerleri: E1 253,26 USDT (%+1,31), E1-R %+0,24, E2/E2-K %+2,00, KT1-A 245,98 USDT (%-1,61), KT1-A-R 245,83 (%-1,67); ALTUT-SEPET %+1,61, ALTUT-BTCETH %+3,54 (yorum yok).
+- basit_kt5 20 kayıt (1 yeni): UNI 24 saat brüt %-4,71 / net %-4,94. Y1 91 ölçüm (6 yeni): 1 saat (giriş 23:21 / 00:21 UTC) — yükselen 10 brüt %+1,81 / %-0,24, düşen 10 %-0,31 / %-0,38, evren %+0,23 / %-0,32; 4 saat (20:21 / 21:21) — yükselen 10 %-2,15 / %-1,30, düşen 10 %+1,61 / %-0,54, evren %+0,41 / %-0,12; 24 saat (31 Ara 00:21 / 01:21 giriş) — yükselen 10 %-1,35 / %-7,20, düşen 10 %-2,23 / %-3,95, evren %-1,76 / %-4,06 (yorum yok).
+- Y2 tarama 25 ölçüm (4 yeni). Brüt, 1 saat (giriş 23:41 / 00:41 UTC): atlas_yukselen %+1,86 / %-2,33, atlas_dengeli %+2,02 / %-2,36, atlas_volatil %+2,39 / %-1,93, tv_sayfa %-1,08 / %-1,23, evren %+0,14 / %-0,18. 4 saat (20:41 / 21:41): atlas_yukselen %-3,09 / %+1,94, atlas_dengeli %-2,54 / %+0,28, atlas_volatil %-1,39 / %+1,20, tv_sayfa %-1,87 / %-0,73, evren %+0,39 / %-0,12 (yorum yok).
+- kesit 14 kayıt (1 yeni, 00:10 UTC), M1 sürüm 2 sürüyor (son 01:25 UTC, veri gecikmesi ortanca ~138 ms). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-01 07:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 04:07 UTC (~20 dk önce), heartbeat 04:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 18,9 ms / p95 25,8 ms, ağ 0,12 sn. Eşitleme 03:07 ve 04:07'de düzenli geldi. Sunucu kodu son güncelleme 31 Ara 11:22 UTC (yeni yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile: yeni günlük kayıt yok (son 1 Oca 00:10 UTC; sonraki 2 Oca 00:10 UTC). KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. Kayıt değerleri önceki nöbetle aynı: E1 %+1,31, E1-R %+0,24, E2/E2-K %+2,00, KT1-A %-1,61, KT1-A-R %-1,67.
+- basit_kt5 21 kayıt (1 yeni): BCH 4 saat brüt %-1,03 / net %-1,28. Y1 97 ölçüm (6 yeni): 1 saat (giriş 01:21 / 02:21 UTC) — yükselen 10 brüt %+0,19 / %-0,33, düşen 10 %+0,09 / %+1,37, evren %+0,06 / %+0,30; 4 saat (22:21 / 23:21) — yükselen 10 %+1,70 / %+2,03, düşen 10 %-0,73 / %+0,19, evren %-0,38 / %+0,24; 24 saat (31 Ara 02:21 / 03:21 giriş) — yükselen 10 %-7,31 / %-6,15, düşen 10 %-2,60 / %-1,77, evren %-3,37 / %-3,23 (yorum yok).
+- Y2 tarama 29 ölçüm (4 yeni). Brüt, 1 saat (giriş 01:41 / 02:41 UTC): atlas_yukselen %+1,44 / %+1,53, atlas_dengeli %+1,80 / %+1,65, atlas_volatil %+1,82 / %+1,29, tv_sayfa %+0,43 / %+0,47, evren %+0,50 / %+0,08. 4 saat (22:41 / 23:41): atlas_yukselen %+2,66 / %+4,00, atlas_dengeli %+0,27 / %+3,41, atlas_volatil %+0,61 / %+1,65, tv_sayfa %-0,77 / %-0,12, evren %+0,14 / %+0,57 (yorum yok).
+- kesit 14 kayıt (yeni yok), M1 sürüm 2 sürüyor (son 03:25 UTC, veri gecikmesi ortanca ~138 ms). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-01 09:40 (İstanbul) koordinatör — K14 M1 karar aracı
+- Kuyrukta yalnız K7 (pazartesi) vardı; koordinatör K14'ü ekledi ve yaptı: `python3 -m lab.analiz.m1_karar <canli dizini>`. M1'in 7 gün kuralı (kahin maliyeti aşan oran < %5 → ufuk kapanır; 250 ms gecikmeli brüt − (%0,20 + spread) günler arası t ≥ 3 → varyant adayı, yoksa konu kapanır) şimdiye kadar kodda yoktu; karar günü 6 Oca, K7'den önce.
+- Belirtilmemiş boşluklar (pencere = sürüm 2'nin ilk UTC günü + 6 gün, gün içi n ağırlığı, spread tanımı, en az 5 gün, 12 sınama yalnız aday çıkarsa) DENEMELER 2027-01-01 09:30'a kod yazılmadan önce commit edildi (ca66c2f); eşikler değişmedi.
+- pytest 321 geçti (12 yeni), ruff temiz. Commit 1425c88. Çevrimdışı araç; canlı döngü değişmedi, dağıtım gerekmez. canli-veri 06:07 UTC ile duman testi: "ARA BAKIŞ — KARAR DEĞİL", 3 geçerli gün; sonuçlara yorum yok.
+- M1 veri kalitesi: 51 başarılı koşu, 1 hata (30 Ara 06:31 DNS), 30 Ara 21 + 1, 31 Ara 24/24, 5 parite tam, veri gecikmesi ortanca 140 ms. Ortam: bulut kabına `hypothesis` yeniden kuruldu, depo değişmedi.
+
+## 2027-01-01 09:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 06:07 UTC (~20 dk önce), heartbeat 06:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 19,1 ms / p95 23,0 ms, ağ 0,17 sn. Eşitleme 05:07 ve 06:07'de düzenli geldi. Sunucu kodu son güncelleme 31 Ara 11:22 UTC (yeni yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile: yeni günlük kayıt yok (son 1 Oca 00:10 UTC; sonraki 2 Oca 00:10 UTC). KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. Kayıt değerleri aynı: E1 %+1,31, E1-R %+0,24, E2/E2-K %+2,00, KT1-A %-1,61, KT1-A-R %-1,67.
+- basit_kt5 22 kayıt (1 yeni): SOL 24 saat brüt %-2,09 / net %-2,32. Y1 103 ölçüm (6 yeni): 1 saat (giriş 03:21 / 04:21 UTC) — yükselen 10 brüt %+0,91 / %-0,58, düşen 10 %-0,23 / %-0,67, evren %+0,12 / %-0,22; 4 saat (00:21 / 01:21) — yükselen 10 %+1,18 / %+0,21, düşen 10 %+0,09 / %+0,80, evren %+0,12 / %+0,24; 24 saat (31 Ara 04:21 / 05:21 giriş) — yükselen 10 %-7,66 / %-8,19, düşen 10 %+1,07 / %+1,25, evren %-3,61 / %-3,71 (yorum yok).
+- Y2 tarama 33 ölçüm (4 yeni). Brüt, 1 saat (giriş 03:41 / 04:41 UTC): atlas_yukselen %-1,75 / %-1,52, atlas_dengeli %-1,51 / %-0,73, atlas_volatil %-1,80 / %-0,98, tv_sayfa %-0,04 / %-0,65, evren %-0,34 / %+0,10. 4 saat (00:41 / 01:41): atlas_yukselen %-0,69 / %+0,05, atlas_dengeli %-0,50 / %+1,21, atlas_volatil %-1,46 / %+0,50, tv_sayfa %+0,38 / %+0,15, evren %+0,11 / %+0,33 (yorum yok).
+- kesit 15 kayıt (1 yeni, 04:10 UTC), M1 sürüm 2 sürüyor (57 koşu, son 05:25 UTC, veri gecikmesi ortanca ~137 ms). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-01 11:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 08:07 UTC (~20 dk önce), heartbeat 08:06:51 UTC; 93 parite, 26 varyant yüklü, döngü medyan 19,3 ms / p95 24,8 ms, ağ 0,17 sn. Eşitleme 07:07 ve 08:07'de düzenli geldi. Sunucu kodu son güncelleme 31 Ara 11:22 UTC (yeni yok). Bileşen hatası yok.
+- Hatalar: yeni hata yok (son kayıt hâlâ 30 Ara 06:31 UTC tek seferlik DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl dalda yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz ve emeklilik öncesi. **Bu nöbette yeni kapanan işlem: 0.**
+- Basit aile: yeni günlük kayıt yok (son 1 Oca 00:10 UTC; sonraki 2 Oca 00:10 UTC). KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. Kayıt değerleri aynı: E1 %+1,31, E1-R %+0,24, E2/E2-K %+2,00, KT1-A %-1,61, KT1-A-R %-1,67.
+- basit_kt5 22 kayıt (yeni yok). Y1 109 ölçüm (6 yeni): 1 saat (giriş 05:21 / 06:21 UTC) — yükselen 10 brüt %-2,43 / %+1,46, düşen 10 %+0,20 / %-0,03, evren %0,00 / %+0,64; 4 saat (02:21 / 03:21) — yükselen 10 %-2,05 / %+0,35, düşen 10 %+0,61 / %-0,51, evren %+0,20 / %+0,57; 24 saat (31 Ara 06:21 / 07:21 giriş) — yükselen 10 %-9,53 / %-8,57, düşen 10 %+1,00 / %+5,01, evren %-3,41 / %-2,23 (yorum yok).
+- Y2 tarama 37 ölçüm (4 yeni). Brüt, 1 saat (giriş 05:41 / 06:41 UTC): atlas_yukselen %+2,22 / %+0,40, atlas_dengeli %-0,04 / %-0,07, atlas_volatil %+0,25 / %-0,70, tv_sayfa %+0,02 / %+0,50, evren %+0,48 / %+0,07. 4 saat (02:41 / 03:41): atlas_yukselen %-1,97 / %-3,06, atlas_dengeli %-0,66 / %-1,96, atlas_volatil %-0,92 / %-2,83, tv_sayfa %-0,85 / %-0,03, evren %+0,23 / %+0,28 (yorum yok).
+- kesit 15 kayıt (yeni yok), M1 sürüm 2 sürüyor (58 başarılı koşu + 1 hata, son 07:25 UTC, veri gecikmesi ortanca ~140 ms). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-01 13:00 (İstanbul) — Veri denetimi (sahip sordu: "veriyi doğru biriktiriyor musun")
+- Canlı daldaki kayıtlar tarandı: P1, Y1, Y2, KT5'te eksik/tekrar saat ve bozuk satır yok; M1'de 1 eksik saat (30 Ara 06 UTC). Küçük kusurlar: 2 parite-günde gün devri gecikmesi (JASMY, SUN), 6 ters kotasyon.
+- Eklendi (ölçüm/strateji mantığı değişmedi): `fiyat_kontrol.jsonl` (saatlik; TradingView son fiyatı ile Binance orta fiyatı farkı: n, ortanca, p95, en kötü 3) ve heartbeat'te `disk_bos_gb`. Nöbet: disk_bos_gb < 5 ya da ortanca fark > %0,1 ise bildir.
