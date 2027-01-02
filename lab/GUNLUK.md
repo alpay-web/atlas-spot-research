@@ -1446,3 +1446,13 @@
 - Sonuç (canli-veri be95896, 29 Ara → 2 Oca, 5 karar günü): **139 kontrol uyumlu, 0 UYUŞMAZLIK**, 0 sınırda; 1 doğrulanamadı (29 Ara'da kesit henüz yoktu). Program kuralı ilan edildiği gibi uyguluyor; getiriye bakılmadı.
 - Not: basit_trades.jsonl henüz oluşmadı çünkü hiçbir basit lot kapanmadı (eşitleme listesinde var); çıkış en erken 5 Oca (E1, 7 gün asgari tutma) ve 7 Oca (KT1-A) mümkün, sağlama o zaman felaket/trend_bitti'yi de gerçek çıkışla sınar. Ortama `hypothesis` kurmak gerekti (4 test dosyası için; kod sorunu değil).
 - Canlı kod değişmedi; dağıtım gerekmez. K7 komut listesine sağlama eklendi. Sıradaki: K7 (pazartesi 4 Oca), M1 kararı 6 Oca.
+
+## 2027-01-02 11:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 08:07 UTC (~20 dk önce), heartbeat 08:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 20,1 ms / p95 25,8 ms, ağ 0,37 sn, disk boş 43,58 GB. Eşitleme 07:07 ve 08:07'de düzenli geldi. Yeni sunucu güncellemesi yok (son 1 Oca 10:00:57 UTC, 51a4a35).
+- `fiyat_kontrol.jsonl` 22 kayıt (2 yeni, 06:41 / 07:41 UTC): fark ortancası %0,079 ve %0,041 (eşik %0,1), p95 %0,28 / %0,22; en kötü BTTC %1,27, WLFI %0,80 (K15), üçüncü VET %0,70 / GNO %0,29.
+- Hatalar: errors_son200'de yeni hata yok (son hâlâ 30 Ara 06:31 UTC tek DNS hatası). TradingView engeli belirtisi yok. gaps.jsonl yok → kayıtlı boşluk yok.
+- M1 (ms_deney): 83 koşu, 81 başarılı + 2 hata; 06:25 ve 07:25 koşuları başarılı (05:25 kopması tek sefer kaldı; veri gecikmesi ortanca ~139 ms).
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz, emeklilik öncesi. **Yeni kapanan işlem: 0.** V25/V26 ısınmada (tahmini 7 Oca 00:00 UTC).
+- Basit aile: yeni günlük kayıt yok (son 2 Oca 00:10 UTC). KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. Değerler aynı: E1 %-1,65, E1-R %-3,45, E2/E2-K %-0,37, KT1-A %-4,40, KT1-A-R %-3,40.
+- basit_kt5 34 kayıt (1 yeni: FIL 4 saat brüt %-2,00 / net %-2,20). Y1 181 ölçüm, Y2 tarama 106 ölçüm (6'şar yeni; yorum yok). kesit 21 kayıt (yeni yok). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
