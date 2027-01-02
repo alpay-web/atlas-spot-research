@@ -1429,3 +1429,14 @@
 - basit_kt5 32 kayıt (yeni yok). Y1 169 ölçüm, Y2 tarama 94 ölçüm (6'şar yeni; son 1 saatlik: Y1 evren brüt %-0,63, Y2 evren brüt %-0,23; yorum yok).
 - kesit 20 kayıt (yeni yok), M1 sürüm 2 sürüyor (78 başarılı koşu + 1 hata, son 03:25 UTC, veri gecikmesi ortanca ~139 ms). k1_golge boş.
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-02 09:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 06:07 UTC (~20 dk önce), heartbeat 06:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 19,9 ms / p95 24,2 ms, ağ 0,17 sn, disk boş 43,59 GB. Eşitleme 05:07 ve 06:07'de düzenli geldi. Yeni sunucu güncellemesi yok (son 1 Oca 10:00:57 UTC, 51a4a35).
+- `fiyat_kontrol.jsonl` 20 kayıt (2 yeni, 04:41 / 05:41 UTC): fark ortancası %0,036 ve %0,040 (eşik %0,1), p95 %0,20; en kötü BTTC %1,27, WLFI %0,80–0,81 (K15), üçüncü BONK %0,28.
+- Hatalar: errors_son200'de yeni hata yok (son hâlâ 30 Ara 06:31 UTC tek DNS hatası). TradingView engeli (403/429) belirtisi yok. gaps.jsonl yok → kayıtlı boşluk yok.
+- M1 (ms_deney): 81 koşu, 79 başarılı + 2 hata; **yeni hata 05:25 UTC `WebSocketConnectionClosedException` (Binance akışı bağlantısı koptu; ağ sınıfı, tek sefer, TradingView değil)**. 04:25 koşusu başarılı (veri gecikmesi ortanca ~134 ms). 06:25 koşusunun başarılı olup olmadığı sonraki nöbette görülecek.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz, emeklilik öncesi. **Yeni kapanan işlem: 0.** V25/V26 ısınmada (tahmini 7 Oca 00:00 UTC).
+- Basit aile: yeni günlük kayıt yok (son 2 Oca 00:10 UTC). KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. Değerler aynı: E1 %-1,65, E1-R %-3,45, E2/E2-K %-0,37, KT1-A %-4,40, KT1-A-R %-3,40.
+- basit_kt5 33 kayıt (1 yeni: FIL 1 saat brüt %-0,61 / net %-0,83). Y1 175 ölçüm, Y2 tarama 100 ölçüm (6'şar yeni; son 1 saatlik: Y1 evren brüt %+0,04, Y2 evren brüt %-0,27; yorum yok).
+- kesit 21 kayıt (1 yeni, 04:10 UTC). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
