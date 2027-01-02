@@ -36,3 +36,4 @@
 {"sembol": "BINANCE:VETUSDT", "ufuk": "1s", "giris_ts": 1798882559293, "cikis_ts": 1798886179329, "brut": 0.002437043054427157, "net": -0.0011884956686517567, "gec": false}
 {"sembol": "BINANCE:TIAUSDT", "ufuk": "24s", "giris_ts": 1798809708518, "cikis_ts": 1798896139425, "brut": -0.11365341335333834, "net": -0.1157995641410352, "gec": false}
 {"sembol": "BINANCE:VETUSDT", "ufuk": "4s", "giris_ts": 1798882559293, "cikis_ts": 1798896969433, "brut": -0.004061738424045558, "net": -0.006591857877639273, "gec": false}
+{"sembol": "BINANCE:LTCUSDT", "ufuk": "24s", "giris_ts": 1798816848596, "cikis_ts": 1798903259506, "brut": -0.026790185277916878, "net": -0.029735131947921878, "gec": false}
