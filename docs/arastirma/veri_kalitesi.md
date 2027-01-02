@@ -77,3 +77,18 @@ Araç: `python3 -m lab.analiz.veri_kalitesi <canli dizini>` artık fiyat_kontrol
 - **Öneri (28. gün raporu için, karar kuralını değiştirmez):** K12'nin "(c) spread > %1" satırı BTTC ve WLFI'yi ayırır. Fiyat
   adımı kısıtlı 8 parite ayrıca sayılır (kaç giriş, toplam kâr/zararın payı); eşik yeni bir duyarlılık satırı olmaz,
   yalnız bilgi olarak yazılır. Canlı kod değişmedi.
+
+## Ek — K17 (2027-01-02): basit aile karar sağlaması (canli-veri be95896, 2 Oca 06:07 UTC)
+Soru: sunucudaki program V27–V36 için önceden ilan edilmiş kuralı (DENEMELER 2026-12-16 18:45, 2026-12-30 06:35) doğru mu uyguluyor?
+28. gün değerlendirmesinden önce, getiriye bakmadan. Araç: `python3 -m lab.analiz.basit_saglama <canli dizini>` (+8 test).
+
+- Yöntem: her `basit_gunluk` kaydı, aynı döngü anında (aynı ts) alınan `kesit.jsonl` görüntüsüyle yeniden hesaplanır. KT1 / KT1-A / E1 /
+  KT1b kuralı ilan metninden bağımsız yazıldı (basit.py çağrılmaz): aday sayısı, kapı, felaket / trend_bitti çıkışları, girişler,
+  hedef pozisyon. Rastgele eşler tohum 20261216 ile yeniden oynatılır (belirlenimcilik, yeniden başlatmada durum sürekliliği).
+  Ayrıca zaman (gün, gecikme, kaçan gün), ertesi gün pozisyon sürekliliği (dolum kaybı), E2 / E2-K ağırlıkları, değerleme
+  (nakit + adet × min(bid, close)). Kesit ayrı bir istektir; sınırdaki farklar "sınırda" (±0,5 yüzde puan) olarak ayrılır.
+- Sonuç: 5 karar günü (29 Ara → 2 Oca), **139 kontrol uyumlu, 0 sınırda, 0 UYUŞMAZLIK**; 1 doğrulanamadı (29 Ara: kesit kaydı o
+  günün 00:10'undan sonra başladı). KT1-A / KT1-A-R'nin 31 Ara ilk kararı ve E1 / E1-R girişleri rastgele oynatma dahil birebir tuttu.
+- Sınır: kapanmış basit işlem henüz yok (`basit_trades.jsonl` oluşmadı; eşitleme listesinde var). Kapanmış lotların giriş fiyatı
+  o dosyadan, yoksa giriş günü kesitinden yaklaşık alınır; felaket eşiğine ±2 puan yakın yaklaşık durumlar "sınırda" yazılır.
+- Kullanım: K7 haftalık raporuna eklendi; uyuşmazlık çıkarsa 28. gün sonuçları yorumlanmadan önce hata düzeltilir.
