@@ -1409,3 +1409,13 @@
 - Y2 tarama 82 ölçüm (6 yeni). Brüt, 1 saat (giriş 21:41 / 22:41 UTC): atlas_yukselen %-0,25 / %-0,58, atlas_dengeli %-0,49 / %-0,82, atlas_volatil %-0,60 / %-0,96, tv_sayfa %-0,70 / %-0,26, evren %-0,05 / %-1,10. 4 saat (18:41 / 19:41): atlas_yukselen %+0,42 / %-2,02, atlas_dengeli %-0,96 / %-3,21, atlas_volatil %-1,09 / %-3,24, tv_sayfa %-3,49 / %-3,96, evren %-2,20 / %-3,33. 24 saat (31 Ara 22:41 / 23:41): atlas_yukselen %-0,92 / %-1,78, atlas_dengeli %-1,26 / %-0,49, atlas_volatil %-2,94 / %-4,07, tv_sayfa %-2,44 / %-4,41, evren %-1,86 / %-2,70 (yorum yok; piyasa geneli düşüş sürüyor).
 - kesit 19 kayıt (yeni yok), M1 sürüm 2 sürüyor (74 başarılı koşu + 1 hata, son 23:25 UTC, veri gecikmesi ortanca ~137 ms). k1_golge boş.
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-02 05:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 02:07 UTC (~20 dk önce), heartbeat 02:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 20,0 ms / p95 28,0 ms, ağ 0,15 sn, disk boş 43,63 GB. Eşitleme düzenli. Yeni sunucu güncellemesi yok (son 1 Oca 10:00:57 UTC, 51a4a35). Bileşen hatası yok.
+- `fiyat_kontrol.jsonl` 16 kayıt (2 yeni, 00:41 / 01:41 UTC): fark ortancası %0,08 ve %0,038 (eşik %0,1), p95 %0,22–0,26; en kötü BTTC %1,27, WLFI %0,80–0,81 (K15), üçüncü BONK %0,28 / SHIB %0,52.
+- Hatalar: yeni hata yok (son hâlâ 30 Ara 06:31 UTC tek DNS hatası). TradingView engeli belirtisi yok. gaps.jsonl yok → kayıtlı boşluk yok.
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz, emeklilik öncesi. **Yeni kapanan işlem: 0.** V25/V26 ısınmada (tahmini 7 Oca 00:00 UTC).
+- Basit aile: 2 Oca günlük kaydı geldi (00:10 UTC, gecikme 0,1 dk, kaçan gün 0). KT1 kapısı KAPALI (11 aday) → KT1, KT1-R, KT1b pozisyonsuz, %0. E1 ve KT1-A kapıları açık, bugün giriş/çıkış yok. Birikimli getiri (1 Oca → 2 Oca): E1 %+1,31 → %-1,65, E1-R %+0,24 → %-3,45, E2/E2-K %+2,00 → %-0,37, KT1-A %-1,61 → %-4,40, KT1-A-R %-1,67 → %-3,40; al-tut sepet %-1,41, BTC/ETH %-0,74 (yorum yok; piyasa geneli düşüş).
+- basit_kt5 32 kayıt (1 yeni: LTC 4 saat brüt %-2,36 / net %-2,66). Y1 163 ölçüm, Y2 tarama 88 ölçüm (6'şar yeni; son 1 saatlik: Y1 evren brüt %-0,66, Y2 evren brüt %+0,57; yorum yok).
+- kesit 20 kayıt (1 yeni, 2 Oca 00:10 UTC), M1 sürüm 2 sürüyor (76 başarılı koşu + 1 hata, son 01:25 UTC). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
