@@ -32,3 +32,5 @@
 {"sembol": "BINANCE:LTCUSDT", "ufuk": "4s", "giris_ts": 1798839948833, "cikis_ts": 1798854359013, "brut": -0.023641851106639744, "net": -0.02659143097812433, "gec": false}
 {"sembol": "BINANCE:FILUSDT", "ufuk": "1s", "giris_ts": 1798861989090, "cikis_ts": 1798865609126, "brut": -0.0060577819198509575, "net": -0.008277198275862152, "gec": false}
 {"sembol": "BINANCE:FILUSDT", "ufuk": "4s", "giris_ts": 1798861989090, "cikis_ts": 1798876399233, "brut": -0.02003727865796845, "net": -0.02199622413793112, "gec": false}
+{"sembol": "BINANCE:JASMYUSDT", "ufuk": "24s", "giris_ts": 1798798728411, "cikis_ts": 1798885309321, "brut": -0.03861003861003853, "net": -0.04422211923076913, "gec": false}
+{"sembol": "BINANCE:VETUSDT", "ufuk": "1s", "giris_ts": 1798882559293, "cikis_ts": 1798886179329, "brut": 0.002437043054427157, "net": -0.0011884956686517567, "gec": false}
