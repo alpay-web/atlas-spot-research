@@ -1476,3 +1476,13 @@
 - Basit aile: yeni günlük kayıt yok (son 2 Oca 00:10 UTC). KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. Değerler aynı: E1 %-1,65, E1-R %-3,45, E2/E2-K %-0,37, KT1-A %-4,40, KT1-A-R %-3,40.
 - basit_kt5 36 kayıt (2 yeni: JASMY 24 saat brüt %-3,86 / net %-4,42; VET 1 saat brüt %+0,24 / net %-0,12). Y1 193 ölçüm, Y2 tarama 118 ölçüm (6'şar yeni; son 1 saatlik: Y1 evren brüt %+0,33, Y2 evren brüt %-0,15; yorum yok). kesit 22 kayıt (yeni yok). k1_golge boş.
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-02 17:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 14:07 UTC (~20 dk önce), heartbeat 14:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 20,1 ms / p95 25,8 ms, ağ 0,13 sn, disk boş 43,53 GB. Eşitleme 13:07 ve 14:07'de düzenli geldi. Yeni sunucu güncellemesi yok (son 1 Oca 10:00:57 UTC, 51a4a35). Bileşen hatası yok.
+- `fiyat_kontrol.jsonl` 28 kayıt (2 yeni, 12:41 / 13:41 UTC): fark ortancası %0,041 ve %0,064 (eşik %0,1), p95 %0,20 / %0,29; en kötü BTTC %1,27, WLFI %0,80 (K15), üçüncü BONK %0,28 / JASMY %0,60.
+- Hatalar: errors_son200'de yeni hata yok (son hâlâ 30 Ara 06:31 UTC tek DNS hatası). TradingView engeli belirtisi yok. gaps.jsonl yok → kayıtlı boşluk yok.
+- M1 (ms_deney): 89 koşu, 87 başarılı + 2 hata (yeni hata yok); 12:25 ve 13:25 koşuları başarılı (veri gecikmesi ortanca ~145 / 139 ms).
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz, emeklilik öncesi. **Yeni kapanan işlem: 0.** V25/V26 ısınmada (tahmini 7 Oca 00:00 UTC).
+- Basit aile: yeni günlük kayıt yok (son 2 Oca 00:10 UTC). KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. Değerler aynı: E1 %-1,65, E1-R %-3,45, E2/E2-K %-0,37, KT1-A %-4,40, KT1-A-R %-3,40.
+- basit_kt5 38 kayıt (2 yeni: TIA 24 saat brüt %-11,37 / net %-11,58 — bugüne kadarki en büyük tek ölçüm kaybı; VET 4 saat brüt %-0,41 / net %-0,66). Y1 199 ölçüm, Y2 tarama 124 ölçüm (6'şar yeni; son 1 saatlik: Y1 evren brüt %-0,24, Y2 evren brüt %+0,21; yorum yok). kesit 23 kayıt (1 yeni, 12:10 UTC). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
