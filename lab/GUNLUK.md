@@ -1466,3 +1466,13 @@
 - Basit aile: yeni günlük kayıt yok (son 2 Oca 00:10 UTC). KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. Değerler aynı: E1 %-1,65, E1-R %-3,45, E2/E2-K %-0,37, KT1-A %-4,40, KT1-A-R %-3,40.
 - basit_kt5 34 kayıt (yeni yok). Y1 187 ölçüm, Y2 tarama 112 ölçüm (6'şar yeni; son 1 saatlik: Y1 evren brüt %+0,42, Y2 evren brüt %+0,24; yorum yok). kesit 22 kayıt (1 yeni, 08:10 UTC). k1_golge boş.
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-02 15:27 (İstanbul) bulut nöbeti
+- Sağlık: atlas-lab ÇALIŞIYOR. `canli-veri` son commit 12:07 UTC (~20 dk önce), heartbeat 12:06:49 UTC; 93 parite, 26 varyant yüklü, döngü medyan 20,0 ms / p95 24,3 ms, ağ 0,49 sn (önceki nöbetlerden yüksek ama sınır içinde), disk boş 43,54 GB. Eşitleme 11:07 ve 12:07'de düzenli geldi. Yeni sunucu güncellemesi yok (son 1 Oca 10:00:57 UTC, 51a4a35). Bileşen hatası yok.
+- `fiyat_kontrol.jsonl` 26 kayıt (2 yeni, 10:41 / 11:41 UTC): fark ortancası %0,031 ve %0,048 (eşik %0,1), p95 %0,25 / %0,20; en kötü BTTC %1,27, WLFI %0,80 (K15), üçüncü BONK %0,28.
+- Hatalar: errors_son200'de yeni hata yok (son hâlâ 30 Ara 06:31 UTC tek DNS hatası). TradingView engeli belirtisi yok. gaps.jsonl yok → kayıtlı boşluk yok.
+- M1 (ms_deney): 87 koşu, 85 başarılı + 2 hata (yeni hata yok); 10:25 ve 11:25 koşuları başarılı (veri gecikmesi ortanca ~134–137 ms).
+- İşlemler: değişmedi — 16 işlem, 0 kazanan, -2,27 USDT, ort. %-0,28; hepsi boşluksuz, emeklilik öncesi. **Yeni kapanan işlem: 0.** V25/V26 ısınmada (tahmini 7 Oca 00:00 UTC).
+- Basit aile: yeni günlük kayıt yok (son 2 Oca 00:10 UTC). KT1 kapısı KAPALI → KT1, KT1-R, KT1b pozisyonsuz, %0. Değerler aynı: E1 %-1,65, E1-R %-3,45, E2/E2-K %-0,37, KT1-A %-4,40, KT1-A-R %-3,40.
+- basit_kt5 36 kayıt (2 yeni: JASMY 24 saat brüt %-3,86 / net %-4,42; VET 1 saat brüt %+0,24 / net %-0,12). Y1 193 ölçüm, Y2 tarama 118 ölçüm (6'şar yeni; son 1 saatlik: Y1 evren brüt %+0,33, Y2 evren brüt %-0,15; yorum yok). kesit 22 kayıt (yeni yok). k1_golge boş.
+- Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
