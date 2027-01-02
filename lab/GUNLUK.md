@@ -1440,3 +1440,9 @@
 - basit_kt5 33 kayıt (1 yeni: FIL 1 saat brüt %-0,61 / net %-0,83). Y1 175 ölçüm, Y2 tarama 100 ölçüm (6'şar yeni; son 1 saatlik: Y1 evren brüt %+0,04, Y2 evren brüt %-0,27; yorum yok).
 - kesit 21 kayıt (1 yeni, 04:10 UTC). k1_golge boş.
 - Bildirim eşiklerinin hiçbiri tetiklenmedi. Nöbet hiçbir şeyi değiştirmedi.
+
+## 2027-01-02 12:30 (İstanbul) koordinatör — K17 basit aile karar sağlaması
+- Kuyrukta yalnız pazartesi K7 vardı; 28. gün değerlendirmesinden önce en değerli veri kalitesi adımı olarak K17 eklendi ve yapıldı (1cbdf49): `python3 -m lab.analiz.basit_saglama <canli dizini>` — her basit_gunluk kaydı aynı ts'li kesit görüntüsüyle ilan metninden bağımsız yeniden hesaplanır (aday, kapı, felaket/trend_bitti, giriş, hedef_n), KT1-R/E1-R/KT1-A-R tohum 20261216 ile yeniden oynatılır, pozisyon sürekliliği, E2 ağırlıkları, değerleme. +8 test (gerçek BasitAile simülasyonu temiz; kurcalanmış giriş/dolum/tohum/değer/E2 yakalanıyor). pytest 340 geçti, ruff temiz.
+- Sonuç (canli-veri be95896, 29 Ara → 2 Oca, 5 karar günü): **139 kontrol uyumlu, 0 UYUŞMAZLIK**, 0 sınırda; 1 doğrulanamadı (29 Ara'da kesit henüz yoktu). Program kuralı ilan edildiği gibi uyguluyor; getiriye bakılmadı.
+- Not: basit_trades.jsonl henüz oluşmadı çünkü hiçbir basit lot kapanmadı (eşitleme listesinde var); çıkış en erken 5 Oca (E1, 7 gün asgari tutma) ve 7 Oca (KT1-A) mümkün, sağlama o zaman felaket/trend_bitti'yi de gerçek çıkışla sınar. Ortama `hypothesis` kurmak gerekti (4 test dosyası için; kod sorunu değil).
+- Canlı kod değişmedi; dağıtım gerekmez. K7 komut listesine sağlama eklendi. Sıradaki: K7 (pazartesi 4 Oca), M1 kararı 6 Oca.
